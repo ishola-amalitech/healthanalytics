@@ -80,3 +80,26 @@ starting. PostgreSQL is accessible via `docker exec`. The container publishes
 no port. The load script uses paths relative to its working directory, and
 `schema.sql` recreates the `clinical` schema. Use the command only in the
 disposable database. When finished, run `docker stop "$container"` to remove it.
+
+## Run the clinical baseline reports
+
+See the [scaled baseline measurements](docs/baseline_performance.md) for
+execution times and saved PostgreSQL plans.
+
+The SQL files in `scripts/baseline/` run directly against the clinical extract.
+Once the disposable database is loaded, run from the repository root:
+
+```sh
+(
+  set -e
+  for query in scripts/baseline/*.sql; do
+    printf '\n%s\n' "$query"
+    docker exec -i "$container" psql -X -U postgres -d postgres \
+      -v ON_ERROR_STOP=1 -f - < "$query"
+  done
+)
+```
+
+A blank month in the activity or billing output represents the corresponding
+unknown-month group. The [diagnosis–procedure exclusions check](scripts/baseline/checks/diagnosis_procedure_exclusions.sql) reports input rows
+excluded from the pair count. Run it separately from the ranked-pair query.

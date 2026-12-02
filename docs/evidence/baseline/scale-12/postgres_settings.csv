@@ -1,0 +1,14 @@
+name,setting,unit
+block_size,8192,
+effective_cache_size,524288,8kB
+jit,on,
+maintenance_work_mem,65536,kB
+max_parallel_workers,8,
+max_parallel_workers_per_gather,2,
+parallel_leader_participation,on,
+random_page_cost,4,
+seq_page_cost,1,
+server_version,16.16 (Debian 16.16-1.pgdg13+1),
+shared_buffers,16384,8kB
+track_io_timing,off,
+work_mem,4096,kB
