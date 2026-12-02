@@ -61,6 +61,46 @@ the same source rows.
   statistics explain the plan choice.
   [4× revenue plan](evidence/reporting/scale-4/04_monthly_specialty_revenue.json) · [12× revenue plan](evidence/reporting/scale-12/04_monthly_specialty_revenue.json)
 
+## Follow-up on the two 4× slowdowns
+
+A fresh disposable 4× reporting database ran both reports before and
+after `ANALYZE reporting.dim_date, reporting.dim_specialty`. Automatic
+statistics collection was disabled for those two dimensions in this test
+so the control started with no dimension statistics. Each condition used
+one PostgreSQL-cold run and five warm runs. Both reports returned the same
+output as the clinical baseline before and after the change.
+
+| Report | Before cold | Before warm median | After cold | After warm median |
+|---|---:|---:|---:|---:|
+| Monthly specialty activity | 2.250 | 2.212 | 1.673 | 1.703 |
+| Monthly specialty revenue | 1.079 | 0.891 | 0.364 | 0.315 |
+
+Times are server execution seconds. The test isolates a statistics change
+in the same database. Host filesystem caching and timing variation still
+apply.
+
+- **Revenue improved.** The estimated output fell from 254,000 groups to
+  300, close to the actual 312. PostgreSQL switched from a serial disk sort
+  of the input to partial hash aggregation, eliminating temporary block
+  writes in the median run. The warm median fell by about 65%, from 891 ms
+  to 315 ms.
+  [Before plan](evidence/reporting-dimension-stats/before/04_monthly_specialty_revenue.json) · [After plan](evidence/reporting-dimension-stats/after/04_monthly_specialty_revenue.json)
+- **Activity still has a disk sort.** Its estimate improved from 554,752
+  groups to 900, close to the actual 864. Both median plans still sorted
+  encounter rows serially and wrote 3,275 temporary blocks. The warm median
+  fell from 2.212 s to 1.703 s in this run. The after median remains above
+  the original clinical baseline of 1.199 s, and the test does not
+  establish that statistics fixed the activity slowdown.
+  [Before plan](evidence/reporting-dimension-stats/before/01_monthly_specialty_activity.json) · [After plan](evidence/reporting-dimension-stats/after/01_monthly_specialty_activity.json)
+
+Reproduce from the repository root:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_reporting_slowdowns.py --output /tmp/healthtech-dimension-stats-repeat
+```
+
+[Dimension statistics and execution plans](evidence/reporting-dimension-stats/)
+
 ## Measurement method
 
 At each scale, the runner restarted PostgreSQL before the first execution

@@ -3,6 +3,14 @@
 Use the [reporting definitions](docs/reporting_definitions.md) for both the
 clinical-extract baseline and the reporting layer.
 
+See the [clinical source ERD](docs/source-erd.png) and
+[reporting ERD](docs/adr/ADR-001-reporting-table-grains.md). The source diagram's
+dashed lines show inferred joins. The source schema declares primary keys and
+has no foreign keys. [Editable source DBML](docs/source_erd.dbml)
+
+See the [storage assessment](docs/nosql_memo.md) for the clinical-index
+and NoSQL trade-offs.
+
 ## Generate the benchmark extracts
 
 Run these commands from the repository root with Python 3.13 or later. The

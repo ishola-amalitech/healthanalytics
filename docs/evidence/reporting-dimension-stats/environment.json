@@ -1,0 +1,11 @@
+{
+  "scale": 4,
+  "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "image_id": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+  "explain": "EXPLAIN (ANALYZE, BUFFERS, SETTINGS, TIMING OFF, SUMMARY ON, FORMAT JSON)",
+  "warm_runs": 5,
+  "expected_output_sha256": {
+    "01_monthly_specialty_activity.sql": "37b93ed373b75d3b01d3e0287f2c6c9ad968ae17f1aba37b37bc4eb8eba0a2ff",
+    "04_monthly_specialty_revenue.sql": "a9138c7a6ffbcf00a29f698d00a36132f1e4f529adc860af7554fc9e2f7f6134"
+  }
+}

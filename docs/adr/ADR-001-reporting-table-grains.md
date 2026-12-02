@@ -60,8 +60,11 @@ their date roles are admission date and billing date, respectively.
 - Aggregate each fact at the desired reporting level before comparing
   measures across facts. For example, sum paid amounts from billing before
   combining them with encounter activity.
-- The provider history load, code mapping, and selection of precomputed
-  measures will be specified in their own decisions.
+- See [pair handling](ADR-002-diagnosis-procedure-pairs.md),
+  [refresh](ADR-003-refresh-reporting-from-complete-snapshots.md),
+  [provider department history](ADR-004-provider-department-history.md),
+  and [precomputation](ADR-005-precompute-reporting-values.md) for the
+  decisions that build on these grains.
 
 ## Reporting ERD
 

@@ -22,17 +22,11 @@ If the extract contents change, the corrected extract must receive a new ID.
 The manifest verifies row counts. Batch custody supplies the guarantee that
 an ID identifies immutable contents.
 
-## What is calculated during refresh
+## What we precompute and how it is updated
 
-- Resolve dimension links using the current batch. Encounters and bills with
-  missing references stay in their respective fact tables.
-- Calculate readmission eligibility and both return flags for each index
-  encounter. Use the last observed admission date as the follow-up cutoff.
-  Each new full snapshot can capture revised encounters and newly completed
-  eligibility windows.
-- Normalize and deduplicate diagnosis and procedure codes and build the pair
-  facts. Carry billing amounts and resolved encounter specialty at billing
-  grain. [Pair design](ADR-002-diagnosis-procedure-pairs.md) · [Reporting definitions](../reporting_definitions.md)
+The stored reporting values, their update rules, and the calculations
+made when a report runs are documented in a separate decision.
+[ADR-005 on precomputed reporting values](ADR-005-precompute-reporting-values.md)
 
 ## How provider observations are dated
 
