@@ -12,7 +12,7 @@ Table reporting.fact_encounter {
   admission_date date
   discharge_date date
   provider_id integer
-  provider_department_assignment_id bigint [note: 'Version in effect on the encounter date when supported by evidence']
+  provider_department_assignment_id bigint [note: 'Version for this provider in effect on the encounter date when supported by evidence']
   encounter_department_id integer [note: 'Recorded location of care']
   readmission_eligible boolean [not null]
   has_return_day_1_to_30 boolean [note: 'Null for an ineligible index encounter']
@@ -61,7 +61,7 @@ Table reporting.dim_visit_type {
 
 Table reporting.dim_date {
   calendar_date date [pk]
-  month_start date [not null]
+  month_start date [note: 'Generated from the calendar date']
 }
 
 Table reporting.dim_department {
@@ -74,13 +74,17 @@ Table reporting.dim_provider {
 }
 
 Table reporting.dim_provider_department_assignment {
-  provider_department_assignment_id bigint [pk]
+  provider_department_assignment_id bigint [pk, note: 'Generated identity']
   provider_id integer [not null]
   department_id integer [not null]
   valid_from date [not null, note: 'Inclusive']
   valid_to date [note: 'Exclusive. Null for an open assignment period']
 
-  Note: 'Proposed Type 2 history. Add an assignment version when supported by evidence.'
+  indexes {
+    (provider_id, provider_department_assignment_id) [unique]
+  }
+
+  Note: 'Type 2 history. Assignment periods for the same provider cannot overlap.'
 }
 
 Table reporting.dim_diagnosis {
@@ -98,7 +102,7 @@ Ref: reporting.fact_encounter.visit_type_code > reporting.dim_visit_type.visit_t
 Ref: reporting.fact_encounter.admission_date > reporting.dim_date.calendar_date
 Ref: reporting.fact_encounter.discharge_date > reporting.dim_date.calendar_date
 Ref: reporting.fact_encounter.provider_id > reporting.dim_provider.provider_id
-Ref: reporting.fact_encounter.provider_department_assignment_id > reporting.dim_provider_department_assignment.provider_department_assignment_id
+Ref: reporting.fact_encounter.(provider_id, provider_department_assignment_id) > reporting.dim_provider_department_assignment.(provider_id, provider_department_assignment_id)
 Ref: reporting.fact_encounter.encounter_department_id > reporting.dim_department.department_id
 
 Ref: reporting.dim_provider_department_assignment.provider_id > reporting.dim_provider.provider_id

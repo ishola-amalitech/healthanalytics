@@ -103,3 +103,32 @@ Once the disposable database is loaded, run from the repository root:
 A blank month in the activity or billing output represents the corresponding
 unknown-month group. The [diagnosis–procedure exclusions check](scripts/baseline/checks/diagnosis_procedure_exclusions.sql) reports input rows
 excluded from the pair count. Run it separately from the ranked-pair query.
+
+## Initialize the persistent local lab database
+
+From the repository root, use the Compose service in this repository. Its
+named volume keeps the clinical extract and reporting tables across restarts.
+
+```sh
+docker compose up -d --wait postgres
+
+docker compose exec -T -w /lab/extract postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+  < scripts/load_clinical_extract.sql
+
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+  < scripts/reporting/01_create_schema.sql
+```
+
+These are first-time setup steps. The source loader refuses to run if a
+`clinical` schema exists because the supplied source SQL starts by dropping
+that schema. The initial reporting migration also stops if `reporting`
+already exists. Each step runs in its own transaction so a failed statement
+rolls back that step.
+
+The `clinical` schema holds the supplied extract for baseline queries. The
+`reporting` schema has the tables and constraints for the three grains in
+[ADR-001](docs/adr/ADR-001-reporting-table-grains.md). A later reporting
+refresh populates those tables, resolves assignment dates, and applies the
+extract-wide readmission cutoff.
