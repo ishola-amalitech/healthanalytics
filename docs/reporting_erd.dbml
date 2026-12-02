@@ -1,0 +1,113 @@
+// Paste this file into dbdiagram.io to render the proposed reporting layer.
+Project healthtech_reporting {
+  database_type: 'PostgreSQL'
+  Note: 'Proposed reporting ERD. Fact grains are recorded in ADR-001.'
+}
+
+Table reporting.fact_encounter {
+  encounter_id integer [pk]
+  patient_id integer [note: 'Null when the patient link cannot be resolved']
+  specialty_id integer [note: 'Recorded encounter specialty']
+  visit_type_code text
+  admission_date date
+  discharge_date date
+  provider_id integer
+  provider_department_assignment_id bigint [note: 'Version in effect on the encounter date when supported by evidence']
+  encounter_department_id integer [note: 'Recorded location of care']
+  readmission_eligible boolean [not null]
+  has_return_day_1_to_30 boolean [note: 'Null for an ineligible index encounter']
+  has_return_day_0_to_30 boolean [note: 'Null for an ineligible index encounter']
+
+  Note: 'One row per encounter recorded in the clinical extract.'
+}
+
+Table reporting.fact_billing {
+  billing_id integer [pk]
+  source_encounter_id integer [note: 'Original link retained for reconciliation']
+  encounter_id integer [note: 'Resolved encounter link']
+  specialty_id integer [note: 'Null when the bill cannot be attributed to a specialty']
+  billed_date date
+  paid_amount numeric(12,2)
+  charge_amount numeric(12,2)
+
+  Note: 'One row per billing record, including bills without a matching encounter.'
+}
+
+Table reporting.fact_encounter_diagnosis_procedure {
+  encounter_id integer [not null]
+  diagnosis_code text [not null]
+  procedure_code text [not null]
+
+  indexes {
+    (encounter_id, diagnosis_code, procedure_code) [pk]
+  }
+
+  Note: 'One row per distinct normalized diagnosis and procedure pair on a single encounter.'
+}
+
+Table reporting.dim_patient {
+  patient_id integer [pk]
+}
+
+Table reporting.dim_specialty {
+  specialty_id integer [pk]
+  specialty_name text
+}
+
+Table reporting.dim_visit_type {
+  visit_type_code text [pk]
+  visit_type_name text [not null]
+}
+
+Table reporting.dim_date {
+  calendar_date date [pk]
+  month_start date [not null]
+}
+
+Table reporting.dim_department {
+  department_id integer [pk]
+  department_name text
+}
+
+Table reporting.dim_provider {
+  provider_id integer [pk]
+}
+
+Table reporting.dim_provider_department_assignment {
+  provider_department_assignment_id bigint [pk]
+  provider_id integer [not null]
+  department_id integer [not null]
+  valid_from date [not null, note: 'Inclusive']
+  valid_to date [note: 'Exclusive. Null for an open assignment period']
+
+  Note: 'Proposed Type 2 history. Add an assignment version when supported by evidence.'
+}
+
+Table reporting.dim_diagnosis {
+  diagnosis_code text [pk]
+}
+
+Table reporting.dim_procedure {
+  procedure_code text [pk]
+}
+
+// Read each > as many rows on the left can refer to one row on the right.
+Ref: reporting.fact_encounter.patient_id > reporting.dim_patient.patient_id
+Ref: reporting.fact_encounter.specialty_id > reporting.dim_specialty.specialty_id
+Ref: reporting.fact_encounter.visit_type_code > reporting.dim_visit_type.visit_type_code
+Ref: reporting.fact_encounter.admission_date > reporting.dim_date.calendar_date
+Ref: reporting.fact_encounter.discharge_date > reporting.dim_date.calendar_date
+Ref: reporting.fact_encounter.provider_id > reporting.dim_provider.provider_id
+Ref: reporting.fact_encounter.provider_department_assignment_id > reporting.dim_provider_department_assignment.provider_department_assignment_id
+Ref: reporting.fact_encounter.encounter_department_id > reporting.dim_department.department_id
+
+Ref: reporting.dim_provider_department_assignment.provider_id > reporting.dim_provider.provider_id
+Ref: reporting.dim_provider_department_assignment.department_id > reporting.dim_department.department_id
+
+Ref: reporting.fact_billing.encounter_id > reporting.fact_encounter.encounter_id
+Ref: reporting.fact_billing.specialty_id > reporting.dim_specialty.specialty_id
+Ref: reporting.fact_billing.billed_date > reporting.dim_date.calendar_date
+
+Ref: reporting.fact_encounter_diagnosis_procedure.encounter_id > reporting.fact_encounter.encounter_id
+Ref: reporting.fact_encounter_diagnosis_procedure.diagnosis_code > reporting.dim_diagnosis.diagnosis_code
+Ref: reporting.fact_encounter_diagnosis_procedure.procedure_code > reporting.dim_procedure.procedure_code
