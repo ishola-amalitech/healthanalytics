@@ -30,6 +30,10 @@ Table reporting.fact_billing {
   paid_amount numeric(12,2)
   charge_amount numeric(12,2)
 
+  indexes {
+    encounter_id [name: 'fact_billing_encounter_id_idx', note: 'Supports the foreign key check when old encounters are replaced']
+  }
+
   Note: 'One row per billing record, including bills without a matching encounter.'
 }
 
@@ -79,6 +83,8 @@ Table reporting.dim_provider_department_assignment {
   department_id integer [not null]
   valid_from date [not null, note: 'Inclusive']
   valid_to date [note: 'Exclusive. Null for an open assignment period']
+  observed_in_batch_id text
+  closed_in_batch_id text
 
   indexes {
     (provider_id, provider_department_assignment_id) [unique]
@@ -95,6 +101,20 @@ Table reporting.dim_procedure {
   procedure_code text [pk]
 }
 
+Table reporting.refresh_batch {
+  refresh_number bigint [unique, not null, note: 'Generated identity. Sort descending for the current batch']
+  batch_id text [pk]
+  source_schema text [not null]
+  snapshot_date date
+  readmission_cutoff date
+  source_counts jsonb [not null]
+  reporting_counts jsonb [not null]
+  quality_counts jsonb [not null]
+  published_at timestamptz [not null]
+
+  Note: 'Operational metadata. One row for each successful reporting refresh.'
+}
+
 // Read each > as many rows on the left can refer to one row on the right.
 Ref: reporting.fact_encounter.patient_id > reporting.dim_patient.patient_id
 Ref: reporting.fact_encounter.specialty_id > reporting.dim_specialty.specialty_id
@@ -107,6 +127,8 @@ Ref: reporting.fact_encounter.encounter_department_id > reporting.dim_department
 
 Ref: reporting.dim_provider_department_assignment.provider_id > reporting.dim_provider.provider_id
 Ref: reporting.dim_provider_department_assignment.department_id > reporting.dim_department.department_id
+Ref: reporting.dim_provider_department_assignment.observed_in_batch_id > reporting.refresh_batch.batch_id
+Ref: reporting.dim_provider_department_assignment.closed_in_batch_id > reporting.refresh_batch.batch_id
 
 Ref: reporting.fact_billing.encounter_id > reporting.fact_encounter.encounter_id
 Ref: reporting.fact_billing.specialty_id > reporting.dim_specialty.specialty_id

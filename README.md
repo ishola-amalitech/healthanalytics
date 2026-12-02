@@ -129,6 +129,45 @@ rolls back that step.
 
 The `clinical` schema holds the supplied extract for baseline queries. The
 `reporting` schema has the tables and constraints for the three grains in
-[ADR-001](docs/adr/ADR-001-reporting-table-grains.md). A later reporting
-refresh populates those tables, resolves assignment dates, and applies the
-extract-wide readmission cutoff.
+[ADR-001](docs/adr/ADR-001-reporting-table-grains.md).
+
+## Refresh reporting from a snapshot
+
+Apply the refresh metadata migration once to the local database:
+
+```sh
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+  < scripts/reporting/02_refresh_metadata.sql
+```
+
+Run the refresh in a fresh psql process. This example uses the supplied
+undated clinical fixture. Use a new batch ID for a new extract. Pass
+`-v source_schema=SCHEMA` for another staged snapshot and
+`-v snapshot_date=YYYY-MM-DD` when the snapshot's observation date is known.
+For a delivered batch, import its eight tables into a staging schema in the
+reporting database before calling the refresh. Use the eight expected row
+counts from that batch's delivery manifest.
+
+```sh
+counts='{"specialties":12,"departments":33,"providers":318,"patients":40520,"encounters":138688,"diagnoses":255612,"procedures":126377,"billing":136612}'
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh \
+  -v batch_id=lab-extract-v1 -v "expected_counts=$counts" -f - \
+  < scripts/reporting/03_refresh_from_snapshot.sql
+```
+
+The refresh script manages its own transaction. It includes one success
+record per published batch in `reporting.refresh_batch`. Query that ledger
+by `refresh_number DESC` to see which batch the reports serve and its
+validation counts. The [refresh policy](docs/adr/ADR-003-refresh-reporting-from-complete-snapshots.md)
+explains dated provider observations, replay, failure, and scheduling.
+
+Run the four SQL reports in `scripts/reporting/queries/` against the local
+database after refresh. For example:
+
+```sh
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f -' \
+  < scripts/reporting/queries/03_thirty_day_readmissions.sql
+```
