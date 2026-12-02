@@ -1,5 +1,8 @@
 # HealthTech Analytics lab
 
+Use the [reporting definitions](docs/reporting_definitions.md) for both the
+clinical-extract baseline and the reporting layer.
+
 ## Generate the benchmark extracts
 
 Run these commands from the repository root with Python 3.13 or later. The
