@@ -1,2 +1,4 @@
 /provided_resources/data
 /.env
+
+/generated/

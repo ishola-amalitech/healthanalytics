@@ -1,0 +1,79 @@
+# HealthTech Analytics lab
+
+## Generate the benchmark extracts
+
+Run these commands from the repository root with Python 3.13 or later. The
+scaler uses the standard library. It expects the eight supplied CSVs in
+`provided_resources/data/`, alongside the supplied `schema.sql` and `load.sql`.
+
+```sh
+python3 scale_up.py --output generated/scale-4
+python3 scale_up.py --factor 12 --output generated/scale-12
+```
+
+The default factor is **4 total copies**, chosen to bring the 138,688-encounter
+extract close to the brief's roughly 500,000-encounter system. The second
+benchmark uses three times the default factor. Factors apply to row volumes
+within the existing two-year window. They model a busier network, with the
+same providers, departments, and specialties. On the supplied extract, both
+output bundles together occupy about 940 MiB on disk.
+
+| Table | Supplied | Default (4×) | Higher scale (12×) |
+|---|---:|---:|---:|
+| Patients | 40,520 | 162,080 | 486,240 |
+| Encounters | 138,688 | 554,752 | 1,664,256 |
+| Diagnoses | 255,612 | 1,022,448 | 3,067,344 |
+| Procedures | 126,377 | 505,508 | 1,516,524 |
+| Billing | 136,612 | 546,448 | 1,639,344 |
+| Providers | 318 | 318 | 318 |
+| Departments | 33 | 33 | 33 |
+| Specialties | 12 | 12 | 12 |
+
+Each output directory contains its own `schema.sql`, `load.sql`, and
+`data/`. The scaler requires a new output path and leaves the input bundle
+untouched. Use `--source PATH` to select a different input bundle of the same
+shape. The suggested `generated/` directory is Git-ignored because the files
+include patient records. Keep generated bundles local.
+
+### What scaling preserves
+
+- Each copied patient has an independent visit history with fresh IDs. Visits,
+  diagnoses, procedures, and bills keep their original links within each copy.
+  References that were missing or orphaned remain missing or orphaned.
+- Dates, amounts, codes, and other non-key values are carried over. The
+  pre-upgrade department gap, invalid date pairs, code variants, repeated
+  diagnosis rows, and unusual billing amounts grow with the extract. The provider table is copied
+  once, so scaling adds no duplicate provider identifiers.
+- Scaling is deterministic. Factor 12 includes the same first four cohorts
+  as factor 4. Repeated distributions preserve the audit cases and make a
+  controlled benchmark possible. They cannot predict changes in patient mix,
+  staffing, or seasonal patterns.
+
+## Load a scaled bundle into a disposable database
+
+After generating the bundles, run this example from the repository root.
+Use `generated/scale-12` in place of `generated/scale-4` for the higher scale.
+The supplied loader prints counts for all eight tables. Compare them with
+the table above before running benchmarks.
+
+```sh
+bundle="$PWD/generated/scale-4"
+container=healthtech-scale-4
+docker run -d --rm --name "$container" --network none \
+  -e POSTGRES_HOST_AUTH_METHOD=trust \
+  --mount "type=bind,source=$bundle,target=/lab/extract,readonly" postgres:16
+
+# Wait until PostgreSQL is accepting TCP connections inside the container.
+# During initialization, the temporary server only accepts Unix sockets.
+docker exec "$container" pg_isready -h 127.0.0.1 -U postgres
+
+docker exec -w /lab/extract "$container" \
+  psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 \
+  --single-transaction -f schema.sql -f load.sql
+```
+
+Run the readiness command again if it reports that the server is still
+starting. PostgreSQL is accessible via `docker exec`. The container publishes
+no port. The load script uses paths relative to its working directory, and
+`schema.sql` recreates the `clinical` schema. Use the command only in the
+disposable database. When finished, run `docker stop "$container"` to remove it.
