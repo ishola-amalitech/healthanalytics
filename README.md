@@ -164,7 +164,8 @@ validation counts. The [refresh policy](docs/adr/ADR-003-refresh-reporting-from-
 explains dated provider observations, replay, failure, and scheduling.
 
 Run the four SQL reports in `scripts/reporting/queries/` against the local
-database after refresh. For example:
+database after refresh. See the [reporting benchmark](docs/reporting_performance.md)
+for the scaled comparison and saved plans. For example:
 
 ```sh
 docker compose exec -T postgres sh -c \

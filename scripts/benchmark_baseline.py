@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the baseline SELECTs in isolated PostgreSQL 16 containers."""
+"""Measure clinical baseline or reporting SELECTs in isolated PostgreSQL 16 containers."""
 
 import argparse
 import csv
@@ -16,6 +16,12 @@ SOURCE = ROOT / "provided_resources"
 IMAGE = "postgres:16"
 SCALES = (4, 12)
 WARM_RUNS = 5
+REPORTING = ROOT / "scripts" / "reporting"
+REPORTING_MIGRATIONS = (
+    REPORTING / "01_create_schema.sql",
+    REPORTING / "02_refresh_metadata.sql",
+)
+REFRESH_SQL = REPORTING / "03_refresh_from_snapshot.sql"
 EXPLAIN = "EXPLAIN (ANALYZE, BUFFERS, SETTINGS, TIMING OFF, SUMMARY ON, FORMAT JSON)"
 SETTINGS = """
 SELECT name, setting, unit FROM pg_settings
@@ -49,9 +55,10 @@ def wait_for_postgres(container: str) -> None:
     raise RuntimeError(f"PostgreSQL did not become ready in {container}")
 
 
-def psql(container: str, statement: str, *options: str) -> str:
+def psql(container: str, statement: str, *options: str, read_only: bool = True) -> str:
+    environment = ("-e", "PGOPTIONS=-c default_transaction_read_only=on") if read_only else ()
     return docker(
-        "exec", "-i", "-e", "PGOPTIONS=-c default_transaction_read_only=on", container,
+        "exec", "-i", *environment, container,
         "psql", "-X", "-q", "-U", "postgres", "-d", "postgres",
         "-v", "ON_ERROR_STOP=1", *options, "-f", "-", statement=statement,
     )
@@ -61,7 +68,40 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def benchmark_scale(factor: int, queries: list[Path], destination: Path, timings: csv.DictWriter) -> None:
+def refresh_reporting(container: str, batch_id: str, manifest: dict[str, int]) -> dict:
+    started = time.perf_counter()
+    psql(
+        container, REFRESH_SQL.read_text(encoding="utf-8"),
+        "-v", f"batch_id={batch_id}", "-v", f"expected_counts={json.dumps(manifest)}",
+        read_only=False,
+    )
+    wall_seconds = time.perf_counter() - started
+    # Read the latest committed ledger entry after timing the invocation.
+    batch = json.loads(psql(container, """
+        SELECT to_jsonb(b)
+        FROM reporting.refresh_batch b
+        ORDER BY refresh_number DESC LIMIT 1;
+    """, "-A", "-t"))
+    if batch["batch_id"] != batch_id or batch["source_counts"] != manifest:
+        raise RuntimeError(f"Refresh did not publish expected batch {batch_id}")
+    return {"wall_seconds": round(wall_seconds, 3), "batch": batch}
+
+
+def verify_reports(container: str, queries: list[Path]) -> dict[str, str]:
+    hashes = {}
+    for query in queries:
+        baseline = ROOT / "scripts" / "baseline" / query.name
+        clinical = psql(container, baseline.read_text(encoding="utf-8"), "--csv")
+        reporting = psql(container, query.read_text(encoding="utf-8"), "--csv")
+        if reporting != clinical:
+            raise RuntimeError(f"{query.name}: reporting output differs from baseline")
+        hashes[query.stem] = hashlib.sha256(reporting.encode("utf-8")).hexdigest()
+    return hashes
+
+
+def benchmark_scale(
+    factor: int, queries: list[Path], destination: Path, timings: csv.DictWriter, layer: str,
+) -> None:
     results = destination / f"scale-{factor}"
     results.mkdir()
     with tempfile.TemporaryDirectory(prefix="healthtech-benchmark-") as temp:
@@ -95,6 +135,18 @@ def benchmark_scale(factor: int, queries: list[Path], destination: Path, timings
             (results / "postgres_settings.csv").write_text(
                 psql(container, SETTINGS, "--csv"), encoding="utf-8"
             )
+            if layer == "reporting":
+                # Use the row counts verified by the scaled source load.
+                manifest = {}
+                for line in row_counts.splitlines():
+                    key, separator, count = line.partition("|")
+                    if separator and count.strip().isdecimal():
+                        manifest[key.strip()] = int(count)
+                for migration in REPORTING_MIGRATIONS:
+                    psql(container, migration.read_text(encoding="utf-8"), "--single-transaction", read_only=False)
+                initial = refresh_reporting(container, f"scale-{factor}-initial", manifest)
+                write_json(results / "initial_refresh.json", initial)
+                print(f"Published {factor}x reporting facts in {initial['wall_seconds']:.3f}s", flush=True)
             for query in queries:
                 # Start each cold measurement with fresh PostgreSQL shared
                 # buffers. The Docker host's filesystem cache is left alone.
@@ -118,6 +170,16 @@ def benchmark_scale(factor: int, queries: list[Path], destination: Path, timings
                     })
                 write_json(results / f"{query.stem}.json", plans)
                 print(f"Measured {factor}x {query.stem}", flush=True)
+            if layer == "reporting":
+                write_json(results / "output_checksums.json", verify_reports(container, queries))
+                if factor == SCALES[0]:
+                    # Publish a distinct ID with the same input so we time
+                    # replacing populated facts and avoid the replay shortcut.
+                    repeated = refresh_reporting(container, f"scale-{factor}-replacement", manifest)
+                    if repeated["batch"]["reporting_counts"] != initial["batch"]["reporting_counts"]:
+                        raise RuntimeError("Replacement refresh changed the reporting counts")
+                    write_json(results / "replacement_refresh.json", repeated)
+                    print(f"Replaced {factor}x reporting facts in {repeated['wall_seconds']:.3f}s", flush=True)
         finally:
             docker("stop", container)
 
@@ -125,10 +187,12 @@ def benchmark_scale(factor: int, queries: list[Path], destination: Path, timings
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="new directory for benchmark evidence")
+    parser.add_argument("--layer", choices=("baseline", "reporting"), default="baseline")
     args = parser.parse_args()
-    queries = sorted((ROOT / "scripts" / "baseline").glob("0[1-4]_*.sql"))
+    query_path = REPORTING / "queries" if args.layer == "reporting" else ROOT / "scripts" / "baseline"
+    queries = sorted(query_path.glob("0[1-4]_*.sql"))
     if len(queries) != 4:
-        parser.error("expected four baseline query files")
+        parser.error(f"expected four {args.layer} query files")
     destination = args.output
     destination.mkdir(parents=True)
     docker_host = json.loads(docker("info", "--format", "{{json .}}"))
@@ -136,7 +200,11 @@ def main() -> None:
         *queries, ROOT / "scale_up.py", SOURCE / "schema.sql", SOURCE / "load.sql",
         *sorted((SOURCE / "data").glob("*.csv")),
     ]
+    if args.layer == "reporting":
+        inputs.extend((*REPORTING_MIGRATIONS, REFRESH_SQL))
+        inputs.extend((ROOT / "scripts" / "baseline") / query.name for query in queries)
     write_json(destination / "environment.json", {
+        "layer": args.layer,
         "postgres_image": IMAGE,
         "postgres_image_id": docker("image", "inspect", IMAGE, "--format", "{{.Id}}").strip(),
         "docker_host": {key: docker_host[key] for key in (
@@ -157,7 +225,7 @@ def main() -> None:
         ])
         timings.writeheader()
         for factor in SCALES:
-            benchmark_scale(factor, queries, destination, timings)
+            benchmark_scale(factor, queries, destination, timings, args.layer)
             stream.flush()
 
 

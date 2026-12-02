@@ -1,0 +1,44 @@
+{
+  "layer": "reporting",
+  "postgres_image": "postgres:16",
+  "postgres_image_id": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+  "docker_host": {
+    "ServerVersion": "29.9.3",
+    "OperatingSystem": "Docker Desktop",
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "Architecture": "x86_64",
+    "NCPU": 8,
+    "MemTotal": 16653107200
+  },
+  "container_settings": "Image defaults, with no CPU or memory limits and no published ports",
+  "explain": "EXPLAIN (ANALYZE, BUFFERS, SETTINGS, TIMING OFF, SUMMARY ON, FORMAT JSON)",
+  "scales": [
+    4,
+    12
+  ],
+  "warm_runs_per_query": 5,
+  "input_sha256": {
+    "scripts/reporting/queries/01_monthly_specialty_activity.sql": "e71fb4de08a743962dfd8dc59c7298d19d15e2b464b4f300359f5133c8f5ad4a",
+    "scripts/reporting/queries/02_diagnosis_procedure_combinations.sql": "95c1199e885424a05bdb479ec6312b356f8ea12b6eaa91354f8abea0a17e7103",
+    "scripts/reporting/queries/03_thirty_day_readmissions.sql": "8e24f32174a30707abc35272453bc88a4e760f8b3955c593c76704647da055d2",
+    "scripts/reporting/queries/04_monthly_specialty_revenue.sql": "b8753e0e59321c3b8a5b05b891c53b94214ec05d713117e8d656b2fda84d7cbd",
+    "scale_up.py": "2252f310b572301036275be4172513fb6fad07702750efadb5525cccbbbc4adc",
+    "provided_resources/schema.sql": "db0f42ee9b080f35ba5bacd3a4c7621a5a11dada3d832b287d4f4251391064e5",
+    "provided_resources/load.sql": "07722d89bd8e62daef95378ce2f9a89e7aadb2ad3078d0339d120cee34ded58d",
+    "provided_resources/data/billing.csv": "78641427f064b73076ba5544a72d700ac358fe769464561c113db10f7067b833",
+    "provided_resources/data/departments.csv": "e93f6ec3e414e1e4fa8648d504a0b3c38b0e9be7a4a3575cb23fa836939bc7d8",
+    "provided_resources/data/diagnoses.csv": "b426175deda1acf066d6ad46284b56145629fa1bdfe329b538d78b0e0112930b",
+    "provided_resources/data/encounters.csv": "b77ced09cef3522ca5c03a188dc8c3d5d70f8efe63487149c4f3d3270b092312",
+    "provided_resources/data/patients.csv": "13cd195c5ca7ecee5a29c60d878349ffbaf0a3e6acee4705af613d119015ad5a",
+    "provided_resources/data/procedures.csv": "e075a0ea8b48d52217a3d06cb7f3df7041324446323ce23e7931e361b2abd47f",
+    "provided_resources/data/providers.csv": "4b9fe7cf65b34fd84703d029312dea6469c195e81397784aa8af04afd4264ec3",
+    "provided_resources/data/specialties.csv": "61ff4b7ba94d69f55b2ae699b633228436a80e2704496401df08093c84ba8342",
+    "scripts/reporting/01_create_schema.sql": "4acd128777b0c7ecdd99a1687498f351c6acb89ca7d81be4f1edcd115e611f09",
+    "scripts/reporting/02_refresh_metadata.sql": "08c859909a57c85c2bb31fd58ab35b1afb39ba52c77b5919f97c3dac46943ee5",
+    "scripts/reporting/03_refresh_from_snapshot.sql": "eb10c3ebd1ad2089604a2aa3622de4ff01d46fe1e4a8594d4c8accf5ee060545",
+    "scripts/baseline/01_monthly_specialty_activity.sql": "679bdd22b8faf582ee6e599d6c7de75039fcd73ae266a5dafb7244c523fb9603",
+    "scripts/baseline/02_diagnosis_procedure_combinations.sql": "fd036e2542f232109c9b62a00ed82c088b09515b7dfd8c112b59697462a42551",
+    "scripts/baseline/03_thirty_day_readmissions.sql": "477c1e8cfdd3005a1f9ddab40c36156a5024ca492bf67d595aca607c47e2c665",
+    "scripts/baseline/04_monthly_specialty_revenue.sql": "90ea5eea1c3bb35c7f7b70396cd6a1a1b25d0610bda0acecfdb43d9d57400101"
+  }
+}

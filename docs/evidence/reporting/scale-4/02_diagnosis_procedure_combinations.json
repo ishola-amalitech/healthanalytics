@@ -1,0 +1,1364 @@
+[
+  {
+    "phase": "postgres_cold",
+    "run": 0,
+    "explain": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13275.06,
+        "Total Cost": 13275.81,
+        "Plan Rows": 300,
+        "Plan Width": 20,
+        "Actual Rows": 300,
+        "Actual Loops": 1,
+        "Sort Key": [
+          "(count(*)) DESC",
+          "diagnosis_code",
+          "procedure_code"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 39,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 5312,
+        "Shared Dirtied Blocks": 5312,
+        "Shared Written Blocks": 5216,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13185.21,
+            "Total Cost": 13262.72,
+            "Plan Rows": 300,
+            "Plan Width": 20,
+            "Actual Rows": 300,
+            "Actual Loops": 1,
+            "Group Key": [
+              "diagnosis_code",
+              "procedure_code"
+            ],
+            "Shared Hit Blocks": 18,
+            "Shared Read Blocks": 5312,
+            "Shared Dirtied Blocks": 5312,
+            "Shared Written Blocks": 5216,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13185.21,
+                "Total Cost": 13255.22,
+                "Plan Rows": 600,
+                "Plan Width": 20,
+                "Actual Rows": 900,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 18,
+                "Shared Read Blocks": 5312,
+                "Shared Dirtied Blocks": 5312,
+                "Shared Written Blocks": 5216,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 12185.19,
+                    "Total Cost": 12185.94,
+                    "Plan Rows": 300,
+                    "Plan Width": 20,
+                    "Actual Rows": 300,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "diagnosis_code",
+                      "procedure_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 39,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 18,
+                    "Shared Read Blocks": 5312,
+                    "Shared Dirtied Blocks": 5312,
+                    "Shared Written Blocks": 5216,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 12169.84,
+                        "Total Cost": 12172.84,
+                        "Plan Rows": 300,
+                        "Plan Width": 20,
+                        "Actual Rows": 300,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "diagnosis_code",
+                          "procedure_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 61,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 5312,
+                        "Shared Dirtied Blocks": 5312,
+                        "Shared Written Blocks": 5216,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "fact_encounter_diagnosis_procedure",
+                            "Alias": "fact_encounter_diagnosis_procedure",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 9230.77,
+                            "Plan Rows": 391877,
+                            "Plan Width": 12,
+                            "Actual Rows": 313501,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 5312,
+                            "Shared Dirtied Blocks": 5312,
+                            "Shared Written Blocks": 5216,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Settings": {},
+      "Planning": {
+        "Shared Hit Blocks": 113,
+        "Shared Read Blocks": 27,
+        "Shared Dirtied Blocks": 2,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 1.106,
+      "Triggers": [],
+      "Execution Time": 174.981
+    }
+  },
+  {
+    "phase": "warm",
+    "run": 1,
+    "explain": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13275.06,
+        "Total Cost": 13275.81,
+        "Plan Rows": 300,
+        "Plan Width": 20,
+        "Actual Rows": 300,
+        "Actual Loops": 1,
+        "Sort Key": [
+          "(count(*)) DESC",
+          "diagnosis_code",
+          "procedure_code"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 39,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 117,
+        "Shared Read Blocks": 5216,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13185.21,
+            "Total Cost": 13262.72,
+            "Plan Rows": 300,
+            "Plan Width": 20,
+            "Actual Rows": 300,
+            "Actual Loops": 1,
+            "Group Key": [
+              "diagnosis_code",
+              "procedure_code"
+            ],
+            "Shared Hit Blocks": 114,
+            "Shared Read Blocks": 5216,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13185.21,
+                "Total Cost": 13255.22,
+                "Plan Rows": 600,
+                "Plan Width": 20,
+                "Actual Rows": 900,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 114,
+                "Shared Read Blocks": 5216,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 12185.19,
+                    "Total Cost": 12185.94,
+                    "Plan Rows": 300,
+                    "Plan Width": 20,
+                    "Actual Rows": 300,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "diagnosis_code",
+                      "procedure_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 39,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 114,
+                    "Shared Read Blocks": 5216,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 12169.84,
+                        "Total Cost": 12172.84,
+                        "Plan Rows": 300,
+                        "Plan Width": 20,
+                        "Actual Rows": 300,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "diagnosis_code",
+                          "procedure_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 61,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 96,
+                        "Shared Read Blocks": 5216,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "fact_encounter_diagnosis_procedure",
+                            "Alias": "fact_encounter_diagnosis_procedure",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 9230.77,
+                            "Plan Rows": 391877,
+                            "Plan Width": 12,
+                            "Actual Rows": 313501,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 96,
+                            "Shared Read Blocks": 5216,
+                            "Shared Dirtied Blocks": 0,
+                            "Shared Written Blocks": 0,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Settings": {},
+      "Planning": {
+        "Shared Hit Blocks": 140,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.661,
+      "Triggers": [],
+      "Execution Time": 171.802
+    }
+  },
+  {
+    "phase": "warm",
+    "run": 2,
+    "explain": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13275.06,
+        "Total Cost": 13275.81,
+        "Plan Rows": 300,
+        "Plan Width": 20,
+        "Actual Rows": 300,
+        "Actual Loops": 1,
+        "Sort Key": [
+          "(count(*)) DESC",
+          "diagnosis_code",
+          "procedure_code"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 39,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 213,
+        "Shared Read Blocks": 5120,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13185.21,
+            "Total Cost": 13262.72,
+            "Plan Rows": 300,
+            "Plan Width": 20,
+            "Actual Rows": 300,
+            "Actual Loops": 1,
+            "Group Key": [
+              "diagnosis_code",
+              "procedure_code"
+            ],
+            "Shared Hit Blocks": 210,
+            "Shared Read Blocks": 5120,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13185.21,
+                "Total Cost": 13255.22,
+                "Plan Rows": 600,
+                "Plan Width": 20,
+                "Actual Rows": 900,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 210,
+                "Shared Read Blocks": 5120,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 12185.19,
+                    "Total Cost": 12185.94,
+                    "Plan Rows": 300,
+                    "Plan Width": 20,
+                    "Actual Rows": 300,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "diagnosis_code",
+                      "procedure_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 39,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 210,
+                    "Shared Read Blocks": 5120,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 12169.84,
+                        "Total Cost": 12172.84,
+                        "Plan Rows": 300,
+                        "Plan Width": 20,
+                        "Actual Rows": 300,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "diagnosis_code",
+                          "procedure_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 61,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 192,
+                        "Shared Read Blocks": 5120,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "fact_encounter_diagnosis_procedure",
+                            "Alias": "fact_encounter_diagnosis_procedure",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 9230.77,
+                            "Plan Rows": 391877,
+                            "Plan Width": 12,
+                            "Actual Rows": 313501,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 192,
+                            "Shared Read Blocks": 5120,
+                            "Shared Dirtied Blocks": 0,
+                            "Shared Written Blocks": 0,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Settings": {},
+      "Planning": {
+        "Shared Hit Blocks": 140,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.477,
+      "Triggers": [],
+      "Execution Time": 169.998
+    }
+  },
+  {
+    "phase": "warm",
+    "run": 3,
+    "explain": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13275.06,
+        "Total Cost": 13275.81,
+        "Plan Rows": 300,
+        "Plan Width": 20,
+        "Actual Rows": 300,
+        "Actual Loops": 1,
+        "Sort Key": [
+          "(count(*)) DESC",
+          "diagnosis_code",
+          "procedure_code"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 39,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 309,
+        "Shared Read Blocks": 5024,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13185.21,
+            "Total Cost": 13262.72,
+            "Plan Rows": 300,
+            "Plan Width": 20,
+            "Actual Rows": 300,
+            "Actual Loops": 1,
+            "Group Key": [
+              "diagnosis_code",
+              "procedure_code"
+            ],
+            "Shared Hit Blocks": 306,
+            "Shared Read Blocks": 5024,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13185.21,
+                "Total Cost": 13255.22,
+                "Plan Rows": 600,
+                "Plan Width": 20,
+                "Actual Rows": 900,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 306,
+                "Shared Read Blocks": 5024,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 12185.19,
+                    "Total Cost": 12185.94,
+                    "Plan Rows": 300,
+                    "Plan Width": 20,
+                    "Actual Rows": 300,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "diagnosis_code",
+                      "procedure_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 39,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 306,
+                    "Shared Read Blocks": 5024,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 12169.84,
+                        "Total Cost": 12172.84,
+                        "Plan Rows": 300,
+                        "Plan Width": 20,
+                        "Actual Rows": 300,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "diagnosis_code",
+                          "procedure_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 61,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 288,
+                        "Shared Read Blocks": 5024,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "fact_encounter_diagnosis_procedure",
+                            "Alias": "fact_encounter_diagnosis_procedure",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 9230.77,
+                            "Plan Rows": 391877,
+                            "Plan Width": 12,
+                            "Actual Rows": 313501,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 288,
+                            "Shared Read Blocks": 5024,
+                            "Shared Dirtied Blocks": 0,
+                            "Shared Written Blocks": 0,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Settings": {},
+      "Planning": {
+        "Shared Hit Blocks": 140,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.392,
+      "Triggers": [],
+      "Execution Time": 169.168
+    }
+  },
+  {
+    "phase": "warm",
+    "run": 4,
+    "explain": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13275.06,
+        "Total Cost": 13275.81,
+        "Plan Rows": 300,
+        "Plan Width": 20,
+        "Actual Rows": 300,
+        "Actual Loops": 1,
+        "Sort Key": [
+          "(count(*)) DESC",
+          "diagnosis_code",
+          "procedure_code"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 39,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 405,
+        "Shared Read Blocks": 4928,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13185.21,
+            "Total Cost": 13262.72,
+            "Plan Rows": 300,
+            "Plan Width": 20,
+            "Actual Rows": 300,
+            "Actual Loops": 1,
+            "Group Key": [
+              "diagnosis_code",
+              "procedure_code"
+            ],
+            "Shared Hit Blocks": 402,
+            "Shared Read Blocks": 4928,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13185.21,
+                "Total Cost": 13255.22,
+                "Plan Rows": 600,
+                "Plan Width": 20,
+                "Actual Rows": 900,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 402,
+                "Shared Read Blocks": 4928,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 12185.19,
+                    "Total Cost": 12185.94,
+                    "Plan Rows": 300,
+                    "Plan Width": 20,
+                    "Actual Rows": 300,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "diagnosis_code",
+                      "procedure_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 39,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 402,
+                    "Shared Read Blocks": 4928,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 12169.84,
+                        "Total Cost": 12172.84,
+                        "Plan Rows": 300,
+                        "Plan Width": 20,
+                        "Actual Rows": 300,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "diagnosis_code",
+                          "procedure_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 61,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 384,
+                        "Shared Read Blocks": 4928,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "fact_encounter_diagnosis_procedure",
+                            "Alias": "fact_encounter_diagnosis_procedure",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 9230.77,
+                            "Plan Rows": 391877,
+                            "Plan Width": 12,
+                            "Actual Rows": 313501,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 384,
+                            "Shared Read Blocks": 4928,
+                            "Shared Dirtied Blocks": 0,
+                            "Shared Written Blocks": 0,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Settings": {},
+      "Planning": {
+        "Shared Hit Blocks": 140,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.368,
+      "Triggers": [],
+      "Execution Time": 163.024
+    }
+  },
+  {
+    "phase": "warm",
+    "run": 5,
+    "explain": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13275.06,
+        "Total Cost": 13275.81,
+        "Plan Rows": 300,
+        "Plan Width": 20,
+        "Actual Rows": 300,
+        "Actual Loops": 1,
+        "Sort Key": [
+          "(count(*)) DESC",
+          "diagnosis_code",
+          "procedure_code"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 39,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 501,
+        "Shared Read Blocks": 4832,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13185.21,
+            "Total Cost": 13262.72,
+            "Plan Rows": 300,
+            "Plan Width": 20,
+            "Actual Rows": 300,
+            "Actual Loops": 1,
+            "Group Key": [
+              "diagnosis_code",
+              "procedure_code"
+            ],
+            "Shared Hit Blocks": 498,
+            "Shared Read Blocks": 4832,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13185.21,
+                "Total Cost": 13255.22,
+                "Plan Rows": 600,
+                "Plan Width": 20,
+                "Actual Rows": 900,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 498,
+                "Shared Read Blocks": 4832,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 12185.19,
+                    "Total Cost": 12185.94,
+                    "Plan Rows": 300,
+                    "Plan Width": 20,
+                    "Actual Rows": 300,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "diagnosis_code",
+                      "procedure_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 39,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 498,
+                    "Shared Read Blocks": 4832,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 39,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 12169.84,
+                        "Total Cost": 12172.84,
+                        "Plan Rows": 300,
+                        "Plan Width": 20,
+                        "Actual Rows": 300,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "diagnosis_code",
+                          "procedure_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 61,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 480,
+                        "Shared Read Blocks": 4832,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 61,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "fact_encounter_diagnosis_procedure",
+                            "Alias": "fact_encounter_diagnosis_procedure",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 9230.77,
+                            "Plan Rows": 391877,
+                            "Plan Width": 12,
+                            "Actual Rows": 313501,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 480,
+                            "Shared Read Blocks": 4832,
+                            "Shared Dirtied Blocks": 0,
+                            "Shared Written Blocks": 0,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Settings": {},
+      "Planning": {
+        "Shared Hit Blocks": 140,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.44,
+      "Triggers": [],
+      "Execution Time": 202.731
+    }
+  }
+]

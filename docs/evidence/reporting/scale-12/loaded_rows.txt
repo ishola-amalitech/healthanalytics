@@ -1,0 +1,11 @@
+ table_name  |  count
+-------------+---------
+ billing     | 1639344
+ departments |      33
+ diagnoses   | 3067344
+ encounters  | 1664256
+ patients    |  486240
+ procedures  | 1516524
+ providers   |     318
+ specialties |      12
+(8 rows)

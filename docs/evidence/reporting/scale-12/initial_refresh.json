@@ -1,0 +1,46 @@
+{
+  "wall_seconds": 234.819,
+  "batch": {
+    "batch_id": "scale-12-initial",
+    "published_at": "2026-12-02T15:43:03.503082+00:00",
+    "snapshot_date": null,
+    "source_counts": {
+      "billing": 1639344,
+      "patients": 486240,
+      "diagnoses": 3067344,
+      "providers": 318,
+      "encounters": 1664256,
+      "procedures": 1516524,
+      "departments": 33,
+      "specialties": 12
+    },
+    "source_schema": "clinical",
+    "quality_counts": {
+      "code_exclusions": {
+        "diagnoses": {
+          "excluded_rows": 0,
+          "blank_code_rows": 0,
+          "unresolved_encounter_rows": 0
+        },
+        "procedures": {
+          "excluded_rows": 0,
+          "blank_code_rows": 0,
+          "unresolved_encounter_rows": 0
+        }
+      },
+      "unmatched_bills": 3732,
+      "unknown_provider_assignments": 1664256,
+      "unresolved_patient_encounters": 1140
+    },
+    "refresh_number": 1,
+    "reporting_counts": {
+      "pairs": 2821512,
+      "billing": 1639344,
+      "encounters": 1664256,
+      "readmission_eligible": 1586988,
+      "readmitted_day_0_to_30": 404856,
+      "readmitted_day_1_to_30": 389652
+    },
+    "readmission_cutoff": "2026-08-31"
+  }
+}
