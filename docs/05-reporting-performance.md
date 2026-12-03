@@ -3,7 +3,7 @@
 The four reporting queries ran in disposable PostgreSQL 16 databases on
 the same 4× and 12× extracts as the clinical baseline. The reporting tables
 were populated before timing the queries. The persistent lab database was
-outside the benchmark. [Clinical baseline](baseline_performance.md)
+outside the benchmark. [Clinical baseline](03-baseline-performance.md)
 
 ## Warm query results
 

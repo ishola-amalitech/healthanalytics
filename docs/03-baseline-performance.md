@@ -2,7 +2,7 @@
 
 The [four baseline queries](../scripts/baseline/) ran against the supplied
 clinical schema on disposable PostgreSQL 16 databases. Both datasets came
-from the same extract and used the approved [reporting definitions](reporting_definitions.md).
+from the same extract and used the approved [reporting definitions](02-reporting-definitions.md).
 
 ## Results
 

@@ -13,7 +13,7 @@ with empty reporting facts. Times for generating the extract, importing
 the source fixture, and applying DDL are outside this measurement.
 Recurring replacement costs can include deleting the previous facts and
 reclaiming old row versions. The baseline report timing protocol is
-documented separately. [Baseline performance](../baseline_performance.md)
+documented separately. [Baseline performance](03-baseline-performance.md)
 
 | Scale | Encounters | Bills | Distinct pairs | Initial refresh wall time | Reports matched |
 |---|---:|---:|---:|---:|---:|
@@ -48,4 +48,4 @@ checksums include the CSV header and every output row.
 - An older successful batch replay left the latest facts in place. A new
   batch with a stale observation date was rejected.
 
-[Refresh policy](../adr/ADR-003-refresh-reporting-from-complete-snapshots.md)
+[Refresh policy](adr/ADR-003-refresh-reporting-from-complete-snapshots.md)

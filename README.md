@@ -1,15 +1,17 @@
 # HealthTech Analytics lab
 
-Use the [reporting definitions](docs/reporting_definitions.md) for both the
-clinical-extract baseline and the reporting layer.
+## Technical review order
 
-See the [clinical source ERD](docs/source-erd.png) and
-[reporting ERD](docs/adr/ADR-001-reporting-table-grains.md). The source diagram's
-dashed lines show inferred joins. The source schema declares primary keys and
-has no foreign keys. [Editable source DBML](docs/source_erd.dbml)
+1. [Source audit](docs/01-schema-audit-findings.md) and [clinical source ERD](diagrams/source-erd.png)
+2. [Reporting definitions](docs/02-reporting-definitions.md)
+3. [Clinical baseline performance](docs/03-baseline-performance.md)
+4. [Reporting design and ERD](docs/adr/ADR-001-reporting-table-grains.md), [refresh policy](docs/adr/ADR-003-refresh-reporting-from-complete-snapshots.md), and [refresh verification](docs/04-reporting-refresh.md)
+5. [Reporting layer performance](docs/05-reporting-performance.md)
+6. [Storage assessment and NoSQL memo](docs/06-nosql-memo.md)
+7. [Specialty Demand Planner](docs/07-specialty-demand-planner.md)
 
-See the [storage assessment](docs/nosql_memo.md) for the clinical-index
-and NoSQL trade-offs.
+The source ERD's dashed lines show inferred joins. The source schema declares
+primary keys and has no foreign keys. [Editable source DBML](diagrams/source_erd.dbml) · [Editable reporting DBML](diagrams/reporting_erd.dbml)
 
 ## Generate the benchmark extracts
 
@@ -91,7 +93,7 @@ disposable database. When finished, run `docker stop "$container"` to remove it.
 
 ## Run the clinical baseline reports
 
-See the [scaled baseline measurements](docs/baseline_performance.md) for
+See the [scaled baseline measurements](docs/03-baseline-performance.md) for
 execution times and saved PostgreSQL plans.
 
 The SQL files in `scripts/baseline/` run directly against the clinical extract.
@@ -172,7 +174,7 @@ validation counts. The [refresh policy](docs/adr/ADR-003-refresh-reporting-from-
 explains dated provider observations, replay, failure, and scheduling.
 
 Run the four SQL reports in `scripts/reporting/queries/` against the local
-database after refresh. See the [reporting benchmark](docs/reporting_performance.md)
+database after refresh. See the [reporting benchmark](docs/05-reporting-performance.md)
 for the scaled comparison and saved plans. For example:
 
 ```sh
@@ -205,7 +207,7 @@ published batch, encounter trend, and quality counts. **Live reports**
 runs the four existing reporting queries, with filters and aggregate CSV
 downloads. **Demand planner** compares historical weekday demand with
 planned daily capacity. Try Cardiology outpatient in August 2026 to see
-the [demonstrated planning example](docs/specialty_demand_planner.md).
+the [demonstrated planning example](docs/07-specialty-demand-planner.md).
 **Benchmarks** compares the recorded cold and warm results
 at both scales. **Architecture** shows the ERDs and decision records.
 

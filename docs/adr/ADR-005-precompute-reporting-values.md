@@ -9,7 +9,7 @@ for return visits each time someone runs those reports. At 12× scale, these
 were the two slowest reports, with warm medians of 8.64 seconds and 7.46
 seconds respectively. We can do that work when a complete extract arrives
 and store the results at the level of individual visits and bills.
-[Baseline measurements](../baseline_performance.md)
+[Baseline measurements](../03-baseline-performance.md)
 
 ## What we precompute and how it is updated
 
@@ -35,7 +35,7 @@ the monthly counts would overstate the number of people seen across both
 months. Revenue sums the recorded amounts at billing grain. Readmissions
 count eligible encounters and returns, then divide those counts to produce
 the rate. The combinations report counts the stored pair rows by code pair.
-[Reporting definitions](../reporting_definitions.md)
+[Reporting definitions](../02-reporting-definitions.md)
 
 ## Alternatives and consequences
 
@@ -55,4 +55,4 @@ the warm median fell to 0.51 seconds for combinations and 1.13 seconds
 for readmissions. The measured 4× replacement refresh took 112.5 seconds
 through validation and commit. The refresh time covers replacing all
 facts and includes the work of recalculating these values.
-[Reporting benchmark and evidence](../reporting_performance.md)
+[Reporting benchmark and evidence](../05-reporting-performance.md)

@@ -25,6 +25,7 @@ from demand_planner import (
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
+DIAGRAMS = ROOT / "diagrams"
 REPORT_DIR = ROOT / "scripts" / "reporting" / "queries"
 REPORTS = {
     "01_monthly_specialty_activity": "Specialty activity",
@@ -598,8 +599,8 @@ def benchmarks() -> None:
                 label: st.column_config.NumberColumn(format="%.3f") for label in ("Before (s)", "After (s)")
             })
     st.download_button(
-        "Download benchmark notes", (DOCS / "reporting_performance.md").read_bytes(),
-        file_name="reporting_performance.md", mime="text/markdown",
+        "Download benchmark notes", (DOCS / "05-reporting-performance.md").read_bytes(),
+        file_name="05-reporting-performance.md", mime="text/markdown",
     )
 
 
@@ -620,13 +621,13 @@ def architecture() -> None:
         with visual:
             diagram = st.radio("Schema", ["Reporting", "Clinical source"], horizontal=True, key="schema_diagram")
             if diagram == "Reporting":
-                st.image(str(DOCS / "adr" / "reporting-erd.png"), width="stretch")
+                st.image(str(DIAGRAMS / "reporting-erd.png"), width="stretch")
                 st.caption("Reporting diagram snapshot. The DBML includes the refresh ledger and provenance links.")
-                file = DOCS / "reporting_erd.dbml"
+                file = DIAGRAMS / "reporting_erd.dbml"
             else:
-                st.image(str(DOCS / "source-erd.png"), width="stretch")
+                st.image(str(DIAGRAMS / "source-erd.png"), width="stretch")
                 st.caption("The supplied clinical schema declares primary keys and no foreign keys.")
-                file = DOCS / "source_erd.dbml"
+                file = DIAGRAMS / "source_erd.dbml"
             st.download_button("Download editable DBML", file.read_bytes(), file_name=file.name, mime="text/plain")
         with decisions:
             files = sorted((DOCS / "adr").glob("ADR-*.md"))

@@ -8,7 +8,7 @@ reports can run independently of the live clinical database. The lab
 requires PostgreSQL and keeps analyst reporting and schema changes off
 the live clinical database. The benchmark confirms that the current
 reporting design can preserve the four answers at both tested scales.
-[Lab brief](../lab_brief.md) · [Reporting benchmark](reporting_performance.md)
+[Lab brief](../lab_brief.md) · [Reporting benchmark](05-reporting-performance.md)
 
 ## Would clinical database indexes solve the problem?
 
@@ -28,7 +28,7 @@ underlying reporting decisions in place, such as how to count repeated
 diagnosis–procedure pairs or where to put unmatched bills. The lab
 measurements compared the unchanged clinical extract with the reporting
 layer. They give us no measured speedup for any proposed clinical index.
-[Clinical baseline](baseline_performance.md) · [Reporting definitions](reporting_definitions.md)
+[Clinical baseline](03-baseline-performance.md) · [Reporting definitions](02-reporting-definitions.md)
 
 At 12×, the reporting approach cut the warm median for diagnosis–procedure
 combinations from 8.64 seconds to 0.51 seconds and readmissions from 7.46
@@ -37,7 +37,7 @@ on the reporting layer. In a separate controlled test, updating the
 reporting date and specialty statistics improved revenue from 0.891 to
 0.315 seconds. Activity still sorted on disk. These are reasons to check
 the plan and statistics on the reporting side before adding indexes.
-[Measured results and statistics follow-up](reporting_performance.md)
+[Measured results and statistics follow-up](05-reporting-performance.md)
 
 ## Where document and key-value stores could fit
 
@@ -68,4 +68,4 @@ revalidating the pair, history, and billing rules. Embedding gives a clear
 benefit when the common request is for the whole document. The leadership
 reports group events across many patients and visits and already have a
 verified relational design. Keep the authoritative reports in PostgreSQL.
-[MongoDB document relationships](https://www.mongodb.com/docs/manual/applications/data-models-relationships/) · [MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/) · [Refresh verification](evidence/reporting_refresh.md)
+[MongoDB document relationships](https://www.mongodb.com/docs/manual/applications/data-models-relationships/) · [MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/) · [Refresh verification](04-reporting-refresh.md)

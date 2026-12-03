@@ -8,7 +8,7 @@ Leadership needs four reports about specialty activity, common diagnosis and
 procedure combinations, readmissions, and revenue. The clinical extract records
 these at different levels of detail. An encounter can have several bills,
 diagnoses, and procedures. Monthly activity uses admission dates, while monthly
-revenue uses billing dates. [Reporting definitions](../reporting_definitions.md)
+revenue uses billing dates. [Reporting definitions](../02-reporting-definitions.md)
 
 ## Decision
 
@@ -69,6 +69,6 @@ their date roles are admission date and billing date, respectively.
 ## Reporting ERD
 
 The diagram shows the proposed fact tables, dimensions, and their
-relationships. [Editable DBML source](../reporting_erd.dbml)
+relationships. [Editable DBML source](../../diagrams/reporting_erd.dbml)
 
-![HealthTech reporting ERD showing encounter, billing, and diagnosis–procedure pair facts and their related dimensions](reporting-erd.png)
+![HealthTech reporting ERD showing encounter, billing, and diagnosis–procedure pair facts and their related dimensions](../../diagrams/reporting-erd.png)

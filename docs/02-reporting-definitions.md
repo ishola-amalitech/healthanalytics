@@ -2,7 +2,7 @@
 
 Apply these definitions to both the clinical-extract baseline and the reporting
 layer. Compare counts and totals under the same rules before comparing query
-performance. [Lab brief](../lab_brief.md) · [Extract audit](schema_audit_findings.md)
+performance. [Lab brief](../lab_brief.md) · [Extract audit](01-schema-audit-findings.md)
 
 ## 1. Monthly specialty activity
 

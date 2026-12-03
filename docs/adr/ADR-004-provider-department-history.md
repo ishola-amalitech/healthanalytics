@@ -8,7 +8,7 @@ The lab asks which department a provider was assigned to at the time of a
 visit. The source provider table stores one current department per provider
 without a dated assignment history. The encounter's department describes
 where care was recorded. A provider can deliver care in another department
-without changing their official assignment. [Lab brief](../../lab_brief.md) · [Extract audit](../schema_audit_findings.md)
+without changing their official assignment. [Lab brief](../../lab_brief.md) · [Extract audit](../01-schema-audit-findings.md)
 
 ## Decision
 
@@ -63,7 +63,7 @@ last-observed estimate, with lower confidence about the exact timing of
 changes. A dated roster or transfer record could support additional
 historical periods after reconciliation. The last encounter date is the
 readmission follow-up cutoff and gives no date for the provider snapshot.
-[Extract audit](../schema_audit_findings.md)
+[Extract audit](../01-schema-audit-findings.md)
 
 ## Alternatives and validation
 
@@ -79,4 +79,4 @@ unchanged later observation, and an encounter before the first observation
 that kept its assignment unknown. They also confirmed that an older batch
 replay left the latest history in place. The four baseline reports continue
 to use their approved definitions, including encounter specialty for
-activity and readmissions. [Refresh verification](../evidence/reporting_refresh.md) · [Reporting definitions](../reporting_definitions.md)
+activity and readmissions. [Refresh verification](../04-reporting-refresh.md) · [Reporting definitions](../02-reporting-definitions.md)

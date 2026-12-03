@@ -60,4 +60,4 @@ Confirm the delivery schedule and load time before setting an unattended
 job. A missing or failed batch leaves the most recent successful data
 available. The batch ledger supplies its source date and publication time.
 
-[Reporting refresh SQL](../../scripts/reporting/03_refresh_from_snapshot.sql) · [Refresh verification and timings](../evidence/reporting_refresh.md)
+[Reporting refresh SQL](../../scripts/reporting/03_refresh_from_snapshot.sql) · [Refresh verification and timings](../04-reporting-refresh.md)

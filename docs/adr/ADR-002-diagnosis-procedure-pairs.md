@@ -9,7 +9,7 @@ recorded on the same visit. One encounter can have several diagnosis rows
 and several procedure rows, including repeated codes. Both source tables
 link to the encounter. The extract gives us enough information to identify
 codes recorded together on a visit, but it cannot establish which diagnosis
-prompted a procedure. [Reporting definitions](../reporting_definitions.md) · [Extract audit](../schema_audit_findings.md)
+prompted a procedure. [Reporting definitions](../02-reporting-definitions.md) · [Extract audit](../01-schema-audit-findings.md)
 
 ## Decision
 
@@ -54,7 +54,7 @@ once in the encounter fact. [Baseline pair query](../../scripts/baseline/02_diag
   cheap to read. It would also lose the encounter link needed to reconcile
   the totals or filter combinations by encounter attributes later.
 
-[Baseline performance](../baseline_performance.md)
+[Baseline performance](../03-baseline-performance.md)
 
 ## Consequences and validation
 
