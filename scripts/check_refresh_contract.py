@@ -50,17 +50,13 @@ def verify_supplied(container: str, output: Path, queries: list[Path]) -> None:
     checksums = verify_reports(container, queries)
 
     # Run the clinical exclusions audit independently of the refresh.
-    audit = (
-        ROOT / "scripts" / "baseline" / "checks" / "diagnosis_procedure_exclusions.sql"
-    )
+    audit = ROOT / "scripts" / "baseline" / "checks" / "diagnosis_procedure_exclusions.sql"
     exclusions = {
         row["source_table"]: {
             key: int(row[key])
             for key in ("blank_code_rows", "unresolved_encounter_rows", "excluded_rows")
         }
-        for row in csv.DictReader(
-            psql(container, audit.read_text(), "--csv").splitlines()
-        )
+        for row in csv.DictReader(psql(container, audit.read_text(), "--csv").splitlines())
     }
     quality = batch["quality_counts"]
     assert quality["code_exclusions"] == exclusions
@@ -91,7 +87,17 @@ def verify_supplied(container: str, output: Path, queries: list[Path]) -> None:
         read_only=False,
     )
     try:
-        refresh_reporting(container, "forced-failure", SUPPLIED_COUNTS)
+        psql(
+            container,
+            (REPORTING / "03_refresh_from_snapshot.sql").read_text(),
+            "-v",
+            "batch_id=forced-failure",
+            "-v",
+            f"expected_counts={json.dumps(SUPPLIED_COUNTS)}",
+            "-v",
+            "VERBOSITY=terse",  # Omit rejected row values from the error output.
+            read_only=False,
+        )
     except subprocess.CalledProcessError:
         assert latest_batch(container) == ledger
         assert verify_reports(container, queries) == checksums
@@ -109,9 +115,7 @@ def verify_supplied(container: str, output: Path, queries: list[Path]) -> None:
         output / "manifest.json",
         {
             **batch,
-            "postgresql_version": psql(
-                container, "SHOW server_version;", "-At"
-            ).strip(),
+            "postgresql_version": psql(container, "SHOW server_version;", "-At").strip(),
             "results": results,
             "verification": {
                 "clinical_and_reporting_csv_match": True,
@@ -186,9 +190,7 @@ def verify_dated_fixture(container: str, output: Path, queries: list[Path]) -> N
             "procedures": exclusions,
         }
         activity = list(
-            csv.DictReader(
-                psql(container, queries[0].read_text(), "--csv").splitlines()
-            )
+            csv.DictReader(psql(container, queries[0].read_text(), "--csv").splitlines())
         )
         assert [(row["specialty"], row["visit_type"]) for row in activity] == [
             ("Specialty 1", "outpatient"),
@@ -222,9 +224,7 @@ def verify_dated_fixture(container: str, output: Path, queries: list[Path]) -> N
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output", type=Path, required=True, help="new evidence directory"
-    )
+    parser.add_argument("--output", type=Path, required=True, help="new evidence directory")
     output = parser.parse_args().output
     output.mkdir(parents=True)
     queries = sorted((REPORTING / "queries").glob("0[1-4]_*.sql"))

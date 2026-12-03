@@ -18,7 +18,7 @@
         "Group Key": [
           "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 51,
         "Shared Read Blocks": 33670,
@@ -28,8 +28,8 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 14066,
-        "Temp Written Blocks": 14228,
+        "Temp Read Blocks": 14060,
+        "Temp Written Blocks": 14224,
         "Plans": [
           {
             "Node Type": "Gather Merge",
@@ -52,8 +52,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 14066,
-            "Temp Written Blocks": 14228,
+            "Temp Read Blocks": 14060,
+            "Temp Written Blocks": 14224,
             "Plans": [
               {
                 "Node Type": "Sort",
@@ -69,7 +69,7 @@
                 "Sort Key": [
                   "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
                 ],
                 "Sort Method": "quicksort",
                 "Sort Space Used": 99,
@@ -82,8 +82,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 14066,
-                "Temp Written Blocks": 14228,
+                "Temp Read Blocks": 14060,
+                "Temp Written Blocks": 14224,
                 "Workers": [
                   {
                     "Worker Number": 0,
@@ -115,7 +115,7 @@
                     "Group Key": [
                       "(date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date",
                       "s.specialty_id",
-                      "COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text)"
+                      "CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END"
                     ],
                     "Planned Partitions": 0,
                     "HashAgg Batches": 1,
@@ -129,8 +129,8 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 14066,
-                    "Temp Written Blocks": 14228,
+                    "Temp Read Blocks": 14060,
+                    "Temp Written Blocks": 14224,
                     "Workers": [
                       {
                         "Worker Number": 0,
@@ -168,8 +168,8 @@
                         "Local Read Blocks": 0,
                         "Local Dirtied Blocks": 0,
                         "Local Written Blocks": 0,
-                        "Temp Read Blocks": 14066,
-                        "Temp Written Blocks": 14228,
+                        "Temp Read Blocks": 14060,
+                        "Temp Written Blocks": 14224,
                         "Workers": [],
                         "Plans": [
                           {
@@ -194,8 +194,8 @@
                             "Local Read Blocks": 0,
                             "Local Dirtied Blocks": 0,
                             "Local Written Blocks": 0,
-                            "Temp Read Blocks": 14066,
-                            "Temp Written Blocks": 14228,
+                            "Temp Read Blocks": 14060,
+                            "Temp Written Blocks": 14224,
                             "Workers": [],
                             "Plans": [
                               {
@@ -248,7 +248,7 @@
                                 "Local Dirtied Blocks": 0,
                                 "Local Written Blocks": 0,
                                 "Temp Read Blocks": 0,
-                                "Temp Written Blocks": 5452,
+                                "Temp Written Blocks": 5444,
                                 "Workers": [],
                                 "Plans": [
                                   {
@@ -358,7 +358,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.061,
+      "Planning Time": 1.248,
       "Triggers": [],
       "JIT": {
         "Functions": 66,
@@ -369,7 +369,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1603.216
+      "Execution Time": 1347.147
     }
   },
   {
@@ -391,7 +391,7 @@
         "Group Key": [
           "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 243,
         "Shared Read Blocks": 33478,
@@ -401,8 +401,8 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 14063,
-        "Temp Written Blocks": 14216,
+        "Temp Read Blocks": 14071,
+        "Temp Written Blocks": 14200,
         "Plans": [
           {
             "Node Type": "Gather Merge",
@@ -425,8 +425,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 14063,
-            "Temp Written Blocks": 14216,
+            "Temp Read Blocks": 14071,
+            "Temp Written Blocks": 14200,
             "Plans": [
               {
                 "Node Type": "Sort",
@@ -442,7 +442,7 @@
                 "Sort Key": [
                   "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
                 ],
                 "Sort Method": "quicksort",
                 "Sort Space Used": 99,
@@ -455,8 +455,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 14063,
-                "Temp Written Blocks": 14216,
+                "Temp Read Blocks": 14071,
+                "Temp Written Blocks": 14200,
                 "Workers": [
                   {
                     "Worker Number": 0,
@@ -488,7 +488,7 @@
                     "Group Key": [
                       "(date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date",
                       "s.specialty_id",
-                      "COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text)"
+                      "CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END"
                     ],
                     "Planned Partitions": 0,
                     "HashAgg Batches": 1,
@@ -502,8 +502,8 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 14063,
-                    "Temp Written Blocks": 14216,
+                    "Temp Read Blocks": 14071,
+                    "Temp Written Blocks": 14200,
                     "Workers": [
                       {
                         "Worker Number": 0,
@@ -541,8 +541,8 @@
                         "Local Read Blocks": 0,
                         "Local Dirtied Blocks": 0,
                         "Local Written Blocks": 0,
-                        "Temp Read Blocks": 14063,
-                        "Temp Written Blocks": 14216,
+                        "Temp Read Blocks": 14071,
+                        "Temp Written Blocks": 14200,
                         "Workers": [],
                         "Plans": [
                           {
@@ -567,8 +567,8 @@
                             "Local Read Blocks": 0,
                             "Local Dirtied Blocks": 0,
                             "Local Written Blocks": 0,
-                            "Temp Read Blocks": 14063,
-                            "Temp Written Blocks": 14216,
+                            "Temp Read Blocks": 14071,
+                            "Temp Written Blocks": 14200,
                             "Workers": [],
                             "Plans": [
                               {
@@ -621,7 +621,7 @@
                                 "Local Dirtied Blocks": 0,
                                 "Local Written Blocks": 0,
                                 "Temp Read Blocks": 0,
-                                "Temp Written Blocks": 5420,
+                                "Temp Written Blocks": 5424,
                                 "Workers": [],
                                 "Plans": [
                                   {
@@ -731,7 +731,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.047,
+      "Planning Time": 0.948,
       "Triggers": [],
       "JIT": {
         "Functions": 66,
@@ -742,7 +742,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1570.733
+      "Execution Time": 1431.636
     }
   },
   {
@@ -764,7 +764,7 @@
         "Group Key": [
           "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 435,
         "Shared Read Blocks": 33286,
@@ -774,8 +774,8 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 14063,
-        "Temp Written Blocks": 14200,
+        "Temp Read Blocks": 14070,
+        "Temp Written Blocks": 14196,
         "Plans": [
           {
             "Node Type": "Gather Merge",
@@ -798,8 +798,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 14063,
-            "Temp Written Blocks": 14200,
+            "Temp Read Blocks": 14070,
+            "Temp Written Blocks": 14196,
             "Plans": [
               {
                 "Node Type": "Sort",
@@ -815,7 +815,7 @@
                 "Sort Key": [
                   "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
                 ],
                 "Sort Method": "quicksort",
                 "Sort Space Used": 99,
@@ -828,8 +828,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 14063,
-                "Temp Written Blocks": 14200,
+                "Temp Read Blocks": 14070,
+                "Temp Written Blocks": 14196,
                 "Workers": [
                   {
                     "Worker Number": 0,
@@ -861,7 +861,7 @@
                     "Group Key": [
                       "(date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date",
                       "s.specialty_id",
-                      "COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text)"
+                      "CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END"
                     ],
                     "Planned Partitions": 0,
                     "HashAgg Batches": 1,
@@ -875,8 +875,8 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 14063,
-                    "Temp Written Blocks": 14200,
+                    "Temp Read Blocks": 14070,
+                    "Temp Written Blocks": 14196,
                     "Workers": [
                       {
                         "Worker Number": 0,
@@ -914,8 +914,8 @@
                         "Local Read Blocks": 0,
                         "Local Dirtied Blocks": 0,
                         "Local Written Blocks": 0,
-                        "Temp Read Blocks": 14063,
-                        "Temp Written Blocks": 14200,
+                        "Temp Read Blocks": 14070,
+                        "Temp Written Blocks": 14196,
                         "Workers": [],
                         "Plans": [
                           {
@@ -940,8 +940,8 @@
                             "Local Read Blocks": 0,
                             "Local Dirtied Blocks": 0,
                             "Local Written Blocks": 0,
-                            "Temp Read Blocks": 14063,
-                            "Temp Written Blocks": 14200,
+                            "Temp Read Blocks": 14070,
+                            "Temp Written Blocks": 14196,
                             "Workers": [],
                             "Plans": [
                               {
@@ -994,7 +994,7 @@
                                 "Local Dirtied Blocks": 0,
                                 "Local Written Blocks": 0,
                                 "Temp Read Blocks": 0,
-                                "Temp Written Blocks": 5428,
+                                "Temp Written Blocks": 5404,
                                 "Workers": [],
                                 "Plans": [
                                   {
@@ -1104,7 +1104,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.89,
+      "Planning Time": 0.907,
       "Triggers": [],
       "JIT": {
         "Functions": 66,
@@ -1115,7 +1115,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 2028.125
+      "Execution Time": 1433.064
     }
   },
   {
@@ -1137,7 +1137,7 @@
         "Group Key": [
           "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 627,
         "Shared Read Blocks": 33094,
@@ -1188,7 +1188,7 @@
                 "Sort Key": [
                   "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
                 ],
                 "Sort Method": "quicksort",
                 "Sort Space Used": 99,
@@ -1234,7 +1234,7 @@
                     "Group Key": [
                       "(date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date",
                       "s.specialty_id",
-                      "COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text)"
+                      "CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END"
                     ],
                     "Planned Partitions": 0,
                     "HashAgg Batches": 1,
@@ -1367,7 +1367,7 @@
                                 "Local Dirtied Blocks": 0,
                                 "Local Written Blocks": 0,
                                 "Temp Read Blocks": 0,
-                                "Temp Written Blocks": 5428,
+                                "Temp Written Blocks": 5412,
                                 "Workers": [],
                                 "Plans": [
                                   {
@@ -1477,7 +1477,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.336,
+      "Planning Time": 0.815,
       "Triggers": [],
       "JIT": {
         "Functions": 66,
@@ -1488,7 +1488,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1585.158
+      "Execution Time": 1349.654
     }
   },
   {
@@ -1510,7 +1510,7 @@
         "Group Key": [
           "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 819,
         "Shared Read Blocks": 32902,
@@ -1520,7 +1520,7 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 14067,
+        "Temp Read Blocks": 14064,
         "Temp Written Blocks": 14192,
         "Plans": [
           {
@@ -1544,7 +1544,7 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 14067,
+            "Temp Read Blocks": 14064,
             "Temp Written Blocks": 14192,
             "Plans": [
               {
@@ -1561,7 +1561,7 @@
                 "Sort Key": [
                   "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
                 ],
                 "Sort Method": "quicksort",
                 "Sort Space Used": 99,
@@ -1574,7 +1574,7 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 14067,
+                "Temp Read Blocks": 14064,
                 "Temp Written Blocks": 14192,
                 "Workers": [
                   {
@@ -1607,7 +1607,7 @@
                     "Group Key": [
                       "(date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date",
                       "s.specialty_id",
-                      "COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text)"
+                      "CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END"
                     ],
                     "Planned Partitions": 0,
                     "HashAgg Batches": 1,
@@ -1621,7 +1621,7 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 14067,
+                    "Temp Read Blocks": 14064,
                     "Temp Written Blocks": 14192,
                     "Workers": [
                       {
@@ -1660,7 +1660,7 @@
                         "Local Read Blocks": 0,
                         "Local Dirtied Blocks": 0,
                         "Local Written Blocks": 0,
-                        "Temp Read Blocks": 14067,
+                        "Temp Read Blocks": 14064,
                         "Temp Written Blocks": 14192,
                         "Workers": [],
                         "Plans": [
@@ -1686,7 +1686,7 @@
                             "Local Read Blocks": 0,
                             "Local Dirtied Blocks": 0,
                             "Local Written Blocks": 0,
-                            "Temp Read Blocks": 14067,
+                            "Temp Read Blocks": 14064,
                             "Temp Written Blocks": 14192,
                             "Workers": [],
                             "Plans": [
@@ -1730,7 +1730,7 @@
                                 "Original Hash Buckets": 262144,
                                 "Hash Batches": 16,
                                 "Original Hash Batches": 16,
-                                "Peak Memory Usage": 6144,
+                                "Peak Memory Usage": 6176,
                                 "Shared Hit Blocks": 386,
                                 "Shared Read Blocks": 17854,
                                 "Shared Dirtied Blocks": 0,
@@ -1740,7 +1740,7 @@
                                 "Local Dirtied Blocks": 0,
                                 "Local Written Blocks": 0,
                                 "Temp Read Blocks": 0,
-                                "Temp Written Blocks": 5404,
+                                "Temp Written Blocks": 5416,
                                 "Workers": [],
                                 "Plans": [
                                   {
@@ -1850,7 +1850,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.95,
+      "Planning Time": 0.833,
       "Triggers": [],
       "JIT": {
         "Functions": 66,
@@ -1861,7 +1861,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1479.603
+      "Execution Time": 1217.221
     }
   },
   {
@@ -1883,7 +1883,7 @@
         "Group Key": [
           "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 1011,
         "Shared Read Blocks": 32710,
@@ -1893,8 +1893,8 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 14066,
-        "Temp Written Blocks": 14204,
+        "Temp Read Blocks": 14067,
+        "Temp Written Blocks": 14224,
         "Plans": [
           {
             "Node Type": "Gather Merge",
@@ -1917,8 +1917,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 14066,
-            "Temp Written Blocks": 14204,
+            "Temp Read Blocks": 14067,
+            "Temp Written Blocks": 14224,
             "Plans": [
               {
                 "Node Type": "Sort",
@@ -1934,7 +1934,7 @@
                 "Sort Key": [
                   "((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text))"
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
                 ],
                 "Sort Method": "quicksort",
                 "Sort Space Used": 99,
@@ -1947,8 +1947,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 14066,
-                "Temp Written Blocks": 14204,
+                "Temp Read Blocks": 14067,
+                "Temp Written Blocks": 14224,
                 "Workers": [
                   {
                     "Worker Number": 0,
@@ -1980,7 +1980,7 @@
                     "Group Key": [
                       "(date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date",
                       "s.specialty_id",
-                      "COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unattributed specialty'::text)"
+                      "CASE WHEN (s.specialty_id IS NULL) THEN 'Unattributed specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END"
                     ],
                     "Planned Partitions": 0,
                     "HashAgg Batches": 1,
@@ -1994,8 +1994,8 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 14066,
-                    "Temp Written Blocks": 14204,
+                    "Temp Read Blocks": 14067,
+                    "Temp Written Blocks": 14224,
                     "Workers": [
                       {
                         "Worker Number": 0,
@@ -2033,8 +2033,8 @@
                         "Local Read Blocks": 0,
                         "Local Dirtied Blocks": 0,
                         "Local Written Blocks": 0,
-                        "Temp Read Blocks": 14066,
-                        "Temp Written Blocks": 14204,
+                        "Temp Read Blocks": 14067,
+                        "Temp Written Blocks": 14224,
                         "Workers": [],
                         "Plans": [
                           {
@@ -2059,8 +2059,8 @@
                             "Local Read Blocks": 0,
                             "Local Dirtied Blocks": 0,
                             "Local Written Blocks": 0,
-                            "Temp Read Blocks": 14066,
-                            "Temp Written Blocks": 14204,
+                            "Temp Read Blocks": 14067,
+                            "Temp Written Blocks": 14224,
                             "Workers": [],
                             "Plans": [
                               {
@@ -2113,7 +2113,7 @@
                                 "Local Dirtied Blocks": 0,
                                 "Local Written Blocks": 0,
                                 "Temp Read Blocks": 0,
-                                "Temp Written Blocks": 5424,
+                                "Temp Written Blocks": 5448,
                                 "Workers": [],
                                 "Plans": [
                                   {
@@ -2223,7 +2223,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.918,
+      "Planning Time": 0.901,
       "Triggers": [],
       "JIT": {
         "Functions": 66,
@@ -2234,7 +2234,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 2155.523
+      "Execution Time": 1316.173
     }
   }
 ]

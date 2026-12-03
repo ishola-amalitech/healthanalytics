@@ -1,4 +1,4 @@
-network_total,specialty_id,specialty,eligible_encounters,readmitted_encounters,readmission_pct,readmitted_including_same_day,readmission_pct_including_same_day
+network_total,specialty_id,specialty,eligible_encounters,readmitted_encounters,readmission_pct_1_to_30,readmitted_including_same_day,readmission_pct_0_to_30
 f,108,Oncology,14833,4060,27.37,4203,28.34
 f,106,General Surgery,7117,1805,25.36,1861,26.15
 f,104,General Medicine,15527,3817,24.58,3971,25.57

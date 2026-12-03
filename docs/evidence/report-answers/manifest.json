@@ -1,5 +1,7 @@
 {
   "batch_id": "lab-extract-v1",
+  "published_at": "2026-12-03T14:49:00.524014+00:00",
+  "snapshot_date": null,
   "source_counts": {
     "billing": 136612,
     "patients": 40520,
@@ -10,6 +12,25 @@
     "departments": 33,
     "specialties": 12
   },
+  "source_schema": "clinical",
+  "quality_counts": {
+    "code_exclusions": {
+      "diagnoses": {
+        "excluded_rows": 0,
+        "blank_code_rows": 0,
+        "unresolved_encounter_rows": 0
+      },
+      "procedures": {
+        "excluded_rows": 0,
+        "blank_code_rows": 0,
+        "unresolved_encounter_rows": 0
+      }
+    },
+    "unmatched_bills": 311,
+    "unknown_provider_assignments": 138688,
+    "unresolved_patient_encounters": 95
+  },
+  "refresh_number": 1,
   "reporting_counts": {
     "pairs": 235126,
     "billing": 136612,
@@ -18,6 +39,7 @@
     "readmitted_day_0_to_30": 33738,
     "readmitted_day_1_to_30": 32471
   },
+  "readmission_cutoff": "2026-08-31",
   "postgresql_version": "16.16 (Debian 16.16-1.pgdg13+1)",
   "results": {
     "01_monthly_specialty_activity.csv": {
@@ -30,7 +52,7 @@
     },
     "03_thirty_day_readmissions.csv": {
       "rows": 13,
-      "sha256": "8ae1ffb1b0a91881ff5990982503d9791d39e465937e04098861ffb762beb3a0"
+      "sha256": "0cb09d3b6ec86975591586977014bc9aa649bd93b4e8183e4e1b34bbe2f2703a"
     },
     "04_monthly_specialty_revenue.csv": {
       "rows": 312,
@@ -38,9 +60,9 @@
     }
   },
   "verification": {
-    "fresh_setup": true,
-    "setup_replay_kept_one_batch": true,
     "clinical_and_reporting_csv_match": true,
+    "code_exclusions_match_clinical_audit": true,
+    "unresolved_patient_count_matches_activity_report": true,
     "refresh_batch_replay": true,
     "forced_failure_preserved_all_four_reports": true
   }

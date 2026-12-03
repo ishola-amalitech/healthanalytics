@@ -249,9 +249,9 @@
       },
       "Settings": {},
       "Planning": {
-        "Shared Hit Blocks": 172,
-        "Shared Read Blocks": 36,
-        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 171,
+        "Shared Read Blocks": 37,
+        "Shared Dirtied Blocks": 2,
         "Shared Written Blocks": 0,
         "Local Hit Blocks": 0,
         "Local Read Blocks": 0,
@@ -260,7 +260,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.702,
+      "Planning Time": 1.205,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -271,7 +271,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 918.325
+      "Execution Time": 876.765
     }
   },
   {
@@ -535,7 +535,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.287,
+      "Planning Time": 1.091,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -546,7 +546,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 905.828
+      "Execution Time": 1010.467
     }
   },
   {
@@ -810,7 +810,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.675,
+      "Planning Time": 0.946,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -821,7 +821,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 981.325
+      "Execution Time": 832.036
     }
   },
   {
@@ -1085,7 +1085,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.917,
+      "Planning Time": 0.608,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -1096,7 +1096,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 922.802
+      "Execution Time": 629.663
     }
   },
   {
@@ -1360,7 +1360,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.763,
+      "Planning Time": 0.613,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -1371,7 +1371,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 898.92
+      "Execution Time": 637.492
     }
   },
   {
@@ -1635,7 +1635,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.861,
+      "Planning Time": 0.616,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -1646,7 +1646,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 910.129
+      "Execution Time": 649.816
     }
   }
 ]

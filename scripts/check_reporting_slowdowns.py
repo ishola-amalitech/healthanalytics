@@ -170,9 +170,7 @@ def main() -> None:
             refresh = refresh_reporting(container, "stats-check-4x", manifest)
             outputs = {
                 path.stem: hashlib.sha256(
-                    psql(container, path.read_text(encoding="utf-8"), "--csv").encode(
-                        "utf-8"
-                    )
+                    psql(container, path.read_text(encoding="utf-8"), "--csv").encode("utf-8")
                 ).hexdigest()
                 for path in sorted((ROOT / "scripts" / "baseline").glob("0[1-4]_*.sql"))
             }
@@ -180,12 +178,8 @@ def main() -> None:
                 args.output / "environment.json",
                 {
                     "scale": 4,
-                    "postgres_version": psql(
-                        container, "SHOW server_version;", "-A", "-t"
-                    ).strip(),
-                    "image_id": docker(
-                        "image", "inspect", IMAGE, "--format", "{{.Id}}"
-                    ).strip(),
+                    "postgres_version": psql(container, "SHOW server_version;", "-A", "-t").strip(),
+                    "image_id": docker("image", "inspect", IMAGE, "--format", "{{.Id}}").strip(),
                     "explain": EXPLAIN,
                     "warm_runs": WARM_RUNS,
                     "refresh_batch_id": refresh["batch"]["batch_id"],

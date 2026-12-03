@@ -1,0 +1,144 @@
+{
+  "synthetic_fixture": true,
+  "observations": [
+    {
+      "batch": {
+        "batch_id": "fixture-day-2",
+        "published_at": "2026-12-03T14:49:41.220392+00:00",
+        "snapshot_date": "2026-01-02",
+        "source_counts": {
+          "billing": 0,
+          "patients": 1,
+          "diagnoses": 4,
+          "providers": 1,
+          "encounters": 4,
+          "procedures": 4,
+          "departments": 2,
+          "specialties": 1
+        },
+        "source_schema": "fixture",
+        "quality_counts": {
+          "code_exclusions": {
+            "diagnoses": {
+              "excluded_rows": 3,
+              "blank_code_rows": 2,
+              "unresolved_encounter_rows": 2
+            },
+            "procedures": {
+              "excluded_rows": 3,
+              "blank_code_rows": 2,
+              "unresolved_encounter_rows": 2
+            }
+          },
+          "unmatched_bills": 0,
+          "unknown_provider_assignments": 1,
+          "unresolved_patient_encounters": 1
+        },
+        "refresh_number": 2,
+        "reporting_counts": {
+          "pairs": 1,
+          "billing": 0,
+          "encounters": 4,
+          "readmission_eligible": 0,
+          "readmitted_day_0_to_30": 0,
+          "readmitted_day_1_to_30": 0
+        },
+        "readmission_cutoff": "2026-01-02"
+      },
+      "synthetic_encounter_coverage": [
+        {
+          "admission_day": "2026-01-01",
+          "assigned_department": null,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-02",
+          "assigned_department": 1,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-02",
+          "assigned_department": 1,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-02",
+          "assigned_department": 1,
+          "recorded_department": 1
+        }
+      ]
+    },
+    {
+      "batch": {
+        "batch_id": "fixture-day-4",
+        "published_at": "2026-12-03T14:49:42.497038+00:00",
+        "snapshot_date": "2026-01-04",
+        "source_counts": {
+          "billing": 0,
+          "patients": 1,
+          "diagnoses": 4,
+          "providers": 1,
+          "encounters": 5,
+          "procedures": 4,
+          "departments": 2,
+          "specialties": 1
+        },
+        "source_schema": "fixture",
+        "quality_counts": {
+          "code_exclusions": {
+            "diagnoses": {
+              "excluded_rows": 3,
+              "blank_code_rows": 2,
+              "unresolved_encounter_rows": 2
+            },
+            "procedures": {
+              "excluded_rows": 3,
+              "blank_code_rows": 2,
+              "unresolved_encounter_rows": 2
+            }
+          },
+          "unmatched_bills": 0,
+          "unknown_provider_assignments": 1,
+          "unresolved_patient_encounters": 1
+        },
+        "refresh_number": 3,
+        "reporting_counts": {
+          "pairs": 1,
+          "billing": 0,
+          "encounters": 5,
+          "readmission_eligible": 0,
+          "readmitted_day_0_to_30": 0,
+          "readmitted_day_1_to_30": 0
+        },
+        "readmission_cutoff": "2026-01-04"
+      },
+      "synthetic_encounter_coverage": [
+        {
+          "admission_day": "2026-01-01",
+          "assigned_department": null,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-02",
+          "assigned_department": 1,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-02",
+          "assigned_department": 1,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-02",
+          "assigned_department": 1,
+          "recorded_department": 1
+        },
+        {
+          "admission_day": "2026-01-04",
+          "assigned_department": 2,
+          "recorded_department": 1
+        }
+      ]
+    }
+  ]
+}

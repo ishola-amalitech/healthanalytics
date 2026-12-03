@@ -23,12 +23,12 @@ checks, the previous figures remain available. [Refresh verification](04-reporti
 
 The four reports matched the answers calculated from the original data
 at both test sizes. At the larger size, about 1.66 million visits, all four
-reports took 2.5 seconds or less in typical repeat runs, within the proposed
+reports took 2.23 seconds or less in typical repeat runs, within the proposed
 three-second database target. The diagnosis and
-procedure report went from 8.64 to 0.51 seconds, and readmissions from
-7.46 to 1.13 seconds. At the smaller size, two reports ran slower than the
+procedure report went from 7.30 to 0.35 seconds, and readmissions from
+5.08 to 0.62 seconds. At the smaller size, two reports ran slower than the
 original queries, with both still under two seconds in repeat runs.
-[Performance results](05-reporting-performance.md)
+[Slowest 12× report and target](05-reporting-performance.md#activity-at-scale-12) · [Warm results](05-reporting-performance.md#warm-query-results)
 
 - **Billing.** In the supplied extract, 311 bills had no matching visit. Together they recorded
   636,177.56 in charges and zero payments. Finance can see the amounts

@@ -260,7 +260,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.743,
+      "Planning Time": 1.092,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -271,7 +271,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1079.198
+      "Execution Time": 715.688
     }
   },
   {
@@ -535,7 +535,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.781,
+      "Planning Time": 0.573,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -546,7 +546,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1020.67
+      "Execution Time": 608.25
     }
   },
   {
@@ -810,7 +810,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.348,
+      "Planning Time": 0.554,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -821,7 +821,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 890.694
+      "Execution Time": 633.725
     }
   },
   {
@@ -1085,7 +1085,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.732,
+      "Planning Time": 0.628,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -1096,7 +1096,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 926.421
+      "Execution Time": 588.254
     }
   },
   {
@@ -1360,7 +1360,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.741,
+      "Planning Time": 0.565,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -1371,7 +1371,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 775.198
+      "Execution Time": 595.072
     }
   },
   {
@@ -1635,7 +1635,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.789,
+      "Planning Time": 0.576,
       "Triggers": [],
       "JIT": {
         "Functions": 23,
@@ -1646,7 +1646,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 859.144
+      "Execution Time": 634.646
     }
   }
 ]

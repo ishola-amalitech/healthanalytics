@@ -221,9 +221,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.565,
+      "Planning Time": 0.558,
       "Triggers": [],
-      "Execution Time": 455.999
+      "Execution Time": 377.343
     }
   },
   {
@@ -448,9 +448,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.477,
+      "Planning Time": 0.343,
       "Triggers": [],
-      "Execution Time": 415.558
+      "Execution Time": 350.254
     }
   },
   {
@@ -675,9 +675,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.44,
+      "Planning Time": 0.337,
       "Triggers": [],
-      "Execution Time": 719.762
+      "Execution Time": 375.72
     }
   },
   {
@@ -902,9 +902,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.384,
+      "Planning Time": 0.32,
       "Triggers": [],
-      "Execution Time": 507.218
+      "Execution Time": 346.251
     }
   },
   {
@@ -1129,9 +1129,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.418,
+      "Planning Time": 0.324,
       "Triggers": [],
-      "Execution Time": 430.689
+      "Execution Time": 321.007
     }
   },
   {
@@ -1356,9 +1356,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.475,
+      "Planning Time": 0.342,
       "Triggers": [],
-      "Execution Time": 517.133
+      "Execution Time": 298.674
     }
   }
 ]

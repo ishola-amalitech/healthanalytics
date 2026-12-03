@@ -50,7 +50,7 @@ once in the encounter fact. [Baseline pair query](../../scripts/baseline/02_diag
   form the pairs at query time.** This stores fewer rows and suits reports
   that primarily use diagnoses or procedures independently. The combination
   report would still have to join and deduplicate the two sides on demand.
-  At 12×, the baseline pair report had an 8.64-second warm median. Storing
+  At 12×, the baseline pair report had an 7.30-second warm median. Storing
   the pairs moves that work into refresh. Measure the resulting query and
   refresh costs before judging the benefit.
 - **Keep only network-wide totals per pair.** This would make the ranking

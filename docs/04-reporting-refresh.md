@@ -65,8 +65,8 @@ documented separately. [Baseline performance](03-baseline-performance.md)
 
 | Scale | Encounters | Bills | Distinct pairs | Initial refresh wall time | Reports matched |
 |---|---:|---:|---:|---:|---:|
-| 4× | 554,752 | 546,448 | 940,504 | 74.054 s | 4 of 4 |
-| 12× | 1,664,256 | 1,639,344 | 2,821,512 | 287.470 s | 4 of 4 |
+| 4× | 554,752 | 546,448 | 940,504 | 79.804 s | 4 of 4 |
+| 12× | 1,664,256 | 1,639,344 | 2,821,512 | 207.618 s | 4 of 4 |
 
 ## Report output checksums
 
@@ -83,10 +83,25 @@ billing totals change even when ratios and the report grain stay the same.
 - Replaying a successful batch kept the reporting facts and ledger unchanged.
 - A forced billing insert failure after encounter replacement began restored
   the previous facts and kept the previous successful batch.
-- Three synthetic dated observations recorded one change and one unchanged
-  assignment. The encounter before the first observation kept an unknown
-  assignment, and the location of care remained independent.
+- Two synthetic dated observations verified a provider transfer. The
+  visit before the first observation kept an unknown assignment, and the
+  visit on the second observation date joined to the new assignment while
+  keeping its original location of care.
+  [Dated fixture evidence](evidence/report-answers/dated-fixture.json)
 - An older successful batch replay left the latest facts in place. A new
   batch with a stale observation date was rejected.
+
+The 4× replacement run used the same input under a new batch ID. Its
+four report fingerprints stayed the same. The ledger retained both
+successful entries and selected the replacement as current. Older fact
+versions are reclaimed by vacuum once readers release them.
+[Replacement verification](evidence/reporting/scale-4/replacement_verification.json)
+
+Reproduce the report exports, quality checks, rollback, and dated
+observations in a disposable PostgreSQL instance:
+
+```sh
+python3 scripts/check_refresh_contract.py --output /tmp/healthtech-refresh-repeat
+```
 
 [Refresh policy](adr/ADR-003-refresh-reporting-from-complete-snapshots.md)

@@ -9,8 +9,8 @@
         "Partial Mode": "Finalize",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 116810.6,
-        "Total Cost": 227096.15,
+        "Startup Cost": 116810.61,
+        "Total Cost": 227096.16,
         "Plan Rows": 254000,
         "Plan Width": 192,
         "Actual Rows": 312,
@@ -27,16 +27,16 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 10276,
-        "Temp Written Blocks": 10312,
+        "Temp Read Blocks": 10277,
+        "Temp Written Blocks": 10313,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 116810.6,
-            "Total Cost": 204871.15,
+            "Startup Cost": 116810.61,
+            "Total Cost": 204871.16,
             "Plan Rows": 508000,
             "Plan Width": 160,
             "Actual Rows": 936,
@@ -51,8 +51,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 10276,
-            "Temp Written Blocks": 10312,
+            "Temp Read Blocks": 10277,
+            "Temp Written Blocks": 10313,
             "Plans": [
               {
                 "Node Type": "Aggregate",
@@ -61,8 +61,8 @@
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 115810.57,
-                "Total Cost": 145235.32,
+                "Startup Cost": 115810.58,
+                "Total Cost": 145235.33,
                 "Plan Rows": 254000,
                 "Plan Width": 160,
                 "Actual Rows": 312,
@@ -79,8 +79,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 10276,
-                "Temp Written Blocks": 10312,
+                "Temp Read Blocks": 10277,
+                "Temp Written Blocks": 10313,
                 "Workers": [],
                 "Plans": [
                   {
@@ -88,8 +88,8 @@
                     "Parent Relationship": "Outer",
                     "Parallel Aware": false,
                     "Async Capable": false,
-                    "Startup Cost": 115810.57,
-                    "Total Cost": 117518.22,
+                    "Startup Cost": 115810.58,
+                    "Total Cost": 117518.23,
                     "Plan Rows": 683060,
                     "Plan Width": 57,
                     "Actual Rows": 546448,
@@ -99,7 +99,7 @@
                       "s.specialty_id"
                     ],
                     "Sort Method": "external merge",
-                    "Sort Space Used": 27288,
+                    "Sort Space Used": 27328,
                     "Sort Space Type": "Disk",
                     "Shared Hit Blocks": 140,
                     "Shared Read Blocks": 13413,
@@ -109,19 +109,19 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 10276,
-                    "Temp Written Blocks": 10312,
+                    "Temp Read Blocks": 10277,
+                    "Temp Written Blocks": 10313,
                     "Workers": [
                       {
                         "Worker Number": 0,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 28000,
+                        "Sort Space Used": 27128,
                         "Sort Space Type": "Disk"
                       },
                       {
                         "Worker Number": 1,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 26920,
+                        "Sort Space Used": 27760,
                         "Sort Space Type": "Disk"
                       }
                     ],
@@ -133,7 +133,7 @@
                         "Async Capable": false,
                         "Join Type": "Left",
                         "Startup Cost": 99.43,
-                        "Total Cost": 23933.41,
+                        "Total Cost": 23933.42,
                         "Plan Rows": 683060,
                         "Plan Width": 57,
                         "Actual Rows": 546448,
@@ -338,7 +338,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 2.222,
+      "Planning Time": 1.305,
       "Triggers": [],
       "JIT": {
         "Functions": 72,
@@ -349,7 +349,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1555.688
+      "Execution Time": 947.053
     }
   },
   {
@@ -362,8 +362,8 @@
         "Partial Mode": "Finalize",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 116810.6,
-        "Total Cost": 227096.15,
+        "Startup Cost": 116810.61,
+        "Total Cost": 227096.16,
         "Plan Rows": 254000,
         "Plan Width": 192,
         "Actual Rows": 312,
@@ -380,16 +380,16 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 10276,
-        "Temp Written Blocks": 10312,
+        "Temp Read Blocks": 10277,
+        "Temp Written Blocks": 10313,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 116810.6,
-            "Total Cost": 204871.15,
+            "Startup Cost": 116810.61,
+            "Total Cost": 204871.16,
             "Plan Rows": 508000,
             "Plan Width": 160,
             "Actual Rows": 936,
@@ -404,8 +404,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 10276,
-            "Temp Written Blocks": 10312,
+            "Temp Read Blocks": 10277,
+            "Temp Written Blocks": 10313,
             "Plans": [
               {
                 "Node Type": "Aggregate",
@@ -414,8 +414,8 @@
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 115810.57,
-                "Total Cost": 145235.32,
+                "Startup Cost": 115810.58,
+                "Total Cost": 145235.33,
                 "Plan Rows": 254000,
                 "Plan Width": 160,
                 "Actual Rows": 312,
@@ -432,8 +432,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 10276,
-                "Temp Written Blocks": 10312,
+                "Temp Read Blocks": 10277,
+                "Temp Written Blocks": 10313,
                 "Workers": [],
                 "Plans": [
                   {
@@ -441,8 +441,8 @@
                     "Parent Relationship": "Outer",
                     "Parallel Aware": false,
                     "Async Capable": false,
-                    "Startup Cost": 115810.57,
-                    "Total Cost": 117518.22,
+                    "Startup Cost": 115810.58,
+                    "Total Cost": 117518.23,
                     "Plan Rows": 683060,
                     "Plan Width": 57,
                     "Actual Rows": 546448,
@@ -452,7 +452,7 @@
                       "s.specialty_id"
                     ],
                     "Sort Method": "external merge",
-                    "Sort Space Used": 27736,
+                    "Sort Space Used": 29752,
                     "Sort Space Type": "Disk",
                     "Shared Hit Blocks": 241,
                     "Shared Read Blocks": 13312,
@@ -462,19 +462,19 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 10276,
-                    "Temp Written Blocks": 10312,
+                    "Temp Read Blocks": 10277,
+                    "Temp Written Blocks": 10313,
                     "Workers": [
                       {
                         "Worker Number": 0,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 26808,
+                        "Sort Space Used": 24864,
                         "Sort Space Type": "Disk"
                       },
                       {
                         "Worker Number": 1,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 27664,
+                        "Sort Space Used": 27600,
                         "Sort Space Type": "Disk"
                       }
                     ],
@@ -486,7 +486,7 @@
                         "Async Capable": false,
                         "Join Type": "Left",
                         "Startup Cost": 99.43,
-                        "Total Cost": 23933.41,
+                        "Total Cost": 23933.42,
                         "Plan Rows": 683060,
                         "Plan Width": 57,
                         "Actual Rows": 546448,
@@ -691,7 +691,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.871,
+      "Planning Time": 0.687,
       "Triggers": [],
       "JIT": {
         "Functions": 72,
@@ -702,7 +702,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1560.084
+      "Execution Time": 885.498
     }
   },
   {
@@ -715,8 +715,8 @@
         "Partial Mode": "Finalize",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 116810.6,
-        "Total Cost": 227096.15,
+        "Startup Cost": 116810.61,
+        "Total Cost": 227096.16,
         "Plan Rows": 254000,
         "Plan Width": 192,
         "Actual Rows": 312,
@@ -734,15 +734,15 @@
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
         "Temp Read Blocks": 10277,
-        "Temp Written Blocks": 10312,
+        "Temp Written Blocks": 10313,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 116810.6,
-            "Total Cost": 204871.15,
+            "Startup Cost": 116810.61,
+            "Total Cost": 204871.16,
             "Plan Rows": 508000,
             "Plan Width": 160,
             "Actual Rows": 936,
@@ -758,7 +758,7 @@
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
             "Temp Read Blocks": 10277,
-            "Temp Written Blocks": 10312,
+            "Temp Written Blocks": 10313,
             "Plans": [
               {
                 "Node Type": "Aggregate",
@@ -767,8 +767,8 @@
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 115810.57,
-                "Total Cost": 145235.32,
+                "Startup Cost": 115810.58,
+                "Total Cost": 145235.33,
                 "Plan Rows": 254000,
                 "Plan Width": 160,
                 "Actual Rows": 312,
@@ -786,7 +786,7 @@
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
                 "Temp Read Blocks": 10277,
-                "Temp Written Blocks": 10312,
+                "Temp Written Blocks": 10313,
                 "Workers": [],
                 "Plans": [
                   {
@@ -794,8 +794,8 @@
                     "Parent Relationship": "Outer",
                     "Parallel Aware": false,
                     "Async Capable": false,
-                    "Startup Cost": 115810.57,
-                    "Total Cost": 117518.22,
+                    "Startup Cost": 115810.58,
+                    "Total Cost": 117518.23,
                     "Plan Rows": 683060,
                     "Plan Width": 57,
                     "Actual Rows": 546448,
@@ -805,7 +805,7 @@
                       "s.specialty_id"
                     ],
                     "Sort Method": "external merge",
-                    "Sort Space Used": 27880,
+                    "Sort Space Used": 27248,
                     "Sort Space Type": "Disk",
                     "Shared Hit Blocks": 337,
                     "Shared Read Blocks": 13216,
@@ -816,18 +816,18 @@
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
                     "Temp Read Blocks": 10277,
-                    "Temp Written Blocks": 10312,
+                    "Temp Written Blocks": 10313,
                     "Workers": [
                       {
                         "Worker Number": 0,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 27760,
+                        "Sort Space Used": 25920,
                         "Sort Space Type": "Disk"
                       },
                       {
                         "Worker Number": 1,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 26576,
+                        "Sort Space Used": 29048,
                         "Sort Space Type": "Disk"
                       }
                     ],
@@ -839,7 +839,7 @@
                         "Async Capable": false,
                         "Join Type": "Left",
                         "Startup Cost": 99.43,
-                        "Total Cost": 23933.41,
+                        "Total Cost": 23933.42,
                         "Plan Rows": 683060,
                         "Plan Width": 57,
                         "Actual Rows": 546448,
@@ -1044,7 +1044,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.984,
+      "Planning Time": 0.676,
       "Triggers": [],
       "JIT": {
         "Functions": 72,
@@ -1055,7 +1055,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1359.849
+      "Execution Time": 961.256
     }
   },
   {
@@ -1068,8 +1068,8 @@
         "Partial Mode": "Finalize",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 116810.6,
-        "Total Cost": 227096.15,
+        "Startup Cost": 116810.61,
+        "Total Cost": 227096.16,
         "Plan Rows": 254000,
         "Plan Width": 192,
         "Actual Rows": 312,
@@ -1086,16 +1086,16 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 10278,
-        "Temp Written Blocks": 10313,
+        "Temp Read Blocks": 10276,
+        "Temp Written Blocks": 10311,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 116810.6,
-            "Total Cost": 204871.15,
+            "Startup Cost": 116810.61,
+            "Total Cost": 204871.16,
             "Plan Rows": 508000,
             "Plan Width": 160,
             "Actual Rows": 936,
@@ -1110,8 +1110,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 10278,
-            "Temp Written Blocks": 10313,
+            "Temp Read Blocks": 10276,
+            "Temp Written Blocks": 10311,
             "Plans": [
               {
                 "Node Type": "Aggregate",
@@ -1120,8 +1120,8 @@
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 115810.57,
-                "Total Cost": 145235.32,
+                "Startup Cost": 115810.58,
+                "Total Cost": 145235.33,
                 "Plan Rows": 254000,
                 "Plan Width": 160,
                 "Actual Rows": 312,
@@ -1138,8 +1138,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 10278,
-                "Temp Written Blocks": 10313,
+                "Temp Read Blocks": 10276,
+                "Temp Written Blocks": 10311,
                 "Workers": [],
                 "Plans": [
                   {
@@ -1147,8 +1147,8 @@
                     "Parent Relationship": "Outer",
                     "Parallel Aware": false,
                     "Async Capable": false,
-                    "Startup Cost": 115810.57,
-                    "Total Cost": 117518.22,
+                    "Startup Cost": 115810.58,
+                    "Total Cost": 117518.23,
                     "Plan Rows": 683060,
                     "Plan Width": 57,
                     "Actual Rows": 546448,
@@ -1158,7 +1158,7 @@
                       "s.specialty_id"
                     ],
                     "Sort Method": "external merge",
-                    "Sort Space Used": 29016,
+                    "Sort Space Used": 31040,
                     "Sort Space Type": "Disk",
                     "Shared Hit Blocks": 433,
                     "Shared Read Blocks": 13120,
@@ -1168,19 +1168,19 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 10278,
-                    "Temp Written Blocks": 10313,
+                    "Temp Read Blocks": 10276,
+                    "Temp Written Blocks": 10311,
                     "Workers": [
                       {
                         "Worker Number": 0,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 27072,
+                        "Sort Space Used": 27432,
                         "Sort Space Type": "Disk"
                       },
                       {
                         "Worker Number": 1,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 26136,
+                        "Sort Space Used": 23736,
                         "Sort Space Type": "Disk"
                       }
                     ],
@@ -1192,7 +1192,7 @@
                         "Async Capable": false,
                         "Join Type": "Left",
                         "Startup Cost": 99.43,
-                        "Total Cost": 23933.41,
+                        "Total Cost": 23933.42,
                         "Plan Rows": 683060,
                         "Plan Width": 57,
                         "Actual Rows": 546448,
@@ -1397,7 +1397,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.519,
+      "Planning Time": 0.69,
       "Triggers": [],
       "JIT": {
         "Functions": 72,
@@ -1408,7 +1408,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1261.728
+      "Execution Time": 997.261
     }
   },
   {
@@ -1421,8 +1421,8 @@
         "Partial Mode": "Finalize",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 116810.6,
-        "Total Cost": 227096.15,
+        "Startup Cost": 116810.61,
+        "Total Cost": 227096.16,
         "Plan Rows": 254000,
         "Plan Width": 192,
         "Actual Rows": 312,
@@ -1439,16 +1439,16 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 10278,
-        "Temp Written Blocks": 10313,
+        "Temp Read Blocks": 10276,
+        "Temp Written Blocks": 10312,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 116810.6,
-            "Total Cost": 204871.15,
+            "Startup Cost": 116810.61,
+            "Total Cost": 204871.16,
             "Plan Rows": 508000,
             "Plan Width": 160,
             "Actual Rows": 936,
@@ -1463,8 +1463,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 10278,
-            "Temp Written Blocks": 10313,
+            "Temp Read Blocks": 10276,
+            "Temp Written Blocks": 10312,
             "Plans": [
               {
                 "Node Type": "Aggregate",
@@ -1473,8 +1473,8 @@
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 115810.57,
-                "Total Cost": 145235.32,
+                "Startup Cost": 115810.58,
+                "Total Cost": 145235.33,
                 "Plan Rows": 254000,
                 "Plan Width": 160,
                 "Actual Rows": 312,
@@ -1491,8 +1491,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 10278,
-                "Temp Written Blocks": 10313,
+                "Temp Read Blocks": 10276,
+                "Temp Written Blocks": 10312,
                 "Workers": [],
                 "Plans": [
                   {
@@ -1500,8 +1500,8 @@
                     "Parent Relationship": "Outer",
                     "Parallel Aware": false,
                     "Async Capable": false,
-                    "Startup Cost": 115810.57,
-                    "Total Cost": 117518.22,
+                    "Startup Cost": 115810.58,
+                    "Total Cost": 117518.23,
                     "Plan Rows": 683060,
                     "Plan Width": 57,
                     "Actual Rows": 546448,
@@ -1511,7 +1511,7 @@
                       "s.specialty_id"
                     ],
                     "Sort Method": "external merge",
-                    "Sort Space Used": 26792,
+                    "Sort Space Used": 29128,
                     "Sort Space Type": "Disk",
                     "Shared Hit Blocks": 529,
                     "Shared Read Blocks": 13024,
@@ -1521,19 +1521,19 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 10278,
-                    "Temp Written Blocks": 10313,
+                    "Temp Read Blocks": 10276,
+                    "Temp Written Blocks": 10312,
                     "Workers": [
                       {
                         "Worker Number": 0,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 24568,
+                        "Sort Space Used": 25656,
                         "Sort Space Type": "Disk"
                       },
                       {
                         "Worker Number": 1,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 30864,
+                        "Sort Space Used": 27424,
                         "Sort Space Type": "Disk"
                       }
                     ],
@@ -1545,7 +1545,7 @@
                         "Async Capable": false,
                         "Join Type": "Left",
                         "Startup Cost": 99.43,
-                        "Total Cost": 23933.41,
+                        "Total Cost": 23933.42,
                         "Plan Rows": 683060,
                         "Plan Width": 57,
                         "Actual Rows": 546448,
@@ -1750,7 +1750,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.722,
+      "Planning Time": 0.688,
       "Triggers": [],
       "JIT": {
         "Functions": 72,
@@ -1761,7 +1761,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 967.542
+      "Execution Time": 919.798
     }
   },
   {
@@ -1774,8 +1774,8 @@
         "Partial Mode": "Finalize",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 116810.6,
-        "Total Cost": 227096.15,
+        "Startup Cost": 116810.61,
+        "Total Cost": 227096.16,
         "Plan Rows": 254000,
         "Plan Width": 192,
         "Actual Rows": 312,
@@ -1792,16 +1792,16 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 10279,
-        "Temp Written Blocks": 10314,
+        "Temp Read Blocks": 10276,
+        "Temp Written Blocks": 10312,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 116810.6,
-            "Total Cost": 204871.15,
+            "Startup Cost": 116810.61,
+            "Total Cost": 204871.16,
             "Plan Rows": 508000,
             "Plan Width": 160,
             "Actual Rows": 936,
@@ -1816,8 +1816,8 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 10279,
-            "Temp Written Blocks": 10314,
+            "Temp Read Blocks": 10276,
+            "Temp Written Blocks": 10312,
             "Plans": [
               {
                 "Node Type": "Aggregate",
@@ -1826,8 +1826,8 @@
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 115810.57,
-                "Total Cost": 145235.32,
+                "Startup Cost": 115810.58,
+                "Total Cost": 145235.33,
                 "Plan Rows": 254000,
                 "Plan Width": 160,
                 "Actual Rows": 312,
@@ -1844,8 +1844,8 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 10279,
-                "Temp Written Blocks": 10314,
+                "Temp Read Blocks": 10276,
+                "Temp Written Blocks": 10312,
                 "Workers": [],
                 "Plans": [
                   {
@@ -1853,8 +1853,8 @@
                     "Parent Relationship": "Outer",
                     "Parallel Aware": false,
                     "Async Capable": false,
-                    "Startup Cost": 115810.57,
-                    "Total Cost": 117518.22,
+                    "Startup Cost": 115810.58,
+                    "Total Cost": 117518.23,
                     "Plan Rows": 683060,
                     "Plan Width": 57,
                     "Actual Rows": 546448,
@@ -1864,7 +1864,7 @@
                       "s.specialty_id"
                     ],
                     "Sort Method": "external merge",
-                    "Sort Space Used": 26792,
+                    "Sort Space Used": 29120,
                     "Sort Space Type": "Disk",
                     "Shared Hit Blocks": 625,
                     "Shared Read Blocks": 12928,
@@ -1874,19 +1874,19 @@
                     "Local Read Blocks": 0,
                     "Local Dirtied Blocks": 0,
                     "Local Written Blocks": 0,
-                    "Temp Read Blocks": 10279,
-                    "Temp Written Blocks": 10314,
+                    "Temp Read Blocks": 10276,
+                    "Temp Written Blocks": 10312,
                     "Workers": [
                       {
                         "Worker Number": 0,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 26424,
+                        "Sort Space Used": 27096,
                         "Sort Space Type": "Disk"
                       },
                       {
                         "Worker Number": 1,
                         "Sort Method": "external merge",
-                        "Sort Space Used": 29016,
+                        "Sort Space Used": 25992,
                         "Sort Space Type": "Disk"
                       }
                     ],
@@ -1898,7 +1898,7 @@
                         "Async Capable": false,
                         "Join Type": "Left",
                         "Startup Cost": 99.43,
-                        "Total Cost": 23933.41,
+                        "Total Cost": 23933.42,
                         "Plan Rows": 683060,
                         "Plan Width": 57,
                         "Actual Rows": 546448,
@@ -2103,7 +2103,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.886,
+      "Planning Time": 0.712,
       "Triggers": [],
       "JIT": {
         "Functions": 72,
@@ -2114,7 +2114,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1008.398
+      "Execution Time": 936.379
     }
   }
 ]

@@ -9,17 +9,17 @@
         "Partial Mode": "Simple",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 51732.21,
-        "Total Cost": 127035.88,
+        "Startup Cost": 52523.21,
+        "Total Cost": 128155.38,
         "Plan Rows": 26280,
-        "Plan Width": 96,
+        "Plan Width": 128,
         "Actual Rows": 864,
         "Actual Loops": 1,
         "Group Key": [
           "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))"
+          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 207,
         "Shared Read Blocks": 7622,
@@ -29,18 +29,18 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 3264,
-        "Temp Written Blocks": 3274,
+        "Temp Read Blocks": 3993,
+        "Temp Written Blocks": 4005,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 51732.21,
-            "Total Cost": 116342.22,
+            "Startup Cost": 52523.21,
+            "Total Cost": 117133.22,
             "Plan Rows": 554752,
-            "Plan Width": 76,
+            "Plan Width": 86,
             "Actual Rows": 554752,
             "Actual Loops": 1,
             "Workers Planned": 2,
@@ -53,29 +53,29 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 3264,
-            "Temp Written Blocks": 3274,
+            "Temp Read Blocks": 3993,
+            "Temp Written Blocks": 4005,
             "Plans": [
               {
                 "Node Type": "Sort",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 50732.18,
-                "Total Cost": 51310.05,
+                "Startup Cost": 51523.18,
+                "Total Cost": 52101.05,
                 "Plan Rows": 231147,
-                "Plan Width": 76,
+                "Plan Width": 86,
                 "Actual Rows": 184917,
                 "Actual Loops": 3,
                 "Sort Key": [
                   "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))",
+                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)",
                   "p.patient_id"
                 ],
                 "Sort Method": "external merge",
-                "Sort Space Used": 8640,
+                "Sort Space Used": 10336,
                 "Sort Space Type": "Disk",
                 "Shared Hit Blocks": 207,
                 "Shared Read Blocks": 7622,
@@ -85,19 +85,19 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 3264,
-                "Temp Written Blocks": 3274,
+                "Temp Read Blocks": 3993,
+                "Temp Written Blocks": 4005,
                 "Workers": [
                   {
                     "Worker Number": 0,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8640,
+                    "Sort Space Used": 11000,
                     "Sort Space Type": "Disk"
                   },
                   {
                     "Worker Number": 1,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8832,
+                    "Sort Space Used": 10608,
                     "Sort Space Type": "Disk"
                   }
                 ],
@@ -111,7 +111,7 @@
                     "Startup Cost": 3690.44,
                     "Total Cost": 19866.28,
                     "Plan Rows": 231147,
-                    "Plan Width": 76,
+                    "Plan Width": 86,
                     "Actual Rows": 184917,
                     "Actual Loops": 3,
                     "Inner Unique": true,
@@ -312,7 +312,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.629,
+      "Planning Time": 0.992,
       "Triggers": [],
       "JIT": {
         "Functions": 57,
@@ -323,7 +323,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1224.599
+      "Execution Time": 1013.174
     }
   },
   {
@@ -336,17 +336,17 @@
         "Partial Mode": "Simple",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 51732.21,
-        "Total Cost": 127035.88,
+        "Startup Cost": 52523.21,
+        "Total Cost": 128155.38,
         "Plan Rows": 26280,
-        "Plan Width": 96,
+        "Plan Width": 128,
         "Actual Rows": 864,
         "Actual Loops": 1,
         "Group Key": [
           "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))"
+          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 1845,
         "Shared Read Blocks": 5984,
@@ -356,18 +356,18 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 3265,
-        "Temp Written Blocks": 3276,
+        "Temp Read Blocks": 3993,
+        "Temp Written Blocks": 4005,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 51732.21,
-            "Total Cost": 116342.22,
+            "Startup Cost": 52523.21,
+            "Total Cost": 117133.22,
             "Plan Rows": 554752,
-            "Plan Width": 76,
+            "Plan Width": 86,
             "Actual Rows": 554752,
             "Actual Loops": 1,
             "Workers Planned": 2,
@@ -380,29 +380,29 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 3265,
-            "Temp Written Blocks": 3276,
+            "Temp Read Blocks": 3993,
+            "Temp Written Blocks": 4005,
             "Plans": [
               {
                 "Node Type": "Sort",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 50732.18,
-                "Total Cost": 51310.05,
+                "Startup Cost": 51523.18,
+                "Total Cost": 52101.05,
                 "Plan Rows": 231147,
-                "Plan Width": 76,
+                "Plan Width": 86,
                 "Actual Rows": 184917,
                 "Actual Loops": 3,
                 "Sort Key": [
                   "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))",
+                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)",
                   "p.patient_id"
                 ],
                 "Sort Method": "external merge",
-                "Sort Space Used": 8832,
+                "Sort Space Used": 9872,
                 "Sort Space Type": "Disk",
                 "Shared Hit Blocks": 1845,
                 "Shared Read Blocks": 5984,
@@ -412,19 +412,19 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 3265,
-                "Temp Written Blocks": 3276,
+                "Temp Read Blocks": 3993,
+                "Temp Written Blocks": 4005,
                 "Workers": [
                   {
                     "Worker Number": 0,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8648,
+                    "Sort Space Used": 10912,
                     "Sort Space Type": "Disk"
                   },
                   {
                     "Worker Number": 1,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8640,
+                    "Sort Space Used": 11160,
                     "Sort Space Type": "Disk"
                   }
                 ],
@@ -438,7 +438,7 @@
                     "Startup Cost": 3690.44,
                     "Total Cost": 19866.28,
                     "Plan Rows": 231147,
-                    "Plan Width": 76,
+                    "Plan Width": 86,
                     "Actual Rows": 184917,
                     "Actual Loops": 3,
                     "Inner Unique": true,
@@ -639,7 +639,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.656,
+      "Planning Time": 1.06,
       "Triggers": [],
       "JIT": {
         "Functions": 57,
@@ -650,7 +650,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1086.252
+      "Execution Time": 1229.876
     }
   },
   {
@@ -663,17 +663,17 @@
         "Partial Mode": "Simple",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 51732.21,
-        "Total Cost": 127035.88,
+        "Startup Cost": 52523.21,
+        "Total Cost": 128155.38,
         "Plan Rows": 26280,
-        "Plan Width": 96,
+        "Plan Width": 128,
         "Actual Rows": 864,
         "Actual Loops": 1,
         "Group Key": [
           "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))"
+          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 1941,
         "Shared Read Blocks": 5888,
@@ -683,18 +683,18 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 3265,
-        "Temp Written Blocks": 3275,
+        "Temp Read Blocks": 3993,
+        "Temp Written Blocks": 4005,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 51732.21,
-            "Total Cost": 116342.22,
+            "Startup Cost": 52523.21,
+            "Total Cost": 117133.22,
             "Plan Rows": 554752,
-            "Plan Width": 76,
+            "Plan Width": 86,
             "Actual Rows": 554752,
             "Actual Loops": 1,
             "Workers Planned": 2,
@@ -707,29 +707,29 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 3265,
-            "Temp Written Blocks": 3275,
+            "Temp Read Blocks": 3993,
+            "Temp Written Blocks": 4005,
             "Plans": [
               {
                 "Node Type": "Sort",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 50732.18,
-                "Total Cost": 51310.05,
+                "Startup Cost": 51523.18,
+                "Total Cost": 52101.05,
                 "Plan Rows": 231147,
-                "Plan Width": 76,
+                "Plan Width": 86,
                 "Actual Rows": 184917,
                 "Actual Loops": 3,
                 "Sort Key": [
                   "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))",
+                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)",
                   "p.patient_id"
                 ],
                 "Sort Method": "external merge",
-                "Sort Space Used": 8640,
+                "Sort Space Used": 11272,
                 "Sort Space Type": "Disk",
                 "Shared Hit Blocks": 1941,
                 "Shared Read Blocks": 5888,
@@ -739,19 +739,19 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 3265,
-                "Temp Written Blocks": 3275,
+                "Temp Read Blocks": 3993,
+                "Temp Written Blocks": 4005,
                 "Workers": [
                   {
                     "Worker Number": 0,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8640,
+                    "Sort Space Used": 10168,
                     "Sort Space Type": "Disk"
                   },
                   {
                     "Worker Number": 1,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8840,
+                    "Sort Space Used": 10504,
                     "Sort Space Type": "Disk"
                   }
                 ],
@@ -765,7 +765,7 @@
                     "Startup Cost": 3690.44,
                     "Total Cost": 19866.28,
                     "Plan Rows": 231147,
-                    "Plan Width": 76,
+                    "Plan Width": 86,
                     "Actual Rows": 184917,
                     "Actual Loops": 3,
                     "Inner Unique": true,
@@ -966,7 +966,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.826,
+      "Planning Time": 0.646,
       "Triggers": [],
       "JIT": {
         "Functions": 57,
@@ -977,7 +977,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1564.54
+      "Execution Time": 1006.059
     }
   },
   {
@@ -990,17 +990,17 @@
         "Partial Mode": "Simple",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 51732.21,
-        "Total Cost": 127035.88,
+        "Startup Cost": 52523.21,
+        "Total Cost": 128155.38,
         "Plan Rows": 26280,
-        "Plan Width": 96,
+        "Plan Width": 128,
         "Actual Rows": 864,
         "Actual Loops": 1,
         "Group Key": [
           "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))"
+          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 2037,
         "Shared Read Blocks": 5792,
@@ -1010,18 +1010,18 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 3264,
-        "Temp Written Blocks": 3274,
+        "Temp Read Blocks": 3993,
+        "Temp Written Blocks": 4005,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 51732.21,
-            "Total Cost": 116342.22,
+            "Startup Cost": 52523.21,
+            "Total Cost": 117133.22,
             "Plan Rows": 554752,
-            "Plan Width": 76,
+            "Plan Width": 86,
             "Actual Rows": 554752,
             "Actual Loops": 1,
             "Workers Planned": 2,
@@ -1034,29 +1034,29 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 3264,
-            "Temp Written Blocks": 3274,
+            "Temp Read Blocks": 3993,
+            "Temp Written Blocks": 4005,
             "Plans": [
               {
                 "Node Type": "Sort",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 50732.18,
-                "Total Cost": 51310.05,
+                "Startup Cost": 51523.18,
+                "Total Cost": 52101.05,
                 "Plan Rows": 231147,
-                "Plan Width": 76,
+                "Plan Width": 86,
                 "Actual Rows": 184917,
                 "Actual Loops": 3,
                 "Sort Key": [
                   "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))",
+                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)",
                   "p.patient_id"
                 ],
                 "Sort Method": "external merge",
-                "Sort Space Used": 8640,
+                "Sort Space Used": 10640,
                 "Sort Space Type": "Disk",
                 "Shared Hit Blocks": 2037,
                 "Shared Read Blocks": 5792,
@@ -1066,19 +1066,19 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 3264,
-                "Temp Written Blocks": 3274,
+                "Temp Read Blocks": 3993,
+                "Temp Written Blocks": 4005,
                 "Workers": [
                   {
                     "Worker Number": 0,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8640,
+                    "Sort Space Used": 10024,
                     "Sort Space Type": "Disk"
                   },
                   {
                     "Worker Number": 1,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8832,
+                    "Sort Space Used": 11280,
                     "Sort Space Type": "Disk"
                   }
                 ],
@@ -1092,7 +1092,7 @@
                     "Startup Cost": 3690.44,
                     "Total Cost": 19866.28,
                     "Plan Rows": 231147,
-                    "Plan Width": 76,
+                    "Plan Width": 86,
                     "Actual Rows": 184917,
                     "Actual Loops": 3,
                     "Inner Unique": true,
@@ -1232,7 +1232,7 @@
                         "Original Hash Buckets": 262144,
                         "Hash Batches": 1,
                         "Original Hash Batches": 1,
-                        "Peak Memory Usage": 8448,
+                        "Peak Memory Usage": 8416,
                         "Shared Hit Blocks": 1544,
                         "Shared Read Blocks": 0,
                         "Shared Dirtied Blocks": 0,
@@ -1293,7 +1293,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.753,
+      "Planning Time": 0.626,
       "Triggers": [],
       "JIT": {
         "Functions": 57,
@@ -1304,7 +1304,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1578.979
+      "Execution Time": 1151.173
     }
   },
   {
@@ -1317,17 +1317,17 @@
         "Partial Mode": "Simple",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 51732.21,
-        "Total Cost": 127035.88,
+        "Startup Cost": 52523.21,
+        "Total Cost": 128155.38,
         "Plan Rows": 26280,
-        "Plan Width": 96,
+        "Plan Width": 128,
         "Actual Rows": 864,
         "Actual Loops": 1,
         "Group Key": [
           "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))"
+          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 2133,
         "Shared Read Blocks": 5696,
@@ -1337,18 +1337,18 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 3265,
-        "Temp Written Blocks": 3275,
+        "Temp Read Blocks": 3993,
+        "Temp Written Blocks": 4005,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 51732.21,
-            "Total Cost": 116342.22,
+            "Startup Cost": 52523.21,
+            "Total Cost": 117133.22,
             "Plan Rows": 554752,
-            "Plan Width": 76,
+            "Plan Width": 86,
             "Actual Rows": 554752,
             "Actual Loops": 1,
             "Workers Planned": 2,
@@ -1361,29 +1361,29 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 3265,
-            "Temp Written Blocks": 3275,
+            "Temp Read Blocks": 3993,
+            "Temp Written Blocks": 4005,
             "Plans": [
               {
                 "Node Type": "Sort",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 50732.18,
-                "Total Cost": 51310.05,
+                "Startup Cost": 51523.18,
+                "Total Cost": 52101.05,
                 "Plan Rows": 231147,
-                "Plan Width": 76,
+                "Plan Width": 86,
                 "Actual Rows": 184917,
                 "Actual Loops": 3,
                 "Sort Key": [
                   "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))",
+                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)",
                   "p.patient_id"
                 ],
                 "Sort Method": "external merge",
-                "Sort Space Used": 8640,
+                "Sort Space Used": 10384,
                 "Sort Space Type": "Disk",
                 "Shared Hit Blocks": 2133,
                 "Shared Read Blocks": 5696,
@@ -1393,19 +1393,19 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 3265,
-                "Temp Written Blocks": 3275,
+                "Temp Read Blocks": 3993,
+                "Temp Written Blocks": 4005,
                 "Workers": [
                   {
                     "Worker Number": 0,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8640,
+                    "Sort Space Used": 11416,
                     "Sort Space Type": "Disk"
                   },
                   {
                     "Worker Number": 1,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8840,
+                    "Sort Space Used": 10144,
                     "Sort Space Type": "Disk"
                   }
                 ],
@@ -1419,7 +1419,7 @@
                     "Startup Cost": 3690.44,
                     "Total Cost": 19866.28,
                     "Plan Rows": 231147,
-                    "Plan Width": 76,
+                    "Plan Width": 86,
                     "Actual Rows": 184917,
                     "Actual Loops": 3,
                     "Inner Unique": true,
@@ -1620,7 +1620,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.926,
+      "Planning Time": 0.726,
       "Triggers": [],
       "JIT": {
         "Functions": 57,
@@ -1631,7 +1631,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1199.435
+      "Execution Time": 1528.608
     }
   },
   {
@@ -1644,17 +1644,17 @@
         "Partial Mode": "Simple",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 51732.21,
-        "Total Cost": 127035.88,
+        "Startup Cost": 52523.21,
+        "Total Cost": 128155.38,
         "Plan Rows": 26280,
-        "Plan Width": 96,
+        "Plan Width": 128,
         "Actual Rows": 864,
         "Actual Loops": 1,
         "Group Key": [
           "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
           "s.specialty_id",
-          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-          "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))"
+          "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+          "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)"
         ],
         "Shared Hit Blocks": 2229,
         "Shared Read Blocks": 5600,
@@ -1664,18 +1664,18 @@
         "Local Read Blocks": 0,
         "Local Dirtied Blocks": 0,
         "Local Written Blocks": 0,
-        "Temp Read Blocks": 3265,
-        "Temp Written Blocks": 3276,
+        "Temp Read Blocks": 3994,
+        "Temp Written Blocks": 4006,
         "Plans": [
           {
             "Node Type": "Gather Merge",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 51732.21,
-            "Total Cost": 116342.22,
+            "Startup Cost": 52523.21,
+            "Total Cost": 117133.22,
             "Plan Rows": 554752,
-            "Plan Width": 76,
+            "Plan Width": 86,
             "Actual Rows": 554752,
             "Actual Loops": 1,
             "Workers Planned": 2,
@@ -1688,29 +1688,29 @@
             "Local Read Blocks": 0,
             "Local Dirtied Blocks": 0,
             "Local Written Blocks": 0,
-            "Temp Read Blocks": 3265,
-            "Temp Written Blocks": 3276,
+            "Temp Read Blocks": 3994,
+            "Temp Written Blocks": 4006,
             "Plans": [
               {
                 "Node Type": "Sort",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 50732.18,
-                "Total Cost": 51310.05,
+                "Startup Cost": 51523.18,
+                "Total Cost": 52101.05,
                 "Plan Rows": 231147,
-                "Plan Width": 76,
+                "Plan Width": 86,
                 "Actual Rows": 184917,
                 "Actual Loops": 3,
                 "Sort Key": [
                   "((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date)",
                   "s.specialty_id",
-                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE 'Unknown visit type'::text END)",
-                  "(COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text), 'Unknown specialty'::text))",
+                  "(CASE lower(btrim(e.visit_type)) WHEN 'outpatient'::text THEN 'outpatient'::text WHEN 'inpatient'::text THEN 'inpatient'::text WHEN 'emergency'::text THEN 'emergency'::text ELSE NULL::text END)",
+                  "(CASE WHEN (s.specialty_id IS NULL) THEN 'Unknown specialty'::text ELSE COALESCE(s.specialty_name, ('Specialty '::text || (s.specialty_id)::text)) END)",
                   "p.patient_id"
                 ],
                 "Sort Method": "external merge",
-                "Sort Space Used": 8744,
+                "Sort Space Used": 11176,
                 "Sort Space Type": "Disk",
                 "Shared Hit Blocks": 2229,
                 "Shared Read Blocks": 5600,
@@ -1720,19 +1720,19 @@
                 "Local Read Blocks": 0,
                 "Local Dirtied Blocks": 0,
                 "Local Written Blocks": 0,
-                "Temp Read Blocks": 3265,
-                "Temp Written Blocks": 3276,
+                "Temp Read Blocks": 3994,
+                "Temp Written Blocks": 4006,
                 "Workers": [
                   {
                     "Worker Number": 0,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8736,
+                    "Sort Space Used": 10560,
                     "Sort Space Type": "Disk"
                   },
                   {
                     "Worker Number": 1,
                     "Sort Method": "external merge",
-                    "Sort Space Used": 8640,
+                    "Sort Space Used": 10216,
                     "Sort Space Type": "Disk"
                   }
                 ],
@@ -1746,7 +1746,7 @@
                     "Startup Cost": 3690.44,
                     "Total Cost": 19866.28,
                     "Plan Rows": 231147,
-                    "Plan Width": 76,
+                    "Plan Width": 86,
                     "Actual Rows": 184917,
                     "Actual Loops": 3,
                     "Inner Unique": true,
@@ -1947,7 +1947,7 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 0.645,
+      "Planning Time": 0.722,
       "Triggers": [],
       "JIT": {
         "Functions": 57,
@@ -1958,7 +1958,7 @@
           "Deforming": true
         }
       },
-      "Execution Time": 1022.686
+      "Execution Time": 1061.862
     }
   }
 ]

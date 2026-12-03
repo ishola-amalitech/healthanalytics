@@ -31,11 +31,11 @@ layer. They give us no measured speedup for any proposed clinical index.
 [Clinical baseline](03-baseline-performance.md) · [Reporting definitions](02-reporting-definitions.md)
 
 At 12×, the reporting approach cut the warm median for diagnosis–procedure
-combinations from 8.64 seconds to 0.51 seconds and readmissions from 7.46
-seconds to 1.13 seconds. At 4×, activity and revenue originally ran slower
+combinations from 7.30 seconds to 0.35 seconds and readmissions from 5.08
+seconds to 0.62 seconds. At 4×, activity and revenue originally ran slower
 on the reporting layer. In a separate controlled test, updating the
-reporting date and specialty statistics improved revenue from 0.891 to
-0.315 seconds. Activity still sorted on disk. These are reasons to check
+reporting date and specialty statistics improved revenue from 0.608 to
+0.167 seconds. Activity still sorted on disk. These are reasons to check
 the plan and statistics on the reporting side before adding indexes.
 [Measured results and statistics follow-up](05-reporting-performance.md)
 

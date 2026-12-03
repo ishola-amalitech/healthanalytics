@@ -7,7 +7,7 @@
 
 The clinical baseline rebuilds diagnosis–procedure combinations and searches
 for return visits each time someone runs those reports. At 12× scale, these
-were the two slowest reports, with warm medians of 8.64 seconds and 7.46
+were the two slowest reports, with warm medians of 7.30 seconds and 5.08
 seconds respectively. We can do that work when a complete extract arrives
 and store the results at the level of individual visits and bills.
 [Baseline measurements](../03-baseline-performance.md)
@@ -52,8 +52,8 @@ the rate. The combinations report counts the stored pair rows by code pair.
   while preserving the detail needed to reconcile the reports.
 
 All four reporting outputs matched the baseline at 4× and 12×. At 12×,
-the warm median fell to 0.51 seconds for combinations and 1.13 seconds
-for readmissions. The measured 4× replacement refresh took 112.5 seconds
+the warm median fell to 0.35 seconds for combinations and 0.62 seconds
+for readmissions. The measured 4× replacement refresh took 109.5 seconds
 through validation and commit. The refresh time covers replacing all
 facts and includes the work of recalculating these values.
 [Reporting benchmark and evidence](../05-reporting-performance.md)

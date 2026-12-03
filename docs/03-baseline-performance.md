@@ -11,10 +11,10 @@ median with the 4× warm median.
 
 | Clinical report | 4× cold | 4× warm median | 12× cold | 12× warm median | Warm multiplier |
 |---|---:|---:|---:|---:|---:|
-| Monthly specialty activity | 1.225 | 1.199 | 4.182 | 3.676 | 3.07× |
-| Diagnosis–procedure combinations | 3.531 | 3.223 | 9.144 | 8.644 | 2.68× |
-| Thirty-day readmissions | 2.465 | 2.620 | 7.419 | 7.462 | 2.85× |
-| Monthly specialty revenue | 0.392 | 0.412 | 1.603 | 1.585 | 3.85× |
+| Monthly specialty activity | 1.013 | 1.151 | 3.397 | 3.315 | 2.88× |
+| Diagnosis–procedure combinations | 3.352 | 3.378 | 7.389 | 7.303 | 2.16× |
+| Thirty-day readmissions | 2.596 | 2.381 | 5.132 | 5.079 | 2.13× |
+| Monthly specialty revenue | 0.553 | 0.368 | 1.347 | 1.350 | 3.67× |
 
 ### What the plans show
 
@@ -26,11 +26,11 @@ median with the 4× warm median.
 - **The readmission query did substantial work to find return visits.**
   Its 12× median plan compared encounters for the same patient and rejected
   13.08 million candidate rows at the self-join filter. Its joins and sorts
-  accounted for about 285 MiB of temporary block writes before the query
+  accounted for about 412 MiB of temporary block writes before the query
   returned 12 specialty rows and a network total.
   [12× plan](evidence/baseline/scale-12/03_thirty_day_readmissions.json)
 - **Monthly activity sorted encounter detail before counting patients.**
-  At 12×, the parallel sorts wrote about 77 MiB of temporary blocks before
+  At 12×, the parallel sorts wrote about 94 MiB of temporary blocks before
   the grouped distinct patient counts were returned.
   [12× plan](evidence/baseline/scale-12/01_monthly_specialty_activity.json)
 - **Monthly revenue remained the quickest report.** Its 12× median plan
@@ -65,12 +65,10 @@ median with the 4× warm median.
 
 ## Evidence and reproduction
 
-The baseline evidence was recorded on 2 December 2026. Its input checksums
-identify the scaler at commit `d6f1584`. The current scaler adds input
-header checks and private output permissions. A fresh 4× run produced
-byte-identical CSVs for all eight tables and loaded 554,752 encounters in
-PostgreSQL. The evidence preserves the input checksums and host settings
-from the measured runs.
+The baseline evidence was refreshed on 3 December 2026. The environment
+file records SQL and scaler checksums and host settings. The evidence
+records the loaded row counts at each scale. Raw extract fingerprints
+stay outside the submission.
 
 - [Per-run timings and buffer counts](evidence/baseline/timings.csv)
 - [Image, Docker host, and input checksums](evidence/baseline/environment.json)
@@ -79,7 +77,7 @@ from the measured runs.
 
 Each query plan file holds six executions in order, starting with the
 PostgreSQL-cold run. To repeat the benchmark from the repository root with
-Docker and Python 3.13 or later, pick a new evidence directory:
+Docker and Python 3.13.x or 3.14.x, pick a new evidence directory:
 
 ```sh
 python3 scripts/benchmark_baseline.py --output /tmp/healthtech-baseline-repeat

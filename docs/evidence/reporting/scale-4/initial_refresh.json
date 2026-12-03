@@ -1,8 +1,8 @@
 {
-  "wall_seconds": 102.309,
+  "wall_seconds": 79.804,
   "batch": {
     "batch_id": "scale-4-initial",
-    "published_at": "2026-12-02T15:35:27.162265+00:00",
+    "published_at": "2026-12-03T10:26:11.675706+00:00",
     "snapshot_date": null,
     "source_counts": {
       "billing": 546448,

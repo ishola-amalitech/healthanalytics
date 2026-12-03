@@ -1,0 +1,8 @@
+{
+  "ledger_batch_ids_in_publish_order": [
+    "scale-4-initial",
+    "scale-4-replacement"
+  ],
+  "current_batch_id": "scale-4-replacement",
+  "report_outputs_match_initial": true
+}
