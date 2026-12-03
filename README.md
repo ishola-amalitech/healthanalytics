@@ -203,7 +203,10 @@ docker compose up -d --wait postgres
 Open [the local review app](http://127.0.0.1:8501). **Overview** shows the
 published batch, encounter trend, and quality counts. **Live reports**
 runs the four existing reporting queries, with filters and aggregate CSV
-downloads. **Benchmarks** compares the recorded cold and warm results
+downloads. **Demand planner** compares historical weekday demand with
+planned daily capacity. Try Cardiology outpatient in August 2026 to see
+the [demonstrated planning example](docs/specialty_demand_planner.md).
+**Benchmarks** compares the recorded cold and warm results
 at both scales. **Architecture** shows the ERDs and decision records.
 
 The app reads the reporting schema in read-only transactions. It caches

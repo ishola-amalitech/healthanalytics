@@ -3,10 +3,12 @@
 import json
 import os
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from html import escape
+from math import ceil
 from pathlib import Path
+from statistics import mean
 from typing import LiteralString, TypedDict, cast
 
 import altair as alt
@@ -15,6 +17,11 @@ import pandas as pd
 import psycopg
 from psycopg.rows import dict_row
 import streamlit as st
+
+from demand_planner import (
+    REFERENCE_WEEKS, WEEKDAYS, reference_demand, reference_period, replay_month,
+    review_months, weekday_demand,
+)
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
@@ -26,6 +33,7 @@ REPORTS = {
     "04_monthly_specialty_revenue": "Specialty revenue",
 }
 ACTIVITY, PAIRS, READMISSIONS, REVENUE = REPORTS
+DEMAND = "specialty_demand_by_day"
 LAYERS = ["Clinical baseline", "Reporting layer"]
 COLORS = ["#526b83", "#087c71"]
 LATEST_BATCH = """
@@ -59,6 +67,14 @@ class PublishedBatch(TypedDict):
     quality_counts: QualityCounts
 
 
+class DemandObservation(TypedDict):
+    admission_date: date
+    specialty_id: int | float
+    specialty: str | None
+    visit_type: str
+    encounter_count: int
+
+
 def local_database() -> psycopg.Connection[tuple[object, ...]]:
     # The app uses the Compose loopback port and the same local .env. Fixed
     # SQL files are the only report inputs. UI filters act on aggregate rows.
@@ -86,7 +102,7 @@ def report_rows(report: str, refresh_number: int, batch_id: str, published_at: d
     # Check the publication and run the report in the same database snapshot.
     # Cache keys include the publication, so a newly committed batch loads
     # fresh results even if the preceding cache entry has not expired.
-    if report not in REPORTS:
+    if report not in REPORTS and report != DEMAND:
         raise ValueError("Unknown report")
     with local_database() as connection:
         connection.read_only = True
@@ -132,7 +148,7 @@ def page_header(title: str, subtitle: str | None = None, *, batch: PublishedBatc
     )
 
 
-def show_chart(chart: alt.Chart) -> None:
+def show_chart(chart: alt.Chart | alt.LayerChart | alt.FacetChart) -> None:
     # Altair's generated configure signature leaves its extra keyword arguments untyped.
     chart = chart.configure(  # pyright: ignore[reportUnknownMemberType]
         background="transparent",
@@ -367,6 +383,155 @@ def reports_page(batch: PublishedBatch) -> None:
     handlers[selected](frame)
 
 
+def demand_planner_page(batch: PublishedBatch) -> None:
+    page_header("Specialty Demand Planner", "Replay recorded visit demand against a planned daily limit", batch=batch)
+    rows = cast(list[DemandObservation], live_report(DEMAND, batch).to_dict(orient="records"))
+    network_days = {row["admission_date"] for row in rows}
+    months = review_months(network_days)
+    specialists = {
+        int(row["specialty_id"]): row["specialty"] for row in rows if row["specialty"] is not None
+    }
+    if not months or not specialists:
+        st.info(f"This batch needs a review month and {REFERENCE_WEEKS} preceding calendar weeks of data.")
+        return
+
+    names = list(specialists.values())
+    labels = {
+        key: f"{name} ({key})" if names.count(name) > 1 else name
+        for key, name in specialists.items()
+    }
+    choices = sorted(specialists, key=labels.__getitem__)
+    with st.container(border=True, key="planner_controls"):
+        first, second, third = st.columns(3)
+        specialty = first.selectbox("Specialty", choices, format_func=labels.__getitem__, key="planner_specialty")
+        visit_type = second.selectbox(
+            "Visit type", ["Outpatient", "Inpatient", "Emergency", "All visit types"],
+            key="planner_visit_type",
+        )
+        month = third.selectbox(
+            "Replay month", months, format_func=lambda day: day.strftime("%B %Y"), key="planner_month",
+        )
+        visits: dict[date, int] = {}
+        for row in rows:
+            if row["specialty_id"] == specialty and (
+                visit_type == "All visit types" or row["visit_type"] == visit_type.lower()
+            ):
+                day = row["admission_date"]
+                visits[day] = visits.get(day, 0) + row["encounter_count"]
+
+        samples = reference_demand(month, network_days, visits)
+        if not samples:
+            st.info("The extract has no observed days in this reference window.")
+            return
+        capacity_default = ceil(mean(count for _, count in samples))
+        scope = f"{specialty}_{visit_type}_{month.isoformat()}"
+        capacity = st.number_input(
+            "Planned visits per day", min_value=0, value=capacity_default, step=1,
+            key=f"planner_capacity_{scope}",
+            help="The initial value rounds up average recorded demand in the reference period. Enter the capacity you want to test.",
+        )
+        limits = [capacity] * len(WEEKDAYS)
+        if st.checkbox("Set capacity by day of the week", key="planner_weekday_limits"):
+            for start, end in ((0, 4), (4, 7)):
+                for position, column in zip(range(start, end), st.columns(end - start), strict=True):
+                    limits[position] = column.number_input(
+                        WEEKDAYS[position], min_value=0, value=capacity, step=1,
+                        key=f"planner_limit_{scope}_{capacity}_{position}",
+                    )
+
+    history = weekday_demand(samples)
+    replay = replay_month(month, network_days, visits, limits)
+    excess_days = sum(bool(day.visits_above_capacity) for day in replay.days)
+    hidden_days = sum(day.hidden_by_average for day in replay.days)
+    excess_visits = sum(day.visits_above_capacity or 0 for day in replay.days)
+    with st.container(key="overview_metrics"):
+        for card, label, value in zip(
+            st.columns(4),
+            ("Average visits/day", "Days above capacity", "Hidden busy days", "Visits above capacity"),
+            (f"{replay.average_visits:.1f}" if replay.average_visits is not None else "—",
+             str(excess_days), str(hidden_days), f"{excess_visits:,}"),
+            strict=True,
+        ):
+            help_text = (
+                "The monthly average fits that day's limit, but the actual visit count exceeded it."
+                if label == "Hidden busy days" else None
+            )
+            card.metric(label, value, border=True, help=help_text)
+
+    with st.container(border=True, key="planner_analysis"):
+        weekly_tab, replay_tab = st.tabs(["Weekday profile", "Month replay"])
+        with weekly_tab:
+            start, end = reference_period(month)
+            st.caption(
+                f"Reference window · {start:%d %b %Y} to {(end - timedelta(days=1)):%d %b %Y} "
+                f"· {len(samples)} of {7 * REFERENCE_WEEKS} network-observed days"
+            )
+            weekly = pd.DataFrame([
+                {
+                    "Weekday": item.weekday, "Observed days": item.sample_days,
+                    "Median": item.median_visits, "90th percentile": item.high_visits,
+                    "Planned visits": limit,
+                    "Capacity check": "No observations" if item.high_visits is None else (
+                        "Above planned capacity" if item.high_visits > limit else "Within planned capacity"
+                    ),
+                }
+                for item, limit in zip(history, limits, strict=True)
+            ])
+            measures = ["Median", "90th percentile", "Planned visits"]
+            series = weekly.melt("Weekday", value_vars=measures, var_name="Measure", value_name="Visits")
+            chart = alt.Chart(series).mark_bar(cornerRadiusEnd=3).encode(
+                x=alt.X("Visits:Q", title="Visits per day"),
+                y=alt.Y("Weekday:N", sort=list(WEEKDAYS), title=None),
+                yOffset=alt.YOffset("Measure:N", sort=measures),
+                color=alt.Color("Measure:N", title=None, legend=alt.Legend(orient="top"),
+                                scale=alt.Scale(domain=measures, range=["#087c71", "#b96637", "#526b83"])),
+                tooltip=["Weekday:N", "Measure:N", alt.Tooltip("Visits:Q", format=".1f")],
+            ).properties(height=280)
+            show_chart(chart)
+            st.caption("The 90th percentile shows a busy-day reference. It is calculated from recorded visits in the prior weeks.")
+            display_table(weekly, "specialty-weekday-profile.csv")
+
+        with replay_tab:
+            daily = pd.DataFrame([
+                {
+                    "Date": day.date, "Weekday": WEEKDAYS[day.date.weekday()], "Observed visits": day.visits,
+                    "Planned visits": day.capacity, "Visits above capacity": day.visits_above_capacity,
+                    "Hidden by monthly average": day.hidden_by_average,
+                    "Capacity check": "Coverage unknown" if day.visits is None else (
+                        "Above planned capacity" if day.visits_above_capacity else "Within planned capacity"
+                    ),
+                }
+                for day in replay.days
+            ])
+            chart = alt.Chart(daily).encode(x=alt.X(
+                "Date:T", title="Admission date", scale=alt.Scale(type="utc"), axis=alt.Axis(format="%d %b"),
+            ))
+            observed = chart.mark_bar(size=12).encode(
+                y=alt.Y("Observed visits:Q", title="Visits per day"),
+                color=alt.Color("Capacity check:N", title=None, legend=alt.Legend(orient="top"),
+                                scale=alt.Scale(domain=["Within planned capacity", "Above planned capacity"],
+                                                range=["#087c71", "#b96637"])),
+                tooltip=[
+                    alt.Tooltip("Date:T", format="%d %b %Y"), "Observed visits:Q",
+                    "Planned visits:Q", "Visits above capacity:Q", "Hidden by monthly average:N",
+                ],
+            )
+            limit_line = chart.mark_line(color="#526b83", strokeDash=[6, 4], interpolate="step-after").encode(
+                y=alt.Y("Planned visits:Q", title="Visits per day"),
+            )
+            show_chart(alt.layer(observed, limit_line).properties(height=280))
+            unknown_days = sum(day.visits is None for day in replay.days)
+            st.caption(
+                f"Dashed line shows planned visits. {len(replay.days) - unknown_days} of {len(replay.days)} days "
+                "were observed. A busy day is hidden when the month's average fits its limit but the day's volume exceeds it."
+            )
+            display_table(daily, "specialty-demand-month-replay.csv")
+    st.caption(
+        "Planning comparison only. Observed visits reflect service use in this extract. "
+        "Staffing, appointment availability, bed occupancy, and unmet demand require separate data."
+    )
+
+
 def read_benchmark_evidence() -> pd.DataFrame:
     tables = [
         pd.read_csv(DOCS / "evidence" / directory / "timings.csv").assign(layer=label)
@@ -485,7 +650,7 @@ def main() -> None:
         '<div><strong>HealthTech</strong><span>Analytics lab</span></div></div>'
     )
     page = st.sidebar.radio(
-        "Review section", ("Overview", "Live reports", "Benchmarks", "Architecture"),
+        "Review section", ("Overview", "Live reports", "Demand planner", "Benchmarks", "Architecture"),
         label_visibility="collapsed", key="review_section",
     )
     st.sidebar.divider()
@@ -507,6 +672,8 @@ def main() -> None:
             st.info("The local reporting database has no published batch. Run the refresh in the project README.")
         elif page == "Overview":
             overview(batch)
+        elif page == "Demand planner":
+            demand_planner_page(batch)
         else:
             page_header("Live reports", batch=batch)
             with st.container(border=True, key="report_body"):
