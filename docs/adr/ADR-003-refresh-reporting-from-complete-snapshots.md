@@ -1,6 +1,7 @@
 # ADR-003 Refresh reporting from complete snapshots
 
-**Status** Accepted for the initial reporting load
+- **Status** Accepted
+- **Version** 1.0
 
 ## Decision
 
@@ -55,9 +56,13 @@ cost is rebuilding all facts, generating write-ahead log traffic, and
 leaving old row versions for PostgreSQL to reclaim after readers release
 them. Measure that cost before changing the strategy.
 
-Start with a proposed daily refresh after a complete extract arrives.
-Confirm the delivery schedule and load time before setting an unattended
-job. A missing or failed batch leaves the most recent successful data
-available. The batch ledger supplies its source date and publication time.
+For the pilot, the reporting operator runs a daily refresh after data
+delivery and checks that the expected batch is published before the
+leadership meeting. If delivery is late or a refresh fails, keep the
+previous successful batch available and tell reviewers which batch and date
+they are seeing. The ledger records the source date and publication time.
+Use the refresh error output to correct the input before retrying. Confirm
+the delivery window and ownership before scheduling the job.
+[Refresh operations](../../README.md#refresh-operations)
 
 [Reporting refresh SQL](../../scripts/reporting/03_refresh_from_snapshot.sql) · [Refresh verification and timings](../04-reporting-refresh.md)

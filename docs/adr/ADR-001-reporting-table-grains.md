@@ -1,6 +1,7 @@
 # ADR-001 Reporting table grains
 
-**Status** Accepted for the reporting grains
+- **Status** Accepted
+- **Version** 1.0
 
 ## Context
 
@@ -68,7 +69,9 @@ their date roles are admission date and billing date, respectively.
 
 ## Reporting ERD
 
-The diagram shows the proposed fact tables, dimensions, and their
-relationships. [Editable DBML source](../../diagrams/reporting_erd.dbml)
+The screenshot shows the core fact tables and dimensions. The editable
+DBML also includes the refresh ledger, provider-history provenance links,
+and the billing index added for replacement loads.
+[Editable DBML](../../diagrams/reporting_erd.dbml) · [Refresh policy](ADR-003-refresh-reporting-from-complete-snapshots.md)
 
 ![HealthTech reporting ERD showing encounter, billing, and diagnosis–procedure pair facts and their related dimensions](../../diagrams/reporting-erd.png)

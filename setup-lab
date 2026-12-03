@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+
+if [ ! -f .env ]; then
+    printf '%s\n' 'Copy .env.example to .env and set POSTGRES_PASSWORD before starting the lab.' >&2
+    exit 1
+fi
+
+docker compose up -d --wait postgres
+
+lab_psql() {
+    docker compose exec -T -w /lab/extract postgres sh -c \
+        'exec psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 "$@"' sh "$@"
+}
+
+# Each bootstrap script applies in its own transaction. Check completed
+# steps so a second run can resume setup without replacing clinical data.
+needs_clinical=$(lab_psql -Atc "SELECT to_regnamespace('clinical') IS NULL")
+if [ "$needs_clinical" = t ]; then
+    PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import csv
+from pathlib import Path
+from scale_up import validate_source_headers
+
+try:
+    validate_source_headers(Path("provided_resources"))
+except (OSError, ValueError, csv.Error) as error:
+    raise SystemExit(str(error)) from None
+PY
+    lab_psql --single-transaction -f - < scripts/load_clinical_extract.sql
+fi
+
+needs_reporting=$(lab_psql -Atc "SELECT to_regnamespace('reporting') IS NULL")
+if [ "$needs_reporting" = t ]; then
+    lab_psql --single-transaction -f - < scripts/reporting/01_create_schema.sql
+fi
+
+needs_ledger=$(lab_psql -Atc "SELECT to_regclass('reporting.refresh_batch') IS NULL")
+if [ "$needs_ledger" = t ]; then
+    lab_psql --single-transaction -f - < scripts/reporting/02_refresh_metadata.sql
+fi
+
+needs_first_batch=$(lab_psql -Atc 'SELECT NOT EXISTS (SELECT 1 FROM reporting.refresh_batch)')
+if [ "$needs_first_batch" = t ]; then
+    # Expected counts for the supplied extract, fixed independently of the load.
+    counts='{"specialties":12,"departments":33,"providers":318,"patients":40520,"encounters":138688,"diagnoses":255612,"procedures":126377,"billing":136612}'
+    lab_psql -v batch_id=lab-extract-v1 -v "expected_counts=$counts" -f - \
+        < scripts/reporting/03_refresh_from_snapshot.sql
+fi
+
+lab_psql -c 'SELECT batch_id, published_at FROM reporting.refresh_batch ORDER BY refresh_number DESC LIMIT 1'

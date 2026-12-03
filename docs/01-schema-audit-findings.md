@@ -35,4 +35,7 @@ The audit runs in one read-only snapshot and prints aggregate results. The
 priority table weighs the effect on leadership decisions and the strength of
 the evidence. The controlled benchmark for missing reporting indexes and the
 performance comparison at both required sizes are separate from this audit.
-The scaling script and shared measurement template were unavailable.
+The project now includes a scaler and measured results at 4× and 12×.
+The program's shared measurement template was unavailable, so the evidence
+uses a local timing CSV with the required measurements.
+[Clinical baseline measurements](03-baseline-performance.md)

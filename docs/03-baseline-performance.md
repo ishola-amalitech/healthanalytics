@@ -65,6 +65,13 @@ median with the 4× warm median.
 
 ## Evidence and reproduction
 
+The baseline evidence was recorded on 2 December 2026. Its input checksums
+identify the scaler at commit `d6f1584`. The current scaler adds input
+header checks and private output permissions. A fresh 4× run produced
+byte-identical CSVs for all eight tables and loaded 554,752 encounters in
+PostgreSQL. The evidence preserves the input checksums and host settings
+from the measured runs.
+
 - [Per-run timings and buffer counts](evidence/baseline/timings.csv)
 - [Image, Docker host, and input checksums](evidence/baseline/environment.json)
 - [4× plans, database settings, and loaded row counts](evidence/baseline/scale-4/)

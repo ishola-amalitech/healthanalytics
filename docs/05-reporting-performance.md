@@ -2,8 +2,11 @@
 
 The four reporting queries ran in disposable PostgreSQL 16 databases on
 the same 4× and 12× extracts as the clinical baseline. The reporting tables
-were populated before timing the queries. The persistent lab database was
-outside the benchmark. [Clinical baseline](03-baseline-performance.md)
+were populated before timing the queries on 2 December 2026. The benchmark
+used PostgreSQL 16.16 on Docker Desktop, which reported eight CPUs and
+15.5 GiB RAM.
+Timings depend on the host, cache state, and workload.
+[Clinical baseline](03-baseline-performance.md) · [Recorded environment](evidence/reporting/environment.json)
 
 ## Warm query results
 
@@ -56,9 +59,8 @@ the same source rows.
   to aggregate them and it spills to disk. The plan estimated 254,000
   groups and returned 312. The clinical plan used partial hash aggregates.
   At 12×, reporting was faster even with a disk-backed sort. The refresh
-  explicitly analyzes the fact tables. Testing a refresh that also analyzes
-  the date and specialty dimensions would help establish whether their
-  statistics explain the plan choice.
+  explicitly analyzes the fact tables. The follow-up below tests the
+  additional effect of analyzing the date and specialty dimensions.
   [4× revenue plan](evidence/reporting/scale-4/04_monthly_specialty_revenue.json) · [12× revenue plan](evidence/reporting/scale-12/04_monthly_specialty_revenue.json)
 
 ## Follow-up on the two 4× slowdowns
@@ -112,8 +114,13 @@ executions.
 All timings use PostgreSQL server execution time from
 `EXPLAIN (ANALYZE, BUFFERS, SETTINGS, TIMING OFF, SUMMARY ON, FORMAT JSON)`.
 Planning time, buffer counts, and result row counts are in the raw evidence.
-The measurements represent one query at a time on the lab host. The brief
-does not specify a numeric meeting response-time target.
+The brief asks for meeting-time usability and gives no numeric target.
+Use **3 seconds of database execution per report** as a provisional pilot
+budget. The largest observed median at 12× was 2.476 seconds. The slowest
+measured first execution after a PostgreSQL restart was 2.661 seconds at
+12×, which leaves 0.339 seconds against the proposed database budget. These
+measurements cover one query at a time. Confirm the budget and measure
+the full browser response with concurrent reviewers during the pilot.
 
 At each scale we compared each reporting result to the corresponding
 baseline result after timing. The 4× replacement test used a new batch ID

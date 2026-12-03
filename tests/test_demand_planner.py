@@ -3,7 +3,13 @@
 from datetime import date, timedelta
 from unittest import TestCase
 
-from demand_planner import reference_demand, reference_period, replay_month, review_months, weekday_demand
+from demand_planner import (
+    reference_demand,
+    reference_period,
+    replay_month,
+    review_months,
+    weekday_demand,
+)
 
 
 class DemandPlannerTests(TestCase):
@@ -21,8 +27,12 @@ class DemandPlannerTests(TestCase):
         mondays = [start + timedelta(weeks=week) for week in range(11)]
         samples = reference_demand(month, set(mondays), {mondays[-1]: 25, mondays[-2]: 10})
         monday, tuesday, *_ = weekday_demand(samples)
-        self.assertEqual((monday.sample_days, monday.median_visits, monday.high_visits), (11, 0, 10))
-        self.assertEqual((tuesday.sample_days, tuesday.median_visits, tuesday.high_visits), (0, None, None))
+        self.assertEqual(
+            (monday.sample_days, monday.median_visits, monday.high_visits), (11, 0, 10)
+        )
+        self.assertEqual(
+            (tuesday.sample_days, tuesday.median_visits, tuesday.high_visits), (0, None, None)
+        )
 
     def test_replay_keeps_unknown_days_and_flags_only_hidden_overages(self) -> None:
         month = date(2025, 4, 1)

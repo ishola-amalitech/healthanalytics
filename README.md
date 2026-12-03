@@ -25,6 +25,8 @@ Planner implemented as the lab's extra improvement. [Lab brief](lab_brief.md)
   - [Initialize the persistent local lab database](#initialize-the-persistent-local-lab-database)
   - [Refresh reporting from a snapshot](#refresh-reporting-from-a-snapshot)
   - [Open the Streamlit review app](#open-the-streamlit-review-app)
+- [Refresh operations](#refresh-operations)
+- [Verify the submission](#verify-the-submission)
 - [Key files and directories](#key-files-and-directories)
 - [Technical review order](#technical-review-order)
 - [Generate the benchmark extracts](#generate-the-benchmark-extracts)
@@ -40,8 +42,11 @@ published batch, you can go straight to [opening the app](#open-the-streamlit-re
 
 ### Prepare the local environment
 
-You need Docker with Docker Compose v2, Python 3.13 or later for the
-scaler, and `uv` to install the Streamlit app's dependencies.
+You need Docker with Docker Compose v2, Python 3.13 or later for
+the extract checks and scaler, and `uv` for the Streamlit environment.
+The app and submission checks were tested with Python **3.14.10**.
+The database benchmarks ran on PostgreSQL **16.16**.
+[Benchmark environment](docs/evidence/baseline/environment.json)
 
 1. Place the eight supplied CSV files in `provided_resources/data/`. The
    repo includes the schema and loader, and Git ignores the data directory.
@@ -58,8 +63,18 @@ these credentials when it first initializes the database volume.
 
 ### Initialize the persistent local lab database
 
-From the repository root, use the Compose service in this repository. Its
-named volume keeps the clinical extract and reporting tables across restarts.
+Run the ordered setup once from the repository root:
+
+```sh
+./setup-lab
+```
+
+It starts PostgreSQL, checks the eight CSV headers against the loader,
+applies the two reporting migrations, and publishes the supplied batch.
+Re-running setup resumes from completed steps and keeps an existing
+published batch. The named volume persists across service restarts.
+
+The equivalent manual initialization is listed here for review:
 
 ```sh
 docker compose up -d --wait postgres
@@ -85,7 +100,8 @@ The `clinical` schema holds the supplied extract for baseline queries. The
 
 ### Refresh reporting from a snapshot
 
-Apply the refresh metadata migration once to the local database:
+For manual setup, apply the refresh metadata migration once.
+`./setup-lab` already applies this migration and publishes the first batch:
 
 ```sh
 docker compose exec -T postgres sh -c \
@@ -133,8 +149,8 @@ the setup and refresh steps above. Install the app dependencies once from
 the repository root:
 
 ```sh
-uv venv .venv-review
-uv pip install --python .venv-review/bin/python -r requirements-review.txt
+uv venv --python 3.14.10 .venv-review
+uv pip install --python .venv-review/bin/python -r requirements-review.lock
 ```
 
 Start the database and app for the review:
@@ -164,12 +180,50 @@ Python interpreter and install the pandas type stubs in that environment:
 uv pip install --python .venv-review/bin/python pandas-stubs
 ```
 
+## Refresh operations
+
+The pilot cadence is one refresh per day after the complete extract arrives.
+Before the leadership meeting, compare the expected batch ID with the latest
+published record:
+
+```sql
+SELECT batch_id, snapshot_date, published_at, reporting_counts
+FROM reporting.refresh_batch
+ORDER BY refresh_number DESC
+LIMIT 1;
+```
+
+If the expected batch is missing, use the refresh command above against the
+staged schema and its expected row counts. When a check fails, the transaction
+keeps the previous successful batch. Correct the input, retry the failed load,
+and tell reviewers which batch is available if the delivery is late. Streamlit
+shows the published batch ID and time. The replacement refresh took 112.5 seconds
+at 4× in the lab, including validation and commit. The live delivery schedule
+and concurrent response time still need pilot verification.
+[Refresh policy](docs/adr/ADR-003-refresh-reporting-from-complete-snapshots.md) · [Refresh measurements](docs/05-reporting-performance.md#cost-of-refresh)
+
+## Verify the submission
+
+Run the checks from the repository root:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
+python3 scripts/check_submission.py
+```
+
+The submission check validates local links, aggregate report fingerprints,
+benchmark run counts and timings, and the Git paths that may contain local
+data or credentials. The eight supplied CSVs and generated copies stay local.
+Commit code, diagrams, documents, and the reviewed aggregate evidence.
+Use `.env.example` as the settings template.
+[Four verified report outputs](docs/evidence/report-answers/)
+
 ## Key files and directories
 
 | Path | What it contains |
 |---|---|
 | [`lab_brief.md`](lab_brief.md) | The four reporting questions, constraints, and submission requirements. |
-| [`docker-compose.yml`](docker-compose.yml) and [`.env.example`](.env.example) | The local PostgreSQL service and settings template. |
+| [`setup-lab`](setup-lab), [`docker-compose.yml`](docker-compose.yml), and [`.env.example`](.env.example) | Ordered lab setup, the local PostgreSQL service, and the settings template. |
 | [`provided_resources/`](provided_resources) | The supplied clinical schema and loader. Put the CSV files in the ignored `data/` subdirectory. |
 | [`scripts/schema_audit.sql`](scripts/schema_audit.sql) and [`scripts/baseline/`](scripts/baseline) | The source data checks and the original four reporting queries. |
 | [`scripts/reporting/`](scripts/reporting) | Reporting tables, refresh SQL, and the queries used by the reporting layer. |
@@ -177,6 +231,7 @@ uv pip install --python .venv-review/bin/python pandas-stubs
 | [`docs/`](docs), [`docs/adr/`](docs/adr), and [`docs/evidence/`](docs/evidence) | Numbered presentation documents, architecture decisions, and saved measurements and plans. |
 | [`diagrams/`](diagrams) | Source and reporting ERD images and their editable DBML files. |
 | [`review`](review), [`review_app.py`](review_app.py), and [`review_styles.css`](review_styles.css) | The Streamlit launcher, application, and dashboard styles. |
+| [`requirements-review.lock`](requirements-review.lock) and [`scripts/check_submission.py`](scripts/check_submission.py) | The tested dependency versions and the submission verification command. |
 | [`demand_planner.py`](demand_planner.py) and [`tests/`](tests) | Historical capacity calculations and the tests that check them. |
 
 ## Technical review order

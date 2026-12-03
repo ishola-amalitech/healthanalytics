@@ -1,7 +1,8 @@
 """Historical weekday demand and capacity replay at the encounter-count grain."""
 
 from calendar import monthrange
-from collections.abc import Mapping, Sequence, Set
+from collections.abc import Mapping, Sequence
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 from datetime import date, timedelta
 from math import ceil
@@ -35,7 +36,10 @@ class MonthReplay:
 
 
 def month_days(month: date) -> list[date]:
-    return [date(month.year, month.month, day) for day in range(1, monthrange(month.year, month.month)[1] + 1)]
+    return [
+        date(month.year, month.month, day)
+        for day in range(1, monthrange(month.year, month.month)[1] + 1)
+    ]
 
 
 def reference_period(month: date) -> tuple[date, date]:
@@ -45,7 +49,7 @@ def reference_period(month: date) -> tuple[date, date]:
     return end - timedelta(weeks=REFERENCE_WEEKS), end
 
 
-def review_months(network_days: Set[date]) -> list[date]:
+def review_months(network_days: AbstractSet[date]) -> list[date]:
     if not network_days:
         return []
     earliest, latest = min(network_days), max(network_days)
@@ -56,8 +60,10 @@ def review_months(network_days: Set[date]) -> list[date]:
     while month <= latest:
         days = month_days(month)
         end_of_month = days[-1]
-        if reference_period(month)[0] >= earliest and end_of_month <= latest and any(
-            day in network_days for day in days
+        if (
+            reference_period(month)[0] >= earliest
+            and end_of_month <= latest
+            and any(day in network_days for day in days)
         ):
             available.append(month)
         month = end_of_month + timedelta(days=1)
@@ -65,7 +71,9 @@ def review_months(network_days: Set[date]) -> list[date]:
 
 
 def reference_demand(
-    month: date, network_days: Set[date], visits: Mapping[date, int],
+    month: date,
+    network_days: AbstractSet[date],
+    visits: Mapping[date, int],
 ) -> list[tuple[date, int]]:
     start, end = reference_period(month)
     # On a network-observed day, absence of the selected group means zero
@@ -84,7 +92,10 @@ def weekday_demand(samples: Sequence[tuple[date, int]]) -> list[WeekdayDemand]:
 
 
 def replay_month(
-    month: date, network_days: Set[date], visits: Mapping[date, int], capacity_by_weekday: Sequence[int],
+    month: date,
+    network_days: AbstractSet[date],
+    visits: Mapping[date, int],
+    capacity_by_weekday: Sequence[int],
 ) -> MonthReplay:
     days = month_days(month)
     daily_visits = [visits.get(day, 0) for day in days if day in network_days]

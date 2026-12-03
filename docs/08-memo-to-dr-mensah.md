@@ -23,7 +23,8 @@ checks, the previous figures remain available. [Refresh verification](04-reporti
 
 The four reports matched the answers calculated from the original data
 at both test sizes. At the larger size, about 1.66 million visits, all four
-reports took 2.5 seconds or less in typical repeat runs. The diagnosis and
+reports took 2.5 seconds or less in typical repeat runs, within the proposed
+three-second database target. The diagnosis and
 procedure report went from 8.64 to 0.51 seconds, and readmissions from
 7.46 to 1.13 seconds. At the smaller size, two reports ran slower than the
 original queries, with both still under two seconds in repeat runs.

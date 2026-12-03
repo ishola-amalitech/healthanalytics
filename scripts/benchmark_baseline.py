@@ -49,16 +49,24 @@ class RefreshMeasurement(TypedDict):
     batch: BatchEvidence
 
 
-PlanNode = TypedDict("PlanNode", {
-    "Actual Rows": int,
-    "Shared Hit Blocks": int,
-    "Shared Read Blocks": int,
-    "Temp Read Blocks": int,
-    "Temp Written Blocks": int,
-})
-ExplainPlan = TypedDict("ExplainPlan", {
-    "Plan": PlanNode, "Planning Time": float, "Execution Time": float,
-})
+PlanNode = TypedDict(
+    "PlanNode",
+    {
+        "Actual Rows": int,
+        "Shared Hit Blocks": int,
+        "Shared Read Blocks": int,
+        "Temp Read Blocks": int,
+        "Temp Written Blocks": int,
+    },
+)
+ExplainPlan = TypedDict(
+    "ExplainPlan",
+    {
+        "Plan": PlanNode,
+        "Planning Time": float,
+        "Execution Time": float,
+    },
+)
 
 
 class PlanRun(TypedDict):
@@ -68,7 +76,9 @@ class PlanRun(TypedDict):
 
 
 def explain_query(container: str, query: str) -> ExplainPlan:
-    (plan,) = cast(list[ExplainPlan], json.loads(psql(container, f"{EXPLAIN}\n{query}", "-A", "-t")))
+    (plan,) = cast(
+        list[ExplainPlan], json.loads(psql(container, f"{EXPLAIN}\n{query}", "-A", "-t"))
+    )
     return plan
 
 
@@ -95,9 +105,23 @@ def wait_for_postgres(container: str) -> None:
 def psql(container: str, statement: str, *options: str, read_only: bool = True) -> str:
     environment = ("-e", "PGOPTIONS=-c default_transaction_read_only=on") if read_only else ()
     return docker(
-        "exec", "-i", *environment, container,
-        "psql", "-X", "-q", "-U", "postgres", "-d", "postgres",
-        "-v", "ON_ERROR_STOP=1", *options, "-f", "-", statement=statement,
+        "exec",
+        "-i",
+        *environment,
+        container,
+        "psql",
+        "-X",
+        "-q",
+        "-U",
+        "postgres",
+        "-d",
+        "postgres",
+        "-v",
+        "ON_ERROR_STOP=1",
+        *options,
+        "-f",
+        "-",
+        statement=statement,
     )
 
 
@@ -105,20 +129,36 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def refresh_reporting(container: str, batch_id: str, manifest: dict[str, int]) -> RefreshMeasurement:
+def refresh_reporting(
+    container: str, batch_id: str, manifest: dict[str, int]
+) -> RefreshMeasurement:
     started = time.perf_counter()
     psql(
-        container, REFRESH_SQL.read_text(encoding="utf-8"),
-        "-v", f"batch_id={batch_id}", "-v", f"expected_counts={json.dumps(manifest)}",
+        container,
+        REFRESH_SQL.read_text(encoding="utf-8"),
+        "-v",
+        f"batch_id={batch_id}",
+        "-v",
+        f"expected_counts={json.dumps(manifest)}",
         read_only=False,
     )
     wall_seconds = time.perf_counter() - started
     # Read the latest committed ledger entry after timing the invocation.
-    batch = cast(BatchEvidence, json.loads(psql(container, """
+    batch = cast(
+        BatchEvidence,
+        json.loads(
+            psql(
+                container,
+                """
         SELECT to_jsonb(b)
         FROM reporting.refresh_batch b
         ORDER BY refresh_number DESC LIMIT 1;
-    """, "-A", "-t")))
+    """,
+                "-A",
+                "-t",
+            )
+        ),
+    )
     if batch["batch_id"] != batch_id or batch["source_counts"] != manifest:
         raise RuntimeError(f"Refresh did not publish expected batch {batch_id}")
     return {"wall_seconds": round(wall_seconds, 3), "batch": batch}
@@ -137,30 +177,64 @@ def verify_reports(container: str, queries: list[Path]) -> dict[str, str]:
 
 
 def benchmark_scale(
-    factor: int, queries: list[Path], destination: Path, timings: csv.DictWriter[str], layer: str,
+    factor: int,
+    queries: list[Path],
+    destination: Path,
+    timings: csv.DictWriter[str],
+    layer: str,
 ) -> None:
     results = destination / f"scale-{factor}"
     results.mkdir()
     with tempfile.TemporaryDirectory(prefix="healthtech-benchmark-") as temp:
         bundle = Path(temp) / "extract"
         subprocess.run(
-            [sys.executable, str(ROOT / "scale_up.py"), "--source", str(SOURCE),
-             "--factor", str(factor), "--output", str(bundle)],
+            [
+                sys.executable,
+                str(ROOT / "scale_up.py"),
+                "--source",
+                str(SOURCE),
+                "--factor",
+                str(factor),
+                "--output",
+                str(bundle),
+            ],
             check=True,
         )
         container = Path(temp).name
         docker(
-            "run", "-d", "--rm", "--name", container, "--network", "none",
-            "-e", "POSTGRES_HOST_AUTH_METHOD=trust",
-            "--mount", f"type=bind,source={bundle},target=/lab/extract,readonly",
+            "run",
+            "-d",
+            "--rm",
+            "--name",
+            container,
+            "--network",
+            "none",
+            "-e",
+            "POSTGRES_HOST_AUTH_METHOD=trust",
+            "--mount",
+            f"type=bind,source={bundle},target=/lab/extract,readonly",
             IMAGE,
         )
         try:
             wait_for_postgres(container)
             load = docker(
-                "exec", "-w", "/lab/extract", container, "psql", "-X", "-U", "postgres",
-                "-d", "postgres", "-v", "ON_ERROR_STOP=1", "--single-transaction",
-                "-f", "schema.sql", "-f", "load.sql",
+                "exec",
+                "-w",
+                "/lab/extract",
+                container,
+                "psql",
+                "-X",
+                "-U",
+                "postgres",
+                "-d",
+                "postgres",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "--single-transaction",
+                "-f",
+                "schema.sql",
+                "-f",
+                "load.sql",
             )
             # The supplied loader emits timings for CSV imports. Keep its
             # final row-count table as evidence and omit import timings.
@@ -181,10 +255,18 @@ def benchmark_scale(
                     if separator and count.strip().isdecimal():
                         manifest[key.strip()] = int(count)
                 for migration in REPORTING_MIGRATIONS:
-                    psql(container, migration.read_text(encoding="utf-8"), "--single-transaction", read_only=False)
+                    psql(
+                        container,
+                        migration.read_text(encoding="utf-8"),
+                        "--single-transaction",
+                        read_only=False,
+                    )
                 initial = refresh_reporting(container, f"scale-{factor}-initial", manifest)
                 write_json(results / "initial_refresh.json", initial)
-                print(f"Published {factor}x reporting facts in {initial['wall_seconds']:.3f}s", flush=True)
+                print(
+                    f"Published {factor}x reporting facts in {initial['wall_seconds']:.3f}s",
+                    flush=True,
+                )
             for query in queries:
                 # Start each cold measurement with fresh PostgreSQL shared
                 # buffers. The Docker host's filesystem cache is left alone.
@@ -197,15 +279,21 @@ def benchmark_scale(
                     plan = explain_query(container, statement)
                     plans.append({"phase": phase, "run": run, "explain": plan})
                     root = plan["Plan"]
-                    timings.writerow({
-                        "scale": factor, "query": query.stem, "phase": phase, "run": run,
-                        "planning_ms": plan["Planning Time"], "execution_ms": plan["Execution Time"],
-                        "result_rows": root["Actual Rows"],
-                        "shared_hit_blocks": root["Shared Hit Blocks"],
-                        "shared_read_blocks": root["Shared Read Blocks"],
-                        "temp_read_blocks": root["Temp Read Blocks"],
-                        "temp_written_blocks": root["Temp Written Blocks"],
-                    })
+                    timings.writerow(
+                        {
+                            "scale": factor,
+                            "query": query.stem,
+                            "phase": phase,
+                            "run": run,
+                            "planning_ms": plan["Planning Time"],
+                            "execution_ms": plan["Execution Time"],
+                            "result_rows": root["Actual Rows"],
+                            "shared_hit_blocks": root["Shared Hit Blocks"],
+                            "shared_read_blocks": root["Shared Read Blocks"],
+                            "temp_read_blocks": root["Temp Read Blocks"],
+                            "temp_written_blocks": root["Temp Written Blocks"],
+                        }
+                    )
                 write_json(results / f"{query.stem}.json", plans)
                 print(f"Measured {factor}x {query.stem}", flush=True)
             if initial is not None:
@@ -214,20 +302,30 @@ def benchmark_scale(
                     # Publish a distinct ID with the same input so we time
                     # replacing populated facts and avoid the replay shortcut.
                     repeated = refresh_reporting(container, f"scale-{factor}-replacement", manifest)
-                    if repeated["batch"]["reporting_counts"] != initial["batch"]["reporting_counts"]:
+                    if (
+                        repeated["batch"]["reporting_counts"]
+                        != initial["batch"]["reporting_counts"]
+                    ):
                         raise RuntimeError("Replacement refresh changed the reporting counts")
                     write_json(results / "replacement_refresh.json", repeated)
-                    print(f"Replaced {factor}x reporting facts in {repeated['wall_seconds']:.3f}s", flush=True)
+                    print(
+                        f"Replaced {factor}x reporting facts in {repeated['wall_seconds']:.3f}s",
+                        flush=True,
+                    )
         finally:
             docker("stop", container)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True, help="new directory for benchmark evidence")
+    parser.add_argument(
+        "--output", type=Path, required=True, help="new directory for benchmark evidence"
+    )
     parser.add_argument("--layer", choices=("baseline", "reporting"), default="baseline")
     args = parser.parse_args()
-    query_path = REPORTING / "queries" if args.layer == "reporting" else ROOT / "scripts" / "baseline"
+    query_path = (
+        REPORTING / "queries" if args.layer == "reporting" else ROOT / "scripts" / "baseline"
+    )
     queries = sorted(query_path.glob("0[1-4]_*.sql"))
     if len(queries) != 4:
         parser.error(f"expected four {args.layer} query files")
@@ -235,32 +333,60 @@ def main() -> None:
     destination.mkdir(parents=True)
     docker_host = json.loads(docker("info", "--format", "{{json .}}"))
     inputs = [
-        *queries, ROOT / "scale_up.py", SOURCE / "schema.sql", SOURCE / "load.sql",
+        *queries,
+        ROOT / "scale_up.py",
+        SOURCE / "schema.sql",
+        SOURCE / "load.sql",
         *sorted((SOURCE / "data").glob("*.csv")),
     ]
     if args.layer == "reporting":
         inputs.extend((*REPORTING_MIGRATIONS, REFRESH_SQL))
         inputs.extend((ROOT / "scripts" / "baseline") / query.name for query in queries)
-    write_json(destination / "environment.json", {
-        "layer": args.layer,
-        "postgres_image": IMAGE,
-        "postgres_image_id": docker("image", "inspect", IMAGE, "--format", "{{.Id}}").strip(),
-        "docker_host": {key: docker_host[key] for key in (
-            "ServerVersion", "OperatingSystem", "KernelVersion", "Architecture", "NCPU", "MemTotal"
-        )},
-        "container_settings": "Image defaults, with no CPU or memory limits and no published ports",
-        "explain": EXPLAIN,
-        "scales": SCALES,
-        "warm_runs_per_query": WARM_RUNS,
-        "input_sha256": {
-            str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs
+    write_json(
+        destination / "environment.json",
+        {
+            "layer": args.layer,
+            "postgres_image": IMAGE,
+            "postgres_image_id": docker("image", "inspect", IMAGE, "--format", "{{.Id}}").strip(),
+            "docker_host": {
+                key: docker_host[key]
+                for key in (
+                    "ServerVersion",
+                    "OperatingSystem",
+                    "KernelVersion",
+                    "Architecture",
+                    "NCPU",
+                    "MemTotal",
+                )
+            },
+            "container_settings": "Image defaults, with no CPU or memory limits and no published ports",
+            "explain": EXPLAIN,
+            "scales": SCALES,
+            "warm_runs_per_query": WARM_RUNS,
+            "input_sha256": {
+                str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in inputs
+            },
         },
-    })
+    )
     with (destination / "timings.csv").open("w", newline="", encoding="utf-8") as stream:
-        timings = csv.DictWriter(stream, lineterminator="\n", fieldnames=[
-            "scale", "query", "phase", "run", "planning_ms", "execution_ms", "result_rows",
-            "shared_hit_blocks", "shared_read_blocks", "temp_read_blocks", "temp_written_blocks",
-        ])
+        timings = csv.DictWriter(
+            stream,
+            lineterminator="\n",
+            fieldnames=[
+                "scale",
+                "query",
+                "phase",
+                "run",
+                "planning_ms",
+                "execution_ms",
+                "result_rows",
+                "shared_hit_blocks",
+                "shared_read_blocks",
+                "temp_read_blocks",
+                "temp_written_blocks",
+            ],
+        )
         timings.writeheader()
         for factor in SCALES:
             benchmark_scale(factor, queries, destination, timings, args.layer)

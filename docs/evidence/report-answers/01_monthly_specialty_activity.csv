@@ -1,0 +1,865 @@
+admission_month,specialty_id,specialty,visit_type,encounter_count,distinct_patient_count,unresolved_patient_encounters
+2024-09-01,101,Cardiology,emergency,74,74,0
+2024-09-01,101,Cardiology,inpatient,85,85,0
+2024-09-01,101,Cardiology,outpatient,208,207,0
+2024-09-01,102,Orthopaedics,emergency,87,87,0
+2024-09-01,102,Orthopaedics,inpatient,86,86,0
+2024-09-01,102,Orthopaedics,outpatient,230,229,0
+2024-09-01,103,Paediatrics,emergency,111,111,0
+2024-09-01,103,Paediatrics,inpatient,126,123,0
+2024-09-01,103,Paediatrics,outpatient,296,293,0
+2024-09-01,104,General Medicine,emergency,126,126,0
+2024-09-01,104,General Medicine,inpatient,134,133,0
+2024-09-01,104,General Medicine,outpatient,356,349,0
+2024-09-01,105,Obstetrics and Gynaecology,emergency,74,74,0
+2024-09-01,105,Obstetrics and Gynaecology,inpatient,74,74,0
+2024-09-01,105,Obstetrics and Gynaecology,outpatient,224,222,0
+2024-09-01,106,General Surgery,emergency,60,60,0
+2024-09-01,106,General Surgery,inpatient,76,76,0
+2024-09-01,106,General Surgery,outpatient,177,176,0
+2024-09-01,107,Emergency Medicine,emergency,106,106,0
+2024-09-01,107,Emergency Medicine,inpatient,89,89,0
+2024-09-01,107,Emergency Medicine,outpatient,301,295,1
+2024-09-01,108,Oncology,emergency,127,125,1
+2024-09-01,108,Oncology,inpatient,153,148,0
+2024-09-01,108,Oncology,outpatient,365,362,0
+2024-09-01,109,Nephrology,emergency,104,104,0
+2024-09-01,109,Nephrology,inpatient,88,88,0
+2024-09-01,109,Nephrology,outpatient,268,267,0
+2024-09-01,110,Pulmonology,emergency,111,111,0
+2024-09-01,110,Pulmonology,inpatient,107,107,0
+2024-09-01,110,Pulmonology,outpatient,288,286,0
+2024-09-01,111,Neurology,emergency,81,80,0
+2024-09-01,111,Neurology,inpatient,54,54,0
+2024-09-01,111,Neurology,outpatient,207,205,0
+2024-09-01,112,Psychiatry,emergency,99,97,0
+2024-09-01,112,Psychiatry,inpatient,94,93,0
+2024-09-01,112,Psychiatry,outpatient,277,272,0
+2024-10-01,101,Cardiology,emergency,75,74,0
+2024-10-01,101,Cardiology,inpatient,73,73,0
+2024-10-01,101,Cardiology,outpatient,215,214,0
+2024-10-01,102,Orthopaedics,emergency,88,86,0
+2024-10-01,102,Orthopaedics,inpatient,95,95,0
+2024-10-01,102,Orthopaedics,outpatient,266,265,0
+2024-10-01,103,Paediatrics,emergency,128,128,0
+2024-10-01,103,Paediatrics,inpatient,122,121,0
+2024-10-01,103,Paediatrics,outpatient,326,323,0
+2024-10-01,104,General Medicine,emergency,133,131,0
+2024-10-01,104,General Medicine,inpatient,149,147,0
+2024-10-01,104,General Medicine,outpatient,404,399,2
+2024-10-01,105,Obstetrics and Gynaecology,emergency,91,91,0
+2024-10-01,105,Obstetrics and Gynaecology,inpatient,74,74,0
+2024-10-01,105,Obstetrics and Gynaecology,outpatient,239,237,0
+2024-10-01,106,General Surgery,emergency,81,81,0
+2024-10-01,106,General Surgery,inpatient,63,61,0
+2024-10-01,106,General Surgery,outpatient,190,188,0
+2024-10-01,107,Emergency Medicine,emergency,124,122,0
+2024-10-01,107,Emergency Medicine,inpatient,94,94,0
+2024-10-01,107,Emergency Medicine,outpatient,286,283,0
+2024-10-01,108,Oncology,emergency,123,123,0
+2024-10-01,108,Oncology,inpatient,155,147,0
+2024-10-01,108,Oncology,outpatient,326,321,1
+2024-10-01,109,Nephrology,emergency,126,126,0
+2024-10-01,109,Nephrology,inpatient,113,113,0
+2024-10-01,109,Nephrology,outpatient,303,300,0
+2024-10-01,110,Pulmonology,emergency,93,92,0
+2024-10-01,110,Pulmonology,inpatient,96,96,0
+2024-10-01,110,Pulmonology,outpatient,299,296,0
+2024-10-01,111,Neurology,emergency,77,77,0
+2024-10-01,111,Neurology,inpatient,71,71,0
+2024-10-01,111,Neurology,outpatient,213,211,0
+2024-10-01,112,Psychiatry,emergency,101,100,0
+2024-10-01,112,Psychiatry,inpatient,103,102,0
+2024-10-01,112,Psychiatry,outpatient,318,316,0
+2024-11-01,101,Cardiology,emergency,80,80,0
+2024-11-01,101,Cardiology,inpatient,84,84,0
+2024-11-01,101,Cardiology,outpatient,218,217,0
+2024-11-01,102,Orthopaedics,emergency,115,115,0
+2024-11-01,102,Orthopaedics,inpatient,87,87,0
+2024-11-01,102,Orthopaedics,outpatient,249,247,1
+2024-11-01,103,Paediatrics,emergency,114,114,0
+2024-11-01,103,Paediatrics,inpatient,123,123,0
+2024-11-01,103,Paediatrics,outpatient,304,301,0
+2024-11-01,104,General Medicine,emergency,137,134,0
+2024-11-01,104,General Medicine,inpatient,147,146,0
+2024-11-01,104,General Medicine,outpatient,384,377,0
+2024-11-01,105,Obstetrics and Gynaecology,emergency,86,85,1
+2024-11-01,105,Obstetrics and Gynaecology,inpatient,63,62,0
+2024-11-01,105,Obstetrics and Gynaecology,outpatient,229,227,0
+2024-11-01,106,General Surgery,emergency,55,55,0
+2024-11-01,106,General Surgery,inpatient,67,67,0
+2024-11-01,106,General Surgery,outpatient,193,191,0
+2024-11-01,107,Emergency Medicine,emergency,96,96,0
+2024-11-01,107,Emergency Medicine,inpatient,104,104,0
+2024-11-01,107,Emergency Medicine,outpatient,317,313,0
+2024-11-01,108,Oncology,emergency,123,121,0
+2024-11-01,108,Oncology,inpatient,159,151,0
+2024-11-01,108,Oncology,outpatient,338,331,1
+2024-11-01,109,Nephrology,emergency,101,100,0
+2024-11-01,109,Nephrology,inpatient,96,95,0
+2024-11-01,109,Nephrology,outpatient,298,290,0
+2024-11-01,110,Pulmonology,emergency,118,117,0
+2024-11-01,110,Pulmonology,inpatient,108,106,0
+2024-11-01,110,Pulmonology,outpatient,270,267,0
+2024-11-01,111,Neurology,emergency,75,75,0
+2024-11-01,111,Neurology,inpatient,68,68,0
+2024-11-01,111,Neurology,outpatient,193,192,0
+2024-11-01,112,Psychiatry,emergency,94,93,0
+2024-11-01,112,Psychiatry,inpatient,79,78,0
+2024-11-01,112,Psychiatry,outpatient,252,251,0
+2024-12-01,101,Cardiology,emergency,81,80,0
+2024-12-01,101,Cardiology,inpatient,79,79,0
+2024-12-01,101,Cardiology,outpatient,265,262,1
+2024-12-01,102,Orthopaedics,emergency,82,82,0
+2024-12-01,102,Orthopaedics,inpatient,93,93,0
+2024-12-01,102,Orthopaedics,outpatient,256,254,0
+2024-12-01,103,Paediatrics,emergency,135,135,0
+2024-12-01,103,Paediatrics,inpatient,136,134,1
+2024-12-01,103,Paediatrics,outpatient,321,316,0
+2024-12-01,104,General Medicine,emergency,148,147,0
+2024-12-01,104,General Medicine,inpatient,146,146,0
+2024-12-01,104,General Medicine,outpatient,391,385,0
+2024-12-01,105,Obstetrics and Gynaecology,emergency,85,84,0
+2024-12-01,105,Obstetrics and Gynaecology,inpatient,93,93,0
+2024-12-01,105,Obstetrics and Gynaecology,outpatient,260,259,1
+2024-12-01,106,General Surgery,emergency,69,69,0
+2024-12-01,106,General Surgery,inpatient,81,81,0
+2024-12-01,106,General Surgery,outpatient,193,189,0
+2024-12-01,107,Emergency Medicine,emergency,104,104,0
+2024-12-01,107,Emergency Medicine,inpatient,101,101,0
+2024-12-01,107,Emergency Medicine,outpatient,308,307,0
+2024-12-01,108,Oncology,emergency,123,123,0
+2024-12-01,108,Oncology,inpatient,177,166,1
+2024-12-01,108,Oncology,outpatient,376,372,0
+2024-12-01,109,Nephrology,emergency,109,109,0
+2024-12-01,109,Nephrology,inpatient,97,97,0
+2024-12-01,109,Nephrology,outpatient,293,292,0
+2024-12-01,110,Pulmonology,emergency,108,108,0
+2024-12-01,110,Pulmonology,inpatient,122,122,0
+2024-12-01,110,Pulmonology,outpatient,279,274,0
+2024-12-01,111,Neurology,emergency,86,85,1
+2024-12-01,111,Neurology,inpatient,88,87,0
+2024-12-01,111,Neurology,outpatient,232,229,0
+2024-12-01,112,Psychiatry,emergency,102,101,0
+2024-12-01,112,Psychiatry,inpatient,101,100,0
+2024-12-01,112,Psychiatry,outpatient,275,273,1
+2025-01-01,101,Cardiology,emergency,67,67,0
+2025-01-01,101,Cardiology,inpatient,97,97,0
+2025-01-01,101,Cardiology,outpatient,245,244,0
+2025-01-01,102,Orthopaedics,emergency,98,98,0
+2025-01-01,102,Orthopaedics,inpatient,109,109,0
+2025-01-01,102,Orthopaedics,outpatient,292,290,0
+2025-01-01,103,Paediatrics,emergency,139,137,0
+2025-01-01,103,Paediatrics,inpatient,123,123,0
+2025-01-01,103,Paediatrics,outpatient,335,328,0
+2025-01-01,104,General Medicine,emergency,113,113,0
+2025-01-01,104,General Medicine,inpatient,159,158,0
+2025-01-01,104,General Medicine,outpatient,401,397,1
+2025-01-01,105,Obstetrics and Gynaecology,emergency,62,61,0
+2025-01-01,105,Obstetrics and Gynaecology,inpatient,87,85,0
+2025-01-01,105,Obstetrics and Gynaecology,outpatient,237,235,0
+2025-01-01,106,General Surgery,emergency,66,66,0
+2025-01-01,106,General Surgery,inpatient,57,57,0
+2025-01-01,106,General Surgery,outpatient,180,179,0
+2025-01-01,107,Emergency Medicine,emergency,116,116,0
+2025-01-01,107,Emergency Medicine,inpatient,99,99,0
+2025-01-01,107,Emergency Medicine,outpatient,309,305,0
+2025-01-01,108,Oncology,emergency,139,137,0
+2025-01-01,108,Oncology,inpatient,174,166,0
+2025-01-01,108,Oncology,outpatient,368,363,0
+2025-01-01,109,Nephrology,emergency,106,105,0
+2025-01-01,109,Nephrology,inpatient,115,114,0
+2025-01-01,109,Nephrology,outpatient,303,301,0
+2025-01-01,110,Pulmonology,emergency,109,107,0
+2025-01-01,110,Pulmonology,inpatient,116,115,1
+2025-01-01,110,Pulmonology,outpatient,289,287,0
+2025-01-01,111,Neurology,emergency,78,78,0
+2025-01-01,111,Neurology,inpatient,78,78,0
+2025-01-01,111,Neurology,outpatient,214,210,0
+2025-01-01,112,Psychiatry,emergency,95,95,0
+2025-01-01,112,Psychiatry,inpatient,100,99,0
+2025-01-01,112,Psychiatry,outpatient,255,253,0
+2025-02-01,101,Cardiology,emergency,69,69,0
+2025-02-01,101,Cardiology,inpatient,61,61,0
+2025-02-01,101,Cardiology,outpatient,194,192,0
+2025-02-01,102,Orthopaedics,emergency,94,94,0
+2025-02-01,102,Orthopaedics,inpatient,86,86,0
+2025-02-01,102,Orthopaedics,outpatient,230,227,0
+2025-02-01,103,Paediatrics,emergency,98,98,0
+2025-02-01,103,Paediatrics,inpatient,106,106,0
+2025-02-01,103,Paediatrics,outpatient,297,294,0
+2025-02-01,104,General Medicine,emergency,142,140,0
+2025-02-01,104,General Medicine,inpatient,118,117,0
+2025-02-01,104,General Medicine,outpatient,391,388,0
+2025-02-01,105,Obstetrics and Gynaecology,emergency,73,73,0
+2025-02-01,105,Obstetrics and Gynaecology,inpatient,72,72,0
+2025-02-01,105,Obstetrics and Gynaecology,outpatient,258,255,0
+2025-02-01,106,General Surgery,emergency,68,68,0
+2025-02-01,106,General Surgery,inpatient,52,52,0
+2025-02-01,106,General Surgery,outpatient,150,149,0
+2025-02-01,107,Emergency Medicine,emergency,112,110,0
+2025-02-01,107,Emergency Medicine,inpatient,82,82,0
+2025-02-01,107,Emergency Medicine,outpatient,257,254,0
+2025-02-01,108,Oncology,emergency,118,117,0
+2025-02-01,108,Oncology,inpatient,144,141,0
+2025-02-01,108,Oncology,outpatient,324,320,1
+2025-02-01,109,Nephrology,emergency,92,92,0
+2025-02-01,109,Nephrology,inpatient,99,99,0
+2025-02-01,109,Nephrology,outpatient,291,288,0
+2025-02-01,110,Pulmonology,emergency,96,96,0
+2025-02-01,110,Pulmonology,inpatient,99,99,0
+2025-02-01,110,Pulmonology,outpatient,264,260,0
+2025-02-01,111,Neurology,emergency,70,70,0
+2025-02-01,111,Neurology,inpatient,86,86,0
+2025-02-01,111,Neurology,outpatient,193,192,0
+2025-02-01,112,Psychiatry,emergency,83,82,0
+2025-02-01,112,Psychiatry,inpatient,96,96,0
+2025-02-01,112,Psychiatry,outpatient,253,249,2
+2025-03-01,101,Cardiology,emergency,85,85,0
+2025-03-01,101,Cardiology,inpatient,82,82,0
+2025-03-01,101,Cardiology,outpatient,223,218,0
+2025-03-01,102,Orthopaedics,emergency,86,85,0
+2025-03-01,102,Orthopaedics,inpatient,98,98,0
+2025-03-01,102,Orthopaedics,outpatient,272,271,0
+2025-03-01,103,Paediatrics,emergency,96,95,0
+2025-03-01,103,Paediatrics,inpatient,102,100,1
+2025-03-01,103,Paediatrics,outpatient,339,335,0
+2025-03-01,104,General Medicine,emergency,167,166,0
+2025-03-01,104,General Medicine,inpatient,149,149,0
+2025-03-01,104,General Medicine,outpatient,398,397,0
+2025-03-01,105,Obstetrics and Gynaecology,emergency,75,75,0
+2025-03-01,105,Obstetrics and Gynaecology,inpatient,73,73,0
+2025-03-01,105,Obstetrics and Gynaecology,outpatient,232,230,0
+2025-03-01,106,General Surgery,emergency,65,65,0
+2025-03-01,106,General Surgery,inpatient,84,83,0
+2025-03-01,106,General Surgery,outpatient,175,173,2
+2025-03-01,107,Emergency Medicine,emergency,108,107,0
+2025-03-01,107,Emergency Medicine,inpatient,89,89,0
+2025-03-01,107,Emergency Medicine,outpatient,284,280,0
+2025-03-01,108,Oncology,emergency,128,128,0
+2025-03-01,108,Oncology,inpatient,182,170,0
+2025-03-01,108,Oncology,outpatient,347,345,0
+2025-03-01,109,Nephrology,emergency,108,106,0
+2025-03-01,109,Nephrology,inpatient,102,100,0
+2025-03-01,109,Nephrology,outpatient,287,283,1
+2025-03-01,110,Pulmonology,emergency,100,100,0
+2025-03-01,110,Pulmonology,inpatient,94,94,0
+2025-03-01,110,Pulmonology,outpatient,311,311,0
+2025-03-01,111,Neurology,emergency,81,81,0
+2025-03-01,111,Neurology,inpatient,76,76,0
+2025-03-01,111,Neurology,outpatient,232,228,0
+2025-03-01,112,Psychiatry,emergency,105,105,0
+2025-03-01,112,Psychiatry,inpatient,91,91,0
+2025-03-01,112,Psychiatry,outpatient,311,308,0
+2025-04-01,101,Cardiology,emergency,70,70,0
+2025-04-01,101,Cardiology,inpatient,90,90,0
+2025-04-01,101,Cardiology,outpatient,225,221,0
+2025-04-01,102,Orthopaedics,emergency,91,91,0
+2025-04-01,102,Orthopaedics,inpatient,93,93,0
+2025-04-01,102,Orthopaedics,outpatient,280,277,0
+2025-04-01,103,Paediatrics,emergency,108,108,0
+2025-04-01,103,Paediatrics,inpatient,125,123,0
+2025-04-01,103,Paediatrics,outpatient,307,303,0
+2025-04-01,104,General Medicine,emergency,136,136,0
+2025-04-01,104,General Medicine,inpatient,158,152,1
+2025-04-01,104,General Medicine,outpatient,382,379,0
+2025-04-01,105,Obstetrics and Gynaecology,emergency,102,100,1
+2025-04-01,105,Obstetrics and Gynaecology,inpatient,85,85,0
+2025-04-01,105,Obstetrics and Gynaecology,outpatient,247,246,0
+2025-04-01,106,General Surgery,emergency,51,50,0
+2025-04-01,106,General Surgery,inpatient,72,72,0
+2025-04-01,106,General Surgery,outpatient,180,179,0
+2025-04-01,107,Emergency Medicine,emergency,103,102,1
+2025-04-01,107,Emergency Medicine,inpatient,100,100,0
+2025-04-01,107,Emergency Medicine,outpatient,290,287,1
+2025-04-01,108,Oncology,emergency,144,144,0
+2025-04-01,108,Oncology,inpatient,164,152,0
+2025-04-01,108,Oncology,outpatient,367,361,0
+2025-04-01,109,Nephrology,emergency,111,111,0
+2025-04-01,109,Nephrology,inpatient,95,94,0
+2025-04-01,109,Nephrology,outpatient,286,282,0
+2025-04-01,110,Pulmonology,emergency,103,103,0
+2025-04-01,110,Pulmonology,inpatient,101,100,0
+2025-04-01,110,Pulmonology,outpatient,282,278,0
+2025-04-01,111,Neurology,emergency,74,71,1
+2025-04-01,111,Neurology,inpatient,79,79,0
+2025-04-01,111,Neurology,outpatient,248,247,0
+2025-04-01,112,Psychiatry,emergency,81,81,0
+2025-04-01,112,Psychiatry,inpatient,96,96,0
+2025-04-01,112,Psychiatry,outpatient,283,281,0
+2025-05-01,101,Cardiology,emergency,91,91,0
+2025-05-01,101,Cardiology,inpatient,74,73,0
+2025-05-01,101,Cardiology,outpatient,236,235,0
+2025-05-01,102,Orthopaedics,emergency,86,85,0
+2025-05-01,102,Orthopaedics,inpatient,102,102,0
+2025-05-01,102,Orthopaedics,outpatient,243,239,0
+2025-05-01,103,Paediatrics,emergency,125,125,0
+2025-05-01,103,Paediatrics,inpatient,105,105,0
+2025-05-01,103,Paediatrics,outpatient,340,338,0
+2025-05-01,104,General Medicine,emergency,123,123,0
+2025-05-01,104,General Medicine,inpatient,153,153,0
+2025-05-01,104,General Medicine,outpatient,411,407,0
+2025-05-01,105,Obstetrics and Gynaecology,emergency,78,78,0
+2025-05-01,105,Obstetrics and Gynaecology,inpatient,87,86,0
+2025-05-01,105,Obstetrics and Gynaecology,outpatient,234,232,0
+2025-05-01,106,General Surgery,emergency,61,61,0
+2025-05-01,106,General Surgery,inpatient,57,56,0
+2025-05-01,106,General Surgery,outpatient,187,186,0
+2025-05-01,107,Emergency Medicine,emergency,103,103,0
+2025-05-01,107,Emergency Medicine,inpatient,97,97,0
+2025-05-01,107,Emergency Medicine,outpatient,304,300,0
+2025-05-01,108,Oncology,emergency,113,112,0
+2025-05-01,108,Oncology,inpatient,173,164,1
+2025-05-01,108,Oncology,outpatient,357,350,0
+2025-05-01,109,Nephrology,emergency,111,109,0
+2025-05-01,109,Nephrology,inpatient,103,102,1
+2025-05-01,109,Nephrology,outpatient,291,290,0
+2025-05-01,110,Pulmonology,emergency,102,101,0
+2025-05-01,110,Pulmonology,inpatient,125,125,0
+2025-05-01,110,Pulmonology,outpatient,305,302,0
+2025-05-01,111,Neurology,emergency,76,76,0
+2025-05-01,111,Neurology,inpatient,92,91,0
+2025-05-01,111,Neurology,outpatient,237,235,0
+2025-05-01,112,Psychiatry,emergency,102,101,0
+2025-05-01,112,Psychiatry,inpatient,95,95,0
+2025-05-01,112,Psychiatry,outpatient,268,263,1
+2025-06-01,101,Cardiology,emergency,81,81,0
+2025-06-01,101,Cardiology,inpatient,64,64,0
+2025-06-01,101,Cardiology,outpatient,225,225,0
+2025-06-01,102,Orthopaedics,emergency,88,87,0
+2025-06-01,102,Orthopaedics,inpatient,86,86,0
+2025-06-01,102,Orthopaedics,outpatient,252,250,0
+2025-06-01,103,Paediatrics,emergency,114,114,0
+2025-06-01,103,Paediatrics,inpatient,120,120,0
+2025-06-01,103,Paediatrics,outpatient,290,288,0
+2025-06-01,104,General Medicine,emergency,151,148,0
+2025-06-01,104,General Medicine,inpatient,153,151,0
+2025-06-01,104,General Medicine,outpatient,395,391,0
+2025-06-01,105,Obstetrics and Gynaecology,emergency,70,70,0
+2025-06-01,105,Obstetrics and Gynaecology,inpatient,89,88,0
+2025-06-01,105,Obstetrics and Gynaecology,outpatient,238,235,0
+2025-06-01,106,General Surgery,emergency,51,51,0
+2025-06-01,106,General Surgery,inpatient,67,67,0
+2025-06-01,106,General Surgery,outpatient,197,196,0
+2025-06-01,107,Emergency Medicine,emergency,100,100,0
+2025-06-01,107,Emergency Medicine,inpatient,124,124,0
+2025-06-01,107,Emergency Medicine,outpatient,273,273,0
+2025-06-01,108,Oncology,emergency,131,131,0
+2025-06-01,108,Oncology,inpatient,149,138,0
+2025-06-01,108,Oncology,outpatient,370,363,0
+2025-06-01,109,Nephrology,emergency,126,126,0
+2025-06-01,109,Nephrology,inpatient,98,97,0
+2025-06-01,109,Nephrology,outpatient,267,262,0
+2025-06-01,110,Pulmonology,emergency,92,90,0
+2025-06-01,110,Pulmonology,inpatient,96,96,0
+2025-06-01,110,Pulmonology,outpatient,291,286,0
+2025-06-01,111,Neurology,emergency,81,81,0
+2025-06-01,111,Neurology,inpatient,80,80,0
+2025-06-01,111,Neurology,outpatient,218,217,0
+2025-06-01,112,Psychiatry,emergency,94,94,0
+2025-06-01,112,Psychiatry,inpatient,92,90,0
+2025-06-01,112,Psychiatry,outpatient,305,303,0
+2025-07-01,101,Cardiology,emergency,71,71,0
+2025-07-01,101,Cardiology,inpatient,62,62,0
+2025-07-01,101,Cardiology,outpatient,232,231,0
+2025-07-01,102,Orthopaedics,emergency,104,104,0
+2025-07-01,102,Orthopaedics,inpatient,84,83,0
+2025-07-01,102,Orthopaedics,outpatient,284,284,0
+2025-07-01,103,Paediatrics,emergency,114,113,1
+2025-07-01,103,Paediatrics,inpatient,105,105,0
+2025-07-01,103,Paediatrics,outpatient,313,310,0
+2025-07-01,104,General Medicine,emergency,133,132,0
+2025-07-01,104,General Medicine,inpatient,159,159,0
+2025-07-01,104,General Medicine,outpatient,414,412,0
+2025-07-01,105,Obstetrics and Gynaecology,emergency,87,86,0
+2025-07-01,105,Obstetrics and Gynaecology,inpatient,94,93,0
+2025-07-01,105,Obstetrics and Gynaecology,outpatient,242,240,0
+2025-07-01,106,General Surgery,emergency,66,66,0
+2025-07-01,106,General Surgery,inpatient,65,65,0
+2025-07-01,106,General Surgery,outpatient,159,158,0
+2025-07-01,107,Emergency Medicine,emergency,110,109,1
+2025-07-01,107,Emergency Medicine,inpatient,111,111,0
+2025-07-01,107,Emergency Medicine,outpatient,289,286,0
+2025-07-01,108,Oncology,emergency,133,130,0
+2025-07-01,108,Oncology,inpatient,190,178,0
+2025-07-01,108,Oncology,outpatient,355,346,0
+2025-07-01,109,Nephrology,emergency,92,91,0
+2025-07-01,109,Nephrology,inpatient,102,100,0
+2025-07-01,109,Nephrology,outpatient,307,306,0
+2025-07-01,110,Pulmonology,emergency,98,97,1
+2025-07-01,110,Pulmonology,inpatient,103,103,0
+2025-07-01,110,Pulmonology,outpatient,295,292,0
+2025-07-01,111,Neurology,emergency,76,75,0
+2025-07-01,111,Neurology,inpatient,99,98,0
+2025-07-01,111,Neurology,outpatient,253,253,0
+2025-07-01,112,Psychiatry,emergency,102,101,0
+2025-07-01,112,Psychiatry,inpatient,76,75,0
+2025-07-01,112,Psychiatry,outpatient,263,262,0
+2025-08-01,101,Cardiology,emergency,73,73,0
+2025-08-01,101,Cardiology,inpatient,107,106,0
+2025-08-01,101,Cardiology,outpatient,206,201,0
+2025-08-01,102,Orthopaedics,emergency,90,90,0
+2025-08-01,102,Orthopaedics,inpatient,85,84,0
+2025-08-01,102,Orthopaedics,outpatient,264,261,0
+2025-08-01,103,Paediatrics,emergency,108,106,0
+2025-08-01,103,Paediatrics,inpatient,100,99,0
+2025-08-01,103,Paediatrics,outpatient,315,309,0
+2025-08-01,104,General Medicine,emergency,139,139,0
+2025-08-01,104,General Medicine,inpatient,133,133,0
+2025-08-01,104,General Medicine,outpatient,412,405,0
+2025-08-01,105,Obstetrics and Gynaecology,emergency,103,103,0
+2025-08-01,105,Obstetrics and Gynaecology,inpatient,84,84,0
+2025-08-01,105,Obstetrics and Gynaecology,outpatient,243,241,0
+2025-08-01,106,General Surgery,emergency,66,65,1
+2025-08-01,106,General Surgery,inpatient,71,71,0
+2025-08-01,106,General Surgery,outpatient,168,167,0
+2025-08-01,107,Emergency Medicine,emergency,120,120,0
+2025-08-01,107,Emergency Medicine,inpatient,98,98,0
+2025-08-01,107,Emergency Medicine,outpatient,304,298,1
+2025-08-01,108,Oncology,emergency,116,114,0
+2025-08-01,108,Oncology,inpatient,165,157,0
+2025-08-01,108,Oncology,outpatient,360,355,0
+2025-08-01,109,Nephrology,emergency,113,111,1
+2025-08-01,109,Nephrology,inpatient,104,104,0
+2025-08-01,109,Nephrology,outpatient,322,318,0
+2025-08-01,110,Pulmonology,emergency,103,102,0
+2025-08-01,110,Pulmonology,inpatient,104,104,0
+2025-08-01,110,Pulmonology,outpatient,296,292,0
+2025-08-01,111,Neurology,emergency,78,78,0
+2025-08-01,111,Neurology,inpatient,81,79,0
+2025-08-01,111,Neurology,outpatient,217,217,0
+2025-08-01,112,Psychiatry,emergency,109,108,0
+2025-08-01,112,Psychiatry,inpatient,96,95,0
+2025-08-01,112,Psychiatry,outpatient,242,239,0
+2025-09-01,101,Cardiology,emergency,81,80,0
+2025-09-01,101,Cardiology,inpatient,85,85,0
+2025-09-01,101,Cardiology,outpatient,207,206,0
+2025-09-01,102,Orthopaedics,emergency,87,87,0
+2025-09-01,102,Orthopaedics,inpatient,89,89,0
+2025-09-01,102,Orthopaedics,outpatient,255,252,0
+2025-09-01,103,Paediatrics,emergency,122,122,0
+2025-09-01,103,Paediatrics,inpatient,111,111,0
+2025-09-01,103,Paediatrics,outpatient,302,299,0
+2025-09-01,104,General Medicine,emergency,130,128,0
+2025-09-01,104,General Medicine,inpatient,156,154,1
+2025-09-01,104,General Medicine,outpatient,397,392,0
+2025-09-01,105,Obstetrics and Gynaecology,emergency,65,65,0
+2025-09-01,105,Obstetrics and Gynaecology,inpatient,88,88,0
+2025-09-01,105,Obstetrics and Gynaecology,outpatient,230,228,0
+2025-09-01,106,General Surgery,emergency,59,59,0
+2025-09-01,106,General Surgery,inpatient,64,64,0
+2025-09-01,106,General Surgery,outpatient,187,186,0
+2025-09-01,107,Emergency Medicine,emergency,105,105,0
+2025-09-01,107,Emergency Medicine,inpatient,89,89,0
+2025-09-01,107,Emergency Medicine,outpatient,321,315,0
+2025-09-01,108,Oncology,emergency,115,114,0
+2025-09-01,108,Oncology,inpatient,178,167,0
+2025-09-01,108,Oncology,outpatient,317,313,0
+2025-09-01,109,Nephrology,emergency,105,104,0
+2025-09-01,109,Nephrology,inpatient,99,99,0
+2025-09-01,109,Nephrology,outpatient,253,251,0
+2025-09-01,110,Pulmonology,emergency,93,93,0
+2025-09-01,110,Pulmonology,inpatient,89,89,0
+2025-09-01,110,Pulmonology,outpatient,281,280,0
+2025-09-01,111,Neurology,emergency,76,76,0
+2025-09-01,111,Neurology,inpatient,68,68,0
+2025-09-01,111,Neurology,outpatient,254,253,0
+2025-09-01,112,Psychiatry,emergency,91,91,0
+2025-09-01,112,Psychiatry,inpatient,90,89,1
+2025-09-01,112,Psychiatry,outpatient,259,257,0
+2025-10-01,101,Cardiology,emergency,84,84,0
+2025-10-01,101,Cardiology,inpatient,60,60,0
+2025-10-01,101,Cardiology,outpatient,225,224,0
+2025-10-01,102,Orthopaedics,emergency,87,85,0
+2025-10-01,102,Orthopaedics,inpatient,88,88,0
+2025-10-01,102,Orthopaedics,outpatient,270,269,0
+2025-10-01,103,Paediatrics,emergency,107,107,0
+2025-10-01,103,Paediatrics,inpatient,134,132,0
+2025-10-01,103,Paediatrics,outpatient,354,346,1
+2025-10-01,104,General Medicine,emergency,159,158,0
+2025-10-01,104,General Medicine,inpatient,153,152,0
+2025-10-01,104,General Medicine,outpatient,413,405,1
+2025-10-01,105,Obstetrics and Gynaecology,emergency,81,81,0
+2025-10-01,105,Obstetrics and Gynaecology,inpatient,84,83,0
+2025-10-01,105,Obstetrics and Gynaecology,outpatient,237,235,0
+2025-10-01,106,General Surgery,emergency,72,72,0
+2025-10-01,106,General Surgery,inpatient,72,72,0
+2025-10-01,106,General Surgery,outpatient,195,192,1
+2025-10-01,107,Emergency Medicine,emergency,112,110,0
+2025-10-01,107,Emergency Medicine,inpatient,111,111,0
+2025-10-01,107,Emergency Medicine,outpatient,288,286,0
+2025-10-01,108,Oncology,emergency,126,126,0
+2025-10-01,108,Oncology,inpatient,168,155,0
+2025-10-01,108,Oncology,outpatient,360,353,0
+2025-10-01,109,Nephrology,emergency,111,110,0
+2025-10-01,109,Nephrology,inpatient,123,123,0
+2025-10-01,109,Nephrology,outpatient,305,303,0
+2025-10-01,110,Pulmonology,emergency,109,109,0
+2025-10-01,110,Pulmonology,inpatient,121,119,1
+2025-10-01,110,Pulmonology,outpatient,323,322,0
+2025-10-01,111,Neurology,emergency,87,87,0
+2025-10-01,111,Neurology,inpatient,78,78,0
+2025-10-01,111,Neurology,outpatient,202,202,0
+2025-10-01,112,Psychiatry,emergency,107,107,0
+2025-10-01,112,Psychiatry,inpatient,102,102,0
+2025-10-01,112,Psychiatry,outpatient,286,282,1
+2025-11-01,101,Cardiology,emergency,85,84,0
+2025-11-01,101,Cardiology,inpatient,76,75,0
+2025-11-01,101,Cardiology,outpatient,228,227,0
+2025-11-01,102,Orthopaedics,emergency,85,85,0
+2025-11-01,102,Orthopaedics,inpatient,93,92,0
+2025-11-01,102,Orthopaedics,outpatient,282,281,0
+2025-11-01,103,Paediatrics,emergency,141,140,0
+2025-11-01,103,Paediatrics,inpatient,106,105,0
+2025-11-01,103,Paediatrics,outpatient,303,299,1
+2025-11-01,104,General Medicine,emergency,136,136,0
+2025-11-01,104,General Medicine,inpatient,133,132,0
+2025-11-01,104,General Medicine,outpatient,398,390,0
+2025-11-01,105,Obstetrics and Gynaecology,emergency,98,96,0
+2025-11-01,105,Obstetrics and Gynaecology,inpatient,95,93,0
+2025-11-01,105,Obstetrics and Gynaecology,outpatient,248,241,1
+2025-11-01,106,General Surgery,emergency,52,52,0
+2025-11-01,106,General Surgery,inpatient,70,69,0
+2025-11-01,106,General Surgery,outpatient,201,200,0
+2025-11-01,107,Emergency Medicine,emergency,94,94,0
+2025-11-01,107,Emergency Medicine,inpatient,93,93,0
+2025-11-01,107,Emergency Medicine,outpatient,256,256,0
+2025-11-01,108,Oncology,emergency,127,127,0
+2025-11-01,108,Oncology,inpatient,157,149,0
+2025-11-01,108,Oncology,outpatient,373,369,0
+2025-11-01,109,Nephrology,emergency,105,105,0
+2025-11-01,109,Nephrology,inpatient,111,110,0
+2025-11-01,109,Nephrology,outpatient,289,286,0
+2025-11-01,110,Pulmonology,emergency,97,97,0
+2025-11-01,110,Pulmonology,inpatient,101,100,0
+2025-11-01,110,Pulmonology,outpatient,298,296,0
+2025-11-01,111,Neurology,emergency,73,73,0
+2025-11-01,111,Neurology,inpatient,85,85,0
+2025-11-01,111,Neurology,outpatient,211,210,0
+2025-11-01,112,Psychiatry,emergency,95,95,0
+2025-11-01,112,Psychiatry,inpatient,82,81,0
+2025-11-01,112,Psychiatry,outpatient,278,277,0
+2025-12-01,101,Cardiology,emergency,82,82,0
+2025-12-01,101,Cardiology,inpatient,72,72,0
+2025-12-01,101,Cardiology,outpatient,235,232,0
+2025-12-01,102,Orthopaedics,emergency,92,92,0
+2025-12-01,102,Orthopaedics,inpatient,91,91,0
+2025-12-01,102,Orthopaedics,outpatient,224,223,0
+2025-12-01,103,Paediatrics,emergency,111,111,0
+2025-12-01,103,Paediatrics,inpatient,133,132,0
+2025-12-01,103,Paediatrics,outpatient,378,373,0
+2025-12-01,104,General Medicine,emergency,128,125,1
+2025-12-01,104,General Medicine,inpatient,129,128,1
+2025-12-01,104,General Medicine,outpatient,417,411,0
+2025-12-01,105,Obstetrics and Gynaecology,emergency,99,98,0
+2025-12-01,105,Obstetrics and Gynaecology,inpatient,85,84,0
+2025-12-01,105,Obstetrics and Gynaecology,outpatient,242,239,0
+2025-12-01,106,General Surgery,emergency,74,71,1
+2025-12-01,106,General Surgery,inpatient,66,66,0
+2025-12-01,106,General Surgery,outpatient,185,184,1
+2025-12-01,107,Emergency Medicine,emergency,109,108,0
+2025-12-01,107,Emergency Medicine,inpatient,108,108,0
+2025-12-01,107,Emergency Medicine,outpatient,291,290,0
+2025-12-01,108,Oncology,emergency,122,121,0
+2025-12-01,108,Oncology,inpatient,163,153,0
+2025-12-01,108,Oncology,outpatient,401,398,0
+2025-12-01,109,Nephrology,emergency,102,102,0
+2025-12-01,109,Nephrology,inpatient,92,92,0
+2025-12-01,109,Nephrology,outpatient,283,279,0
+2025-12-01,110,Pulmonology,emergency,84,83,0
+2025-12-01,110,Pulmonology,inpatient,116,115,0
+2025-12-01,110,Pulmonology,outpatient,309,305,0
+2025-12-01,111,Neurology,emergency,83,83,0
+2025-12-01,111,Neurology,inpatient,70,70,0
+2025-12-01,111,Neurology,outpatient,240,238,0
+2025-12-01,112,Psychiatry,emergency,112,112,0
+2025-12-01,112,Psychiatry,inpatient,105,104,0
+2025-12-01,112,Psychiatry,outpatient,261,260,0
+2026-01-01,101,Cardiology,emergency,71,70,0
+2026-01-01,101,Cardiology,inpatient,87,87,0
+2026-01-01,101,Cardiology,outpatient,231,229,0
+2026-01-01,102,Orthopaedics,emergency,98,96,0
+2026-01-01,102,Orthopaedics,inpatient,87,87,0
+2026-01-01,102,Orthopaedics,outpatient,272,272,0
+2026-01-01,103,Paediatrics,emergency,115,115,0
+2026-01-01,103,Paediatrics,inpatient,118,118,0
+2026-01-01,103,Paediatrics,outpatient,330,322,1
+2026-01-01,104,General Medicine,emergency,140,139,0
+2026-01-01,104,General Medicine,inpatient,138,135,1
+2026-01-01,104,General Medicine,outpatient,393,388,0
+2026-01-01,105,Obstetrics and Gynaecology,emergency,82,82,0
+2026-01-01,105,Obstetrics and Gynaecology,inpatient,79,78,1
+2026-01-01,105,Obstetrics and Gynaecology,outpatient,222,221,0
+2026-01-01,106,General Surgery,emergency,66,66,0
+2026-01-01,106,General Surgery,inpatient,54,54,0
+2026-01-01,106,General Surgery,outpatient,161,160,0
+2026-01-01,107,Emergency Medicine,emergency,117,116,0
+2026-01-01,107,Emergency Medicine,inpatient,99,98,0
+2026-01-01,107,Emergency Medicine,outpatient,286,277,0
+2026-01-01,108,Oncology,emergency,131,131,0
+2026-01-01,108,Oncology,inpatient,195,185,0
+2026-01-01,108,Oncology,outpatient,360,355,1
+2026-01-01,109,Nephrology,emergency,126,125,0
+2026-01-01,109,Nephrology,inpatient,118,117,1
+2026-01-01,109,Nephrology,outpatient,304,301,0
+2026-01-01,110,Pulmonology,emergency,101,99,0
+2026-01-01,110,Pulmonology,inpatient,100,99,0
+2026-01-01,110,Pulmonology,outpatient,319,313,1
+2026-01-01,111,Neurology,emergency,103,103,0
+2026-01-01,111,Neurology,inpatient,80,80,0
+2026-01-01,111,Neurology,outpatient,239,237,0
+2026-01-01,112,Psychiatry,emergency,102,101,0
+2026-01-01,112,Psychiatry,inpatient,91,91,0
+2026-01-01,112,Psychiatry,outpatient,303,299,0
+2026-02-01,101,Cardiology,emergency,61,60,0
+2026-02-01,101,Cardiology,inpatient,68,68,0
+2026-02-01,101,Cardiology,outpatient,190,189,0
+2026-02-01,102,Orthopaedics,emergency,96,96,0
+2026-02-01,102,Orthopaedics,inpatient,67,67,0
+2026-02-01,102,Orthopaedics,outpatient,233,232,1
+2026-02-01,103,Paediatrics,emergency,117,116,0
+2026-02-01,103,Paediatrics,inpatient,99,98,1
+2026-02-01,103,Paediatrics,outpatient,292,290,1
+2026-02-01,104,General Medicine,emergency,119,119,0
+2026-02-01,104,General Medicine,inpatient,137,136,1
+2026-02-01,104,General Medicine,outpatient,357,354,0
+2026-02-01,105,Obstetrics and Gynaecology,emergency,77,77,0
+2026-02-01,105,Obstetrics and Gynaecology,inpatient,79,79,0
+2026-02-01,105,Obstetrics and Gynaecology,outpatient,257,256,1
+2026-02-01,106,General Surgery,emergency,56,56,0
+2026-02-01,106,General Surgery,inpatient,61,61,0
+2026-02-01,106,General Surgery,outpatient,180,180,0
+2026-02-01,107,Emergency Medicine,emergency,104,104,0
+2026-02-01,107,Emergency Medicine,inpatient,92,91,0
+2026-02-01,107,Emergency Medicine,outpatient,283,280,0
+2026-02-01,108,Oncology,emergency,109,109,0
+2026-02-01,108,Oncology,inpatient,141,133,0
+2026-02-01,108,Oncology,outpatient,320,317,1
+2026-02-01,109,Nephrology,emergency,105,104,1
+2026-02-01,109,Nephrology,inpatient,93,91,0
+2026-02-01,109,Nephrology,outpatient,257,257,0
+2026-02-01,110,Pulmonology,emergency,86,86,0
+2026-02-01,110,Pulmonology,inpatient,95,95,0
+2026-02-01,110,Pulmonology,outpatient,283,279,1
+2026-02-01,111,Neurology,emergency,74,74,0
+2026-02-01,111,Neurology,inpatient,59,59,0
+2026-02-01,111,Neurology,outpatient,208,207,0
+2026-02-01,112,Psychiatry,emergency,94,94,0
+2026-02-01,112,Psychiatry,inpatient,93,92,0
+2026-02-01,112,Psychiatry,outpatient,244,237,2
+2026-03-01,101,Cardiology,emergency,78,76,1
+2026-03-01,101,Cardiology,inpatient,71,70,0
+2026-03-01,101,Cardiology,outpatient,229,227,0
+2026-03-01,102,Orthopaedics,emergency,113,113,0
+2026-03-01,102,Orthopaedics,inpatient,127,125,0
+2026-03-01,102,Orthopaedics,outpatient,269,267,0
+2026-03-01,103,Paediatrics,emergency,109,107,0
+2026-03-01,103,Paediatrics,inpatient,110,107,1
+2026-03-01,103,Paediatrics,outpatient,322,316,0
+2026-03-01,104,General Medicine,emergency,125,125,0
+2026-03-01,104,General Medicine,inpatient,147,146,0
+2026-03-01,104,General Medicine,outpatient,383,377,0
+2026-03-01,105,Obstetrics and Gynaecology,emergency,85,83,0
+2026-03-01,105,Obstetrics and Gynaecology,inpatient,85,84,0
+2026-03-01,105,Obstetrics and Gynaecology,outpatient,225,221,0
+2026-03-01,106,General Surgery,emergency,61,61,0
+2026-03-01,106,General Surgery,inpatient,67,66,0
+2026-03-01,106,General Surgery,outpatient,183,180,0
+2026-03-01,107,Emergency Medicine,emergency,107,107,0
+2026-03-01,107,Emergency Medicine,inpatient,101,101,0
+2026-03-01,107,Emergency Medicine,outpatient,319,314,0
+2026-03-01,108,Oncology,emergency,123,123,0
+2026-03-01,108,Oncology,inpatient,165,151,0
+2026-03-01,108,Oncology,outpatient,412,403,0
+2026-03-01,109,Nephrology,emergency,103,103,0
+2026-03-01,109,Nephrology,inpatient,134,133,0
+2026-03-01,109,Nephrology,outpatient,303,297,0
+2026-03-01,110,Pulmonology,emergency,115,113,1
+2026-03-01,110,Pulmonology,inpatient,116,115,0
+2026-03-01,110,Pulmonology,outpatient,284,282,0
+2026-03-01,111,Neurology,emergency,77,77,0
+2026-03-01,111,Neurology,inpatient,77,77,0
+2026-03-01,111,Neurology,outpatient,221,219,0
+2026-03-01,112,Psychiatry,emergency,83,83,0
+2026-03-01,112,Psychiatry,inpatient,92,90,0
+2026-03-01,112,Psychiatry,outpatient,308,302,0
+2026-04-01,101,Cardiology,emergency,77,77,0
+2026-04-01,101,Cardiology,inpatient,85,84,0
+2026-04-01,101,Cardiology,outpatient,207,207,0
+2026-04-01,102,Orthopaedics,emergency,84,84,0
+2026-04-01,102,Orthopaedics,inpatient,102,102,0
+2026-04-01,102,Orthopaedics,outpatient,252,249,0
+2026-04-01,103,Paediatrics,emergency,103,103,0
+2026-04-01,103,Paediatrics,inpatient,118,118,0
+2026-04-01,103,Paediatrics,outpatient,330,323,2
+2026-04-01,104,General Medicine,emergency,132,132,0
+2026-04-01,104,General Medicine,inpatient,160,160,0
+2026-04-01,104,General Medicine,outpatient,399,393,0
+2026-04-01,105,Obstetrics and Gynaecology,emergency,88,88,0
+2026-04-01,105,Obstetrics and Gynaecology,inpatient,101,99,1
+2026-04-01,105,Obstetrics and Gynaecology,outpatient,219,218,0
+2026-04-01,106,General Surgery,emergency,47,47,0
+2026-04-01,106,General Surgery,inpatient,52,52,0
+2026-04-01,106,General Surgery,outpatient,193,191,0
+2026-04-01,107,Emergency Medicine,emergency,101,101,0
+2026-04-01,107,Emergency Medicine,inpatient,103,102,0
+2026-04-01,107,Emergency Medicine,outpatient,291,289,0
+2026-04-01,108,Oncology,emergency,104,103,0
+2026-04-01,108,Oncology,inpatient,165,154,0
+2026-04-01,108,Oncology,outpatient,397,391,0
+2026-04-01,109,Nephrology,emergency,90,90,0
+2026-04-01,109,Nephrology,inpatient,124,124,0
+2026-04-01,109,Nephrology,outpatient,283,281,0
+2026-04-01,110,Pulmonology,emergency,102,102,0
+2026-04-01,110,Pulmonology,inpatient,93,92,0
+2026-04-01,110,Pulmonology,outpatient,267,264,0
+2026-04-01,111,Neurology,emergency,94,93,0
+2026-04-01,111,Neurology,inpatient,83,83,0
+2026-04-01,111,Neurology,outpatient,208,207,0
+2026-04-01,112,Psychiatry,emergency,100,97,2
+2026-04-01,112,Psychiatry,inpatient,95,95,0
+2026-04-01,112,Psychiatry,outpatient,260,257,1
+2026-05-01,101,Cardiology,emergency,75,74,0
+2026-05-01,101,Cardiology,inpatient,83,83,0
+2026-05-01,101,Cardiology,outpatient,218,216,0
+2026-05-01,102,Orthopaedics,emergency,105,105,0
+2026-05-01,102,Orthopaedics,inpatient,93,93,0
+2026-05-01,102,Orthopaedics,outpatient,262,259,0
+2026-05-01,103,Paediatrics,emergency,115,114,0
+2026-05-01,103,Paediatrics,inpatient,106,103,0
+2026-05-01,103,Paediatrics,outpatient,357,353,0
+2026-05-01,104,General Medicine,emergency,151,150,0
+2026-05-01,104,General Medicine,inpatient,118,116,0
+2026-05-01,104,General Medicine,outpatient,413,406,0
+2026-05-01,105,Obstetrics and Gynaecology,emergency,97,97,0
+2026-05-01,105,Obstetrics and Gynaecology,inpatient,93,93,0
+2026-05-01,105,Obstetrics and Gynaecology,outpatient,245,242,0
+2026-05-01,106,General Surgery,emergency,76,75,0
+2026-05-01,106,General Surgery,inpatient,76,76,0
+2026-05-01,106,General Surgery,outpatient,188,188,0
+2026-05-01,107,Emergency Medicine,emergency,104,104,0
+2026-05-01,107,Emergency Medicine,inpatient,120,118,0
+2026-05-01,107,Emergency Medicine,outpatient,324,322,0
+2026-05-01,108,Oncology,emergency,167,166,1
+2026-05-01,108,Oncology,inpatient,164,157,0
+2026-05-01,108,Oncology,outpatient,346,341,0
+2026-05-01,109,Nephrology,emergency,107,106,0
+2026-05-01,109,Nephrology,inpatient,112,109,1
+2026-05-01,109,Nephrology,outpatient,316,313,0
+2026-05-01,110,Pulmonology,emergency,136,134,0
+2026-05-01,110,Pulmonology,inpatient,95,94,0
+2026-05-01,110,Pulmonology,outpatient,337,334,0
+2026-05-01,111,Neurology,emergency,81,81,0
+2026-05-01,111,Neurology,inpatient,76,76,0
+2026-05-01,111,Neurology,outpatient,212,212,0
+2026-05-01,112,Psychiatry,emergency,102,99,1
+2026-05-01,112,Psychiatry,inpatient,106,105,0
+2026-05-01,112,Psychiatry,outpatient,279,277,0
+2026-06-01,101,Cardiology,emergency,85,85,0
+2026-06-01,101,Cardiology,inpatient,66,66,0
+2026-06-01,101,Cardiology,outpatient,209,209,0
+2026-06-01,102,Orthopaedics,emergency,99,99,0
+2026-06-01,102,Orthopaedics,inpatient,110,110,0
+2026-06-01,102,Orthopaedics,outpatient,236,234,0
+2026-06-01,103,Paediatrics,emergency,117,116,0
+2026-06-01,103,Paediatrics,inpatient,113,113,0
+2026-06-01,103,Paediatrics,outpatient,315,313,0
+2026-06-01,104,General Medicine,emergency,126,124,0
+2026-06-01,104,General Medicine,inpatient,147,146,1
+2026-06-01,104,General Medicine,outpatient,408,403,0
+2026-06-01,105,Obstetrics and Gynaecology,emergency,88,88,0
+2026-06-01,105,Obstetrics and Gynaecology,inpatient,89,89,0
+2026-06-01,105,Obstetrics and Gynaecology,outpatient,210,208,0
+2026-06-01,106,General Surgery,emergency,50,50,0
+2026-06-01,106,General Surgery,inpatient,63,63,0
+2026-06-01,106,General Surgery,outpatient,181,178,0
+2026-06-01,107,Emergency Medicine,emergency,111,109,0
+2026-06-01,107,Emergency Medicine,inpatient,114,114,0
+2026-06-01,107,Emergency Medicine,outpatient,271,270,0
+2026-06-01,108,Oncology,emergency,107,107,0
+2026-06-01,108,Oncology,inpatient,157,150,0
+2026-06-01,108,Oncology,outpatient,379,376,1
+2026-06-01,109,Nephrology,emergency,88,87,0
+2026-06-01,109,Nephrology,inpatient,97,97,0
+2026-06-01,109,Nephrology,outpatient,319,312,2
+2026-06-01,110,Pulmonology,emergency,108,108,0
+2026-06-01,110,Pulmonology,inpatient,94,94,0
+2026-06-01,110,Pulmonology,outpatient,282,279,0
+2026-06-01,111,Neurology,emergency,102,101,0
+2026-06-01,111,Neurology,inpatient,69,68,0
+2026-06-01,111,Neurology,outpatient,216,216,0
+2026-06-01,112,Psychiatry,emergency,104,103,0
+2026-06-01,112,Psychiatry,inpatient,95,94,0
+2026-06-01,112,Psychiatry,outpatient,285,281,0
+2026-07-01,101,Cardiology,emergency,84,84,0
+2026-07-01,101,Cardiology,inpatient,89,88,0
+2026-07-01,101,Cardiology,outpatient,248,243,1
+2026-07-01,102,Orthopaedics,emergency,97,97,0
+2026-07-01,102,Orthopaedics,inpatient,84,84,0
+2026-07-01,102,Orthopaedics,outpatient,242,241,0
+2026-07-01,103,Paediatrics,emergency,103,101,1
+2026-07-01,103,Paediatrics,inpatient,120,119,1
+2026-07-01,103,Paediatrics,outpatient,354,350,0
+2026-07-01,104,General Medicine,emergency,140,138,0
+2026-07-01,104,General Medicine,inpatient,133,132,1
+2026-07-01,104,General Medicine,outpatient,429,425,0
+2026-07-01,105,Obstetrics and Gynaecology,emergency,90,90,0
+2026-07-01,105,Obstetrics and Gynaecology,inpatient,84,84,0
+2026-07-01,105,Obstetrics and Gynaecology,outpatient,257,253,0
+2026-07-01,106,General Surgery,emergency,62,62,0
+2026-07-01,106,General Surgery,inpatient,73,73,0
+2026-07-01,106,General Surgery,outpatient,191,187,0
+2026-07-01,107,Emergency Medicine,emergency,97,97,0
+2026-07-01,107,Emergency Medicine,inpatient,101,100,0
+2026-07-01,107,Emergency Medicine,outpatient,311,309,1
+2026-07-01,108,Oncology,emergency,106,106,0
+2026-07-01,108,Oncology,inpatient,140,137,0
+2026-07-01,108,Oncology,outpatient,352,348,0
+2026-07-01,109,Nephrology,emergency,115,115,0
+2026-07-01,109,Nephrology,inpatient,96,96,0
+2026-07-01,109,Nephrology,outpatient,320,316,0
+2026-07-01,110,Pulmonology,emergency,97,96,1
+2026-07-01,110,Pulmonology,inpatient,120,119,0
+2026-07-01,110,Pulmonology,outpatient,304,304,0
+2026-07-01,111,Neurology,emergency,85,82,1
+2026-07-01,111,Neurology,inpatient,86,85,0
+2026-07-01,111,Neurology,outpatient,257,255,0
+2026-07-01,112,Psychiatry,emergency,96,96,0
+2026-07-01,112,Psychiatry,inpatient,115,114,0
+2026-07-01,112,Psychiatry,outpatient,261,261,0
+2026-08-01,101,Cardiology,emergency,84,83,0
+2026-08-01,101,Cardiology,inpatient,81,81,0
+2026-08-01,101,Cardiology,outpatient,229,227,0
+2026-08-01,102,Orthopaedics,emergency,109,109,0
+2026-08-01,102,Orthopaedics,inpatient,92,91,0
+2026-08-01,102,Orthopaedics,outpatient,252,249,1
+2026-08-01,103,Paediatrics,emergency,112,111,0
+2026-08-01,103,Paediatrics,inpatient,122,121,0
+2026-08-01,103,Paediatrics,outpatient,310,307,0
+2026-08-01,104,General Medicine,emergency,130,130,0
+2026-08-01,104,General Medicine,inpatient,155,153,0
+2026-08-01,104,General Medicine,outpatient,419,414,0
+2026-08-01,105,Obstetrics and Gynaecology,emergency,80,79,1
+2026-08-01,105,Obstetrics and Gynaecology,inpatient,82,82,0
+2026-08-01,105,Obstetrics and Gynaecology,outpatient,252,249,0
+2026-08-01,106,General Surgery,emergency,77,77,0
+2026-08-01,106,General Surgery,inpatient,81,80,0
+2026-08-01,106,General Surgery,outpatient,196,195,0
+2026-08-01,107,Emergency Medicine,emergency,118,117,0
+2026-08-01,107,Emergency Medicine,inpatient,101,100,0
+2026-08-01,107,Emergency Medicine,outpatient,303,300,0
+2026-08-01,108,Oncology,emergency,127,124,0
+2026-08-01,108,Oncology,inpatient,150,150,0
+2026-08-01,108,Oncology,outpatient,356,351,1
+2026-08-01,109,Nephrology,emergency,93,92,0
+2026-08-01,109,Nephrology,inpatient,100,99,1
+2026-08-01,109,Nephrology,outpatient,308,306,0
+2026-08-01,110,Pulmonology,emergency,84,84,0
+2026-08-01,110,Pulmonology,inpatient,95,95,0
+2026-08-01,110,Pulmonology,outpatient,290,283,1
+2026-08-01,111,Neurology,emergency,73,73,0
+2026-08-01,111,Neurology,inpatient,75,75,0
+2026-08-01,111,Neurology,outpatient,219,219,0
+2026-08-01,112,Psychiatry,emergency,113,109,1
+2026-08-01,112,Psychiatry,inpatient,77,75,0
+2026-08-01,112,Psychiatry,outpatient,285,282,0

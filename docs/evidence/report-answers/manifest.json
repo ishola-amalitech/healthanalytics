@@ -1,0 +1,47 @@
+{
+  "batch_id": "lab-extract-v1",
+  "source_counts": {
+    "billing": 136612,
+    "patients": 40520,
+    "diagnoses": 255612,
+    "providers": 318,
+    "encounters": 138688,
+    "procedures": 126377,
+    "departments": 33,
+    "specialties": 12
+  },
+  "reporting_counts": {
+    "pairs": 235126,
+    "billing": 136612,
+    "encounters": 138688,
+    "readmission_eligible": 132249,
+    "readmitted_day_0_to_30": 33738,
+    "readmitted_day_1_to_30": 32471
+  },
+  "postgresql_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "results": {
+    "01_monthly_specialty_activity.csv": {
+      "rows": 864,
+      "sha256": "1ad4fb5747fe91302f6eeb63069fe6de6585d15b9ef915dfb3cb0a3c8c857a90"
+    },
+    "02_diagnosis_procedure_combinations.csv": {
+      "rows": 300,
+      "sha256": "33aa27ee84128719870672076e185a8581914dd206d7f1bca81de9c719933566"
+    },
+    "03_thirty_day_readmissions.csv": {
+      "rows": 13,
+      "sha256": "8ae1ffb1b0a91881ff5990982503d9791d39e465937e04098861ffb762beb3a0"
+    },
+    "04_monthly_specialty_revenue.csv": {
+      "rows": 312,
+      "sha256": "e90772e2cbc23bdaa4a9dfbdd2df876e63b79f9d1646d8785cea4397de5c3bd2"
+    }
+  },
+  "verification": {
+    "fresh_setup": true,
+    "setup_replay_kept_one_batch": true,
+    "clinical_and_reporting_csv_match": true,
+    "refresh_batch_replay": true,
+    "forced_failure_preserved_all_four_reports": true
+  }
+}

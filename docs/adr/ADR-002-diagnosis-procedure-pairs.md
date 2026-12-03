@@ -1,6 +1,7 @@
 # ADR-002 Diagnosis and procedure pairs
 
-**Status** Accepted for the pair design. The table and key exist. The reporting load is pending.
+- **Status** Accepted
+- **Version** 1.0
 
 ## Context
 
@@ -12,6 +13,8 @@ codes recorded together on a visit, but it cannot establish which diagnosis
 prompted a procedure. [Reporting definitions](../02-reporting-definitions.md) · [Extract audit](../01-schema-audit-findings.md)
 
 ## Decision
+
+The table, key, and refresh logic are implemented and verified.
 
 Use `reporting.fact_encounter_diagnosis_procedure` as an association fact
 with **one row per encounter, normalized diagnosis code, and normalized

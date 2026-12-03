@@ -1,0 +1,14 @@
+network_total,specialty_id,specialty,eligible_encounters,readmitted_encounters,readmission_pct,readmitted_including_same_day,readmission_pct_including_same_day
+f,108,Oncology,14833,4060,27.37,4203,28.34
+f,106,General Surgery,7117,1805,25.36,1861,26.15
+f,104,General Medicine,15527,3817,24.58,3971,25.57
+f,101,Cardiology,8672,2130,24.56,2207,25.45
+f,103,Paediatrics,12679,3092,24.39,3210,25.32
+f,110,Pulmonology,11454,2777,24.24,2914,25.44
+f,105,Obstetrics and Gynaecology,9301,2240,24.08,2330,25.05
+f,112,Psychiatry,10708,2567,23.97,2671,24.94
+f,107,Emergency Medicine,11498,2749,23.91,2847,24.76
+f,111,Neurology,8739,2081,23.81,2146,24.56
+f,102,Orthopaedics,10153,2417,23.81,2521,24.83
+f,109,Nephrology,11568,2736,23.65,2857,24.70
+t,,Network total,132249,32471,24.55,33738,25.51

@@ -5,6 +5,20 @@ extract and the 4× and 12× bundles. The persistent lab was also refreshed
 from the supplied extract. Each reporting query's ordered CSV output
 matched its corresponding baseline output byte for byte.
 
+## Report answers from the supplied extract
+
+A clean setup reproduced all four report outputs, as did rerunning setup.
+A deliberately failed refresh preserved those outputs and the published
+batch. The files below contain report aggregates and their verification
+record. [Batch and output checksums](evidence/report-answers/manifest.json)
+
+| Report | Export |
+|---|---|
+| Monthly specialty activity | [864 rows](evidence/report-answers/01_monthly_specialty_activity.csv) |
+| Diagnosis–procedure combinations | [300 rows](evidence/report-answers/02_diagnosis_procedure_combinations.csv) |
+| Thirty-day readmissions | [13 rows, including the network total](evidence/report-answers/03_thirty_day_readmissions.csv) |
+| Monthly specialty revenue | [312 rows](evidence/report-answers/04_monthly_specialty_revenue.csv) |
+
 ## Scaled initial loads
 
 Wall time covers a single invocation of the refresh SQL through commit,

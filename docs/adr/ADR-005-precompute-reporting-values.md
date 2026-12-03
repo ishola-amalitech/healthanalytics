@@ -1,6 +1,7 @@
 # ADR-005 Precompute reporting values
 
-**Status** Accepted and implemented
+- **Status** Accepted
+- **Version** 1.0
 
 ## Context
 

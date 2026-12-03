@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import re
 import shutil
 import sys
 import tempfile
@@ -10,7 +11,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TextIO, cast
 
-# Four dimensions represent the same network and workforce throughout the
+# Three dimensions represent the same network and workforce throughout the
 # measurement. Their rows and all references to them stay unchanged.
 FIXED_TABLES = ("specialties", "departments", "providers")
 
@@ -27,6 +28,10 @@ SCALED_COLUMNS = {
 DEFAULT_FACTOR = 4
 PG_INTEGER_MAX = 2**31 - 1
 PG_INTEGER_MIN = -(2**31)
+COPY_COLUMNS = re.compile(
+    r"^\\copy\s+\w+\s*\(([^)]+)\)\s+FROM\s+'data/(\w+)\.csv'",
+    re.MULTILINE | re.IGNORECASE,
+)
 
 
 def read_csv(stream: TextIO, path: Path) -> tuple[list[str], Iterator[list[str | None]]]:
@@ -64,6 +69,29 @@ def column_positions(header: list[str], mapping: dict[str, str], path: Path) -> 
     if missing:
         raise ValueError(f"{path}: missing columns {', '.join(sorted(missing))}")
     return {header.index(column): domain for column, domain in mapping.items()}
+
+
+def validate_source_headers(source: Path) -> None:
+    """Check all eight headers against the column order used by the loader."""
+    expected: dict[str, list[str]] = {}
+    loader = (source / "load.sql").read_text(encoding="utf-8")
+    for match in COPY_COLUMNS.finditer(loader):
+        columns, table = match.groups()
+        if table in expected:
+            raise ValueError(f"load.sql: duplicate COPY for {table}.csv")
+        expected[table] = [column.strip() for column in columns.split(",")]
+    if expected.keys() != set(FIXED_TABLES) | SCALED_COLUMNS.keys():
+        raise ValueError(
+            "load.sql must list a COPY column order for each of the eight extract files"
+        )
+    # COPY HEADER true skips the first row and loads fields by position.
+    # Matching headers catches swapped columns before COPY or scaling.
+    for table, columns in expected.items():
+        path = source / "data" / f"{table}.csv"
+        with path.open(encoding="utf-8", newline="") as stream:
+            header, _ = read_csv(stream, path)
+        if header != columns:
+            raise ValueError(f"{path}: header must match loader order ({', '.join(columns)})")
 
 
 def plan_expansion(data: Path, factor: int) -> tuple[dict[str, int], dict[str, int]]:
@@ -118,7 +146,9 @@ def expand_table(
                 if cohort == 0:
                     writer.writerow(header)
                 positions = column_positions(header, mapping, source)
-                shifts = {index: cohort * strides.get(domain, 0) for index, domain in positions.items()}
+                shifts = {
+                    index: cohort * strides.get(domain, 0) for index, domain in positions.items()
+                }
                 for row in rows:
                     if cohort:
                         for index, shift in shifts.items():
@@ -140,9 +170,7 @@ def scale_bundle(source: Path, output: Path, factor: int) -> dict[str, int]:
     for name in ("schema.sql", "load.sql"):
         if not (source / name).is_file():
             raise FileNotFoundError(source / name)
-    for table in (*FIXED_TABLES, *SCALED_COLUMNS):
-        if not (data / f"{table}.csv").is_file():
-            raise FileNotFoundError(data / f"{table}.csv")
+    validate_source_headers(source)
     strides, counts = plan_expansion(data, factor)
 
     # Stage files beside the destination so the completed bundle can be
@@ -150,8 +178,9 @@ def scale_bundle(source: Path, output: Path, factor: int) -> dict[str, int]:
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".scale-up-", dir=output.parent) as temp:
         bundle = Path(temp) / "bundle"
+        bundle.mkdir(mode=0o700)
         expanded_data = bundle / "data"
-        expanded_data.mkdir(parents=True)
+        expanded_data.mkdir(mode=0o700)
         for name in ("schema.sql", "load.sql"):
             shutil.copyfile(source / name, bundle / name)
         for table in FIXED_TABLES:
@@ -160,6 +189,8 @@ def scale_bundle(source: Path, output: Path, factor: int) -> dict[str, int]:
         for table, mapping in SCALED_COLUMNS.items():
             name = f"{table}.csv"
             expand_table(data / name, expanded_data / name, mapping, strides, factor)
+        for csv_path in expanded_data.iterdir():
+            csv_path.chmod(0o600)
         if output.exists():
             raise FileExistsError(f"output already exists: {output}")
         bundle.rename(output)
@@ -168,11 +199,21 @@ def scale_bundle(source: Path, output: Path, factor: int) -> dict[str, int]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path("provided_resources"),
-                        help="bundle containing schema.sql, load.sql and data/ (default: %(default)s)")
-    parser.add_argument("--output", type=Path, required=True, help="new directory for the scaled bundle")
-    parser.add_argument("--factor", type=int, default=DEFAULT_FACTOR,
-                        help="total number of copies of each scalable table (default: %(default)s)")
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=Path("provided_resources"),
+        help="bundle containing schema.sql, load.sql and data/ (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--output", type=Path, required=True, help="new directory for the scaled bundle"
+    )
+    parser.add_argument(
+        "--factor",
+        type=int,
+        default=DEFAULT_FACTOR,
+        help="total number of copies of each scalable table (default: %(default)s)",
+    )
     args = parser.parse_args()
     if sys.version_info < (3, 13):
         parser.error("Python 3.13 or later is required to preserve CSV nulls")

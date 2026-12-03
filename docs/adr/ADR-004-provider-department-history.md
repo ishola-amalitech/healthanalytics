@@ -1,6 +1,7 @@
 # ADR-004 Provider department history
 
-**Status** Accepted for the current reporting layer
+- **Status** Accepted
+- **Version** 1.0
 
 ## Context
 

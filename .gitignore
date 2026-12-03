@@ -4,3 +4,6 @@
 /generated/
 
 /.venv-review/
+
+__pycache__/
+*:Zone.Identifier
