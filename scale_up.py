@@ -8,7 +8,7 @@ import sys
 import tempfile
 from collections.abc import Iterator
 from pathlib import Path
-from typing import TextIO
+from typing import TextIO, cast
 
 # Four dimensions represent the same network and workforce throughout the
 # measurement. Their rows and all references to them stay unchanged.
@@ -42,7 +42,9 @@ def read_csv(stream: TextIO, path: Path) -> tuple[list[str], Iterator[list[str |
         raise ValueError(f"{path}: duplicate column names")
 
     def rows() -> Iterator[list[str | None]]:
-        for row in reader:
+        # The csv stub types all readers as list[str], but QUOTE_NOTNULL
+        # also returns None for unquoted empty fields on Python 3.13+.
+        for row in cast(Iterator[list[str | None]], reader):
             if len(row) != len(columns):
                 raise ValueError(f"{path}:{reader.line_num}: expected {len(columns)} fields")
             yield row

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+
+python=.venv-review/bin/python
+if [ ! -x "$python" ]; then
+    printf '%s\n' 'Set up the review environment first. See “Open the Streamlit review app” in README.md.' >&2
+    exit 1
+fi
+
+exec "$python" -m streamlit run review_app.py "$@"

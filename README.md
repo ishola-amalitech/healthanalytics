@@ -180,3 +180,39 @@ docker compose exec -T postgres sh -c \
   'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f -' \
   < scripts/reporting/queries/03_thirty_day_readmissions.sql
 ```
+
+## Open the Streamlit review app
+
+The app runs locally and uses the same `.env` and loopback database port as
+Docker Compose. Start the database and confirm a batch is published using
+the setup and refresh steps above. Install the app dependencies once from
+the repository root:
+
+```sh
+uv venv .venv-review
+uv pip install --python .venv-review/bin/python -r requirements-review.txt
+```
+
+Start the database and app for the review:
+
+```sh
+docker compose up -d --wait postgres
+./review
+```
+
+Open [the local review app](http://127.0.0.1:8501). **Overview** shows the
+published batch, encounter trend, and quality counts. **Live reports**
+runs the four existing reporting queries, with filters and aggregate CSV
+downloads. **Benchmarks** compares the recorded cold and warm results
+at both scales. **Architecture** shows the ERDs and decision records.
+
+The app reads the reporting schema in read-only transactions. It caches
+aggregate results by published batch and does not trigger a refresh.
+Benchmarks and architecture can be opened while PostgreSQL is offline.
+
+For strict Pylance checking, select `.venv-review/bin/python` as the VS Code
+Python interpreter and install the pandas type stubs in that environment:
+
+```sh
+uv pip install --python .venv-review/bin/python pandas-stubs
+```

@@ -8,10 +8,11 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import cast
 
 from benchmark_baseline import (
     EXPLAIN, IMAGE, REPORTING, REPORTING_MIGRATIONS, ROOT, SOURCE,
-    WARM_RUNS, docker, psql, refresh_reporting, wait_for_postgres, write_json,
+    PlanRun, WARM_RUNS, docker, explain_query, psql, refresh_reporting, wait_for_postgres, write_json,
 )
 
 QUERIES = (
@@ -36,9 +37,9 @@ def capture(container: str, destination: Path, outputs: dict[str, str]) -> None:
         query = (REPORTING / "queries" / name).read_text(encoding="utf-8")
         docker("restart", container)
         wait_for_postgres(container)
-        runs = [
+        runs: list[PlanRun] = [
             {"phase": "postgres_cold" if run == 0 else "warm",
-             "run": run, "explain": json.loads(psql(container, f"{EXPLAIN}\n{query}", "-A", "-t"))[0]}
+             "run": run, "explain": explain_query(container, query)}
             for run in range(WARM_RUNS + 1)
         ]
         write_json(destination / f"{Path(name).stem}.json", runs)
@@ -78,7 +79,7 @@ def main() -> None:
                 ALTER TABLE reporting.dim_date SET (autovacuum_enabled = false);
                 ALTER TABLE reporting.dim_specialty SET (autovacuum_enabled = false);
             """, read_only=False)
-            manifest = json.loads(psql(container, """
+            manifest = cast(dict[str, int], json.loads(psql(container, """
                 SELECT jsonb_build_object(
                     'encounters', (SELECT count(*) FROM clinical.encounters),
                     'patients', (SELECT count(*) FROM clinical.patients),
@@ -89,7 +90,7 @@ def main() -> None:
                     'procedures', (SELECT count(*) FROM clinical.procedures),
                     'billing', (SELECT count(*) FROM clinical.billing)
                 );
-            """, "-A", "-t"))
+            """, "-A", "-t")))
             refresh = refresh_reporting(container, "stats-check-4x", manifest)
             write_json(args.output / "refresh.json", refresh)
             outputs = {

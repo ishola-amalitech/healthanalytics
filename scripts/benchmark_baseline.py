@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Measure clinical baseline or reporting SELECTs in isolated PostgreSQL 16 containers."""
 
+from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -10,6 +12,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import TypedDict, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "provided_resources"
@@ -33,6 +36,40 @@ WHERE name IN (
 )
 ORDER BY name;
 """
+
+
+class BatchEvidence(TypedDict):
+    batch_id: str
+    source_counts: dict[str, int]
+    reporting_counts: dict[str, int]
+
+
+class RefreshMeasurement(TypedDict):
+    wall_seconds: float
+    batch: BatchEvidence
+
+
+PlanNode = TypedDict("PlanNode", {
+    "Actual Rows": int,
+    "Shared Hit Blocks": int,
+    "Shared Read Blocks": int,
+    "Temp Read Blocks": int,
+    "Temp Written Blocks": int,
+})
+ExplainPlan = TypedDict("ExplainPlan", {
+    "Plan": PlanNode, "Planning Time": float, "Execution Time": float,
+})
+
+
+class PlanRun(TypedDict):
+    phase: str
+    run: int
+    explain: ExplainPlan
+
+
+def explain_query(container: str, query: str) -> ExplainPlan:
+    (plan,) = cast(list[ExplainPlan], json.loads(psql(container, f"{EXPLAIN}\n{query}", "-A", "-t")))
+    return plan
 
 
 def docker(*args: str, statement: str | None = None) -> str:
@@ -68,7 +105,7 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def refresh_reporting(container: str, batch_id: str, manifest: dict[str, int]) -> dict:
+def refresh_reporting(container: str, batch_id: str, manifest: dict[str, int]) -> RefreshMeasurement:
     started = time.perf_counter()
     psql(
         container, REFRESH_SQL.read_text(encoding="utf-8"),
@@ -77,18 +114,18 @@ def refresh_reporting(container: str, batch_id: str, manifest: dict[str, int]) -
     )
     wall_seconds = time.perf_counter() - started
     # Read the latest committed ledger entry after timing the invocation.
-    batch = json.loads(psql(container, """
+    batch = cast(BatchEvidence, json.loads(psql(container, """
         SELECT to_jsonb(b)
         FROM reporting.refresh_batch b
         ORDER BY refresh_number DESC LIMIT 1;
-    """, "-A", "-t"))
+    """, "-A", "-t")))
     if batch["batch_id"] != batch_id or batch["source_counts"] != manifest:
         raise RuntimeError(f"Refresh did not publish expected batch {batch_id}")
     return {"wall_seconds": round(wall_seconds, 3), "batch": batch}
 
 
 def verify_reports(container: str, queries: list[Path]) -> dict[str, str]:
-    hashes = {}
+    hashes: dict[str, str] = {}
     for query in queries:
         baseline = ROOT / "scripts" / "baseline" / query.name
         clinical = psql(container, baseline.read_text(encoding="utf-8"), "--csv")
@@ -100,7 +137,7 @@ def verify_reports(container: str, queries: list[Path]) -> dict[str, str]:
 
 
 def benchmark_scale(
-    factor: int, queries: list[Path], destination: Path, timings: csv.DictWriter, layer: str,
+    factor: int, queries: list[Path], destination: Path, timings: csv.DictWriter[str], layer: str,
 ) -> None:
     results = destination / f"scale-{factor}"
     results.mkdir()
@@ -135,9 +172,10 @@ def benchmark_scale(
             (results / "postgres_settings.csv").write_text(
                 psql(container, SETTINGS, "--csv"), encoding="utf-8"
             )
+            initial: RefreshMeasurement | None = None
+            manifest: dict[str, int] = {}
             if layer == "reporting":
                 # Use the row counts verified by the scaled source load.
-                manifest = {}
                 for line in row_counts.splitlines():
                     key, separator, count = line.partition("|")
                     if separator and count.strip().isdecimal():
@@ -152,11 +190,11 @@ def benchmark_scale(
                 # buffers. The Docker host's filesystem cache is left alone.
                 docker("restart", container)
                 wait_for_postgres(container)
-                statement = f"{EXPLAIN}\n{query.read_text(encoding='utf-8')}"
-                plans = []
+                statement = query.read_text(encoding="utf-8")
+                plans: list[PlanRun] = []
                 for run in range(WARM_RUNS + 1):
                     phase = "postgres_cold" if run == 0 else "warm"
-                    (plan,) = json.loads(psql(container, statement, "-A", "-t"))
+                    plan = explain_query(container, statement)
                     plans.append({"phase": phase, "run": run, "explain": plan})
                     root = plan["Plan"]
                     timings.writerow({
@@ -170,7 +208,7 @@ def benchmark_scale(
                     })
                 write_json(results / f"{query.stem}.json", plans)
                 print(f"Measured {factor}x {query.stem}", flush=True)
-            if layer == "reporting":
+            if initial is not None:
                 write_json(results / "output_checksums.json", verify_reports(container, queries))
                 if factor == SCALES[0]:
                     # Publish a distinct ID with the same input so we time
