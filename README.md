@@ -1,5 +1,184 @@
 # HealthTech Analytics lab
 
+## Lab overview
+
+HealthTech Analytics needs reliable hospital reports without sending
+analyst queries to the live clinical database. This lab uses a supplied
+clinical extract to audit data quality, measure the original query
+performance, and build a separate reporting layer in PostgreSQL 16.
+The four required reports cover monthly specialty activity, common
+diagnosis–procedure combinations, 30-day readmissions, and specialty
+revenue.
+
+The local Compose database holds the extract in `clinical` and the
+validated reporting tables in `reporting`. The refresh rebuilds the
+report tables from a complete extract and tracks dated provider department
+assignments as evidence arrives. The Streamlit review app shows the live
+reports, the 4× and 12× benchmark comparisons, and the Specialty Demand
+Planner implemented as the lab's extra improvement. [Lab brief](lab_brief.md)
+
+## Table of contents
+
+- [Lab overview](#lab-overview)
+- [Set up the project](#set-up-the-project)
+  - [Prepare the local environment](#prepare-the-local-environment)
+  - [Initialize the persistent local lab database](#initialize-the-persistent-local-lab-database)
+  - [Refresh reporting from a snapshot](#refresh-reporting-from-a-snapshot)
+  - [Open the Streamlit review app](#open-the-streamlit-review-app)
+- [Key files and directories](#key-files-and-directories)
+- [Technical review order](#technical-review-order)
+- [Generate the benchmark extracts](#generate-the-benchmark-extracts)
+- [Load a scaled bundle into a disposable database](#load-a-scaled-bundle-into-a-disposable-database)
+- [Run the clinical baseline reports](#run-the-clinical-baseline-reports)
+
+## Set up the project
+
+Run the commands from the repository root. For a fresh checkout, prepare
+the environment, initialize PostgreSQL, publish the first reporting batch,
+and then launch Streamlit. If your lab database already contains a
+published batch, you can go straight to [opening the app](#open-the-streamlit-review-app).
+
+### Prepare the local environment
+
+You need Docker with Docker Compose v2, Python 3.13 or later for the
+scaler, and `uv` to install the Streamlit app's dependencies.
+
+1. Place the eight supplied CSV files in `provided_resources/data/`. The
+   repo includes the schema and loader, and Git ignores the data directory.
+2. If you need a local `.env`, copy the template and open the new file to
+   set `POSTGRES_PASSWORD` to a unique local password.
+
+   ```sh
+   test -f .env || cp .env.example .env
+   ```
+
+The default database and user are both `healthanalytics`. PostgreSQL
+exposes the configured port on `127.0.0.1`. The Compose service uses
+these credentials when it first initializes the database volume.
+
+### Initialize the persistent local lab database
+
+From the repository root, use the Compose service in this repository. Its
+named volume keeps the clinical extract and reporting tables across restarts.
+
+```sh
+docker compose up -d --wait postgres
+
+docker compose exec -T -w /lab/extract postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+  < scripts/load_clinical_extract.sql
+
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+  < scripts/reporting/01_create_schema.sql
+```
+
+These are first-time setup steps. The source loader refuses to run if a
+`clinical` schema exists because the supplied source SQL starts by dropping
+that schema. The initial reporting migration also stops if `reporting`
+already exists. Each step runs in its own transaction so a failed statement
+rolls back that step.
+
+The `clinical` schema holds the supplied extract for baseline queries. The
+`reporting` schema has the tables and constraints for the three grains in
+[ADR-001](docs/adr/ADR-001-reporting-table-grains.md).
+
+### Refresh reporting from a snapshot
+
+Apply the refresh metadata migration once to the local database:
+
+```sh
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+  < scripts/reporting/02_refresh_metadata.sql
+```
+
+Run the refresh in a fresh psql process. This example uses the supplied
+undated clinical fixture. Use a new batch ID for a new extract. Pass
+`-v source_schema=SCHEMA` for another staged snapshot and
+`-v snapshot_date=YYYY-MM-DD` when the snapshot's observation date is known.
+For a delivered batch, import its eight tables into a staging schema in the
+reporting database before calling the refresh. Use the eight expected row
+counts from that batch's delivery manifest.
+
+```sh
+counts='{"specialties":12,"departments":33,"providers":318,"patients":40520,"encounters":138688,"diagnoses":255612,"procedures":126377,"billing":136612}'
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh \
+  -v batch_id=lab-extract-v1 -v "expected_counts=$counts" -f - \
+  < scripts/reporting/03_refresh_from_snapshot.sql
+```
+
+The refresh script manages its own transaction. It includes one success
+record per published batch in `reporting.refresh_batch`. Query that ledger
+by `refresh_number DESC` to see which batch the reports serve and its
+validation counts. The [refresh policy](docs/adr/ADR-003-refresh-reporting-from-complete-snapshots.md)
+explains dated provider observations, replay, failure, and scheduling.
+
+Run the four SQL reports in `scripts/reporting/queries/` against the local
+database after refresh. See the [reporting benchmark](docs/05-reporting-performance.md)
+for the scaled comparison and saved plans. For example:
+
+```sh
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f -' \
+  < scripts/reporting/queries/03_thirty_day_readmissions.sql
+```
+
+### Open the Streamlit review app
+
+The app runs locally and uses the same `.env` and loopback database port as
+Docker Compose. Start the database and confirm a batch is published using
+the setup and refresh steps above. Install the app dependencies once from
+the repository root:
+
+```sh
+uv venv .venv-review
+uv pip install --python .venv-review/bin/python -r requirements-review.txt
+```
+
+Start the database and app for the review:
+
+```sh
+docker compose up -d --wait postgres
+./review
+```
+
+Open [the local review app](http://127.0.0.1:8501). **Overview** shows the
+published batch, encounter trend, and quality counts. **Live reports**
+runs the four existing reporting queries, with filters and aggregate CSV
+downloads. **Demand planner** compares historical weekday demand with
+planned daily capacity. Try Cardiology outpatient in August 2026 to see
+the [demonstrated planning example](docs/07-specialty-demand-planner.md).
+**Benchmarks** compares the recorded cold and warm results
+at both scales. **Architecture** shows the ERDs and decision records.
+
+The app reads the reporting schema in read-only transactions. It caches
+aggregate results by published batch and does not trigger a refresh.
+Benchmarks and architecture can be opened while PostgreSQL is offline.
+
+For strict Pylance checking, select `.venv-review/bin/python` as the VS Code
+Python interpreter and install the pandas type stubs in that environment:
+
+```sh
+uv pip install --python .venv-review/bin/python pandas-stubs
+```
+
+## Key files and directories
+
+| Path | What it contains |
+|---|---|
+| [`lab_brief.md`](lab_brief.md) | The four reporting questions, constraints, and submission requirements. |
+| [`docker-compose.yml`](docker-compose.yml) and [`.env.example`](.env.example) | The local PostgreSQL service and settings template. |
+| [`provided_resources/`](provided_resources) | The supplied clinical schema and loader. Put the CSV files in the ignored `data/` subdirectory. |
+| [`scripts/schema_audit.sql`](scripts/schema_audit.sql) and [`scripts/baseline/`](scripts/baseline) | The source data checks and the original four reporting queries. |
+| [`scripts/reporting/`](scripts/reporting) | Reporting tables, refresh SQL, and the queries used by the reporting layer. |
+| [`scale_up.py`](scale_up.py), [`scripts/benchmark_baseline.py`](scripts/benchmark_baseline.py), and [`scripts/check_reporting_slowdowns.py`](scripts/check_reporting_slowdowns.py) | Scale the input extract, benchmark the clinical baseline or reporting queries, and reproduce the follow-up on date and specialty statistics. |
+| [`docs/`](docs), [`docs/adr/`](docs/adr), and [`docs/evidence/`](docs/evidence) | Numbered presentation documents, architecture decisions, and saved measurements and plans. |
+| [`diagrams/`](diagrams) | Source and reporting ERD images and their editable DBML files. |
+| [`review`](review), [`review_app.py`](review_app.py), and [`review_styles.css`](review_styles.css) | The Streamlit launcher, application, and dashboard styles. |
+| [`demand_planner.py`](demand_planner.py) and [`tests/`](tests) | Historical capacity calculations and the tests that check them. |
+
 ## Technical review order
 
 1. [Source audit](docs/01-schema-audit-findings.md) and [clinical source ERD](diagrams/source-erd.png)
@@ -9,6 +188,7 @@
 5. [Reporting layer performance](docs/05-reporting-performance.md)
 6. [Storage assessment and NoSQL memo](docs/06-nosql-memo.md)
 7. [Specialty Demand Planner](docs/07-specialty-demand-planner.md)
+8. [One-page memo to Dr. Mensah](docs/08-memo-to-dr-mensah.md)
 
 The source ERD's dashed lines show inferred joins. The source schema declares
 primary keys and has no foreign keys. [Editable source DBML](diagrams/source_erd.dbml) · [Editable reporting DBML](diagrams/reporting_erd.dbml)
@@ -113,111 +293,3 @@ Once the disposable database is loaded, run from the repository root:
 A blank month in the activity or billing output represents the corresponding
 unknown-month group. The [diagnosis–procedure exclusions check](scripts/baseline/checks/diagnosis_procedure_exclusions.sql) reports input rows
 excluded from the pair count. Run it separately from the ranked-pair query.
-
-## Initialize the persistent local lab database
-
-From the repository root, use the Compose service in this repository. Its
-named volume keeps the clinical extract and reporting tables across restarts.
-
-```sh
-docker compose up -d --wait postgres
-
-docker compose exec -T -w /lab/extract postgres sh -c \
-  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
-  < scripts/load_clinical_extract.sql
-
-docker compose exec -T postgres sh -c \
-  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
-  < scripts/reporting/01_create_schema.sql
-```
-
-These are first-time setup steps. The source loader refuses to run if a
-`clinical` schema exists because the supplied source SQL starts by dropping
-that schema. The initial reporting migration also stops if `reporting`
-already exists. Each step runs in its own transaction so a failed statement
-rolls back that step.
-
-The `clinical` schema holds the supplied extract for baseline queries. The
-`reporting` schema has the tables and constraints for the three grains in
-[ADR-001](docs/adr/ADR-001-reporting-table-grains.md).
-
-## Refresh reporting from a snapshot
-
-Apply the refresh metadata migration once to the local database:
-
-```sh
-docker compose exec -T postgres sh -c \
-  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
-  < scripts/reporting/02_refresh_metadata.sql
-```
-
-Run the refresh in a fresh psql process. This example uses the supplied
-undated clinical fixture. Use a new batch ID for a new extract. Pass
-`-v source_schema=SCHEMA` for another staged snapshot and
-`-v snapshot_date=YYYY-MM-DD` when the snapshot's observation date is known.
-For a delivered batch, import its eight tables into a staging schema in the
-reporting database before calling the refresh. Use the eight expected row
-counts from that batch's delivery manifest.
-
-```sh
-counts='{"specialties":12,"departments":33,"providers":318,"patients":40520,"encounters":138688,"diagnoses":255612,"procedures":126377,"billing":136612}'
-docker compose exec -T postgres sh -c \
-  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh \
-  -v batch_id=lab-extract-v1 -v "expected_counts=$counts" -f - \
-  < scripts/reporting/03_refresh_from_snapshot.sql
-```
-
-The refresh script manages its own transaction. It includes one success
-record per published batch in `reporting.refresh_batch`. Query that ledger
-by `refresh_number DESC` to see which batch the reports serve and its
-validation counts. The [refresh policy](docs/adr/ADR-003-refresh-reporting-from-complete-snapshots.md)
-explains dated provider observations, replay, failure, and scheduling.
-
-Run the four SQL reports in `scripts/reporting/queries/` against the local
-database after refresh. See the [reporting benchmark](docs/05-reporting-performance.md)
-for the scaled comparison and saved plans. For example:
-
-```sh
-docker compose exec -T postgres sh -c \
-  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f -' \
-  < scripts/reporting/queries/03_thirty_day_readmissions.sql
-```
-
-## Open the Streamlit review app
-
-The app runs locally and uses the same `.env` and loopback database port as
-Docker Compose. Start the database and confirm a batch is published using
-the setup and refresh steps above. Install the app dependencies once from
-the repository root:
-
-```sh
-uv venv .venv-review
-uv pip install --python .venv-review/bin/python -r requirements-review.txt
-```
-
-Start the database and app for the review:
-
-```sh
-docker compose up -d --wait postgres
-./review
-```
-
-Open [the local review app](http://127.0.0.1:8501). **Overview** shows the
-published batch, encounter trend, and quality counts. **Live reports**
-runs the four existing reporting queries, with filters and aggregate CSV
-downloads. **Demand planner** compares historical weekday demand with
-planned daily capacity. Try Cardiology outpatient in August 2026 to see
-the [demonstrated planning example](docs/07-specialty-demand-planner.md).
-**Benchmarks** compares the recorded cold and warm results
-at both scales. **Architecture** shows the ERDs and decision records.
-
-The app reads the reporting schema in read-only transactions. It caches
-aggregate results by published batch and does not trigger a refresh.
-Benchmarks and architecture can be opened while PostgreSQL is offline.
-
-For strict Pylance checking, select `.venv-review/bin/python` as the VS Code
-Python interpreter and install the pandas type stubs in that environment:
-
-```sh
-uv pip install --python .venv-review/bin/python pandas-stubs
-```
