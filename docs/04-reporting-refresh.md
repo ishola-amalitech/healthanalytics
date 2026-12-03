@@ -1,16 +1,15 @@
 # Reporting refresh verification
 
 The refresh ran in disposable PostgreSQL 16 databases on the supplied
-extract and the 4× and 12× bundles. The persistent lab was also refreshed
-from the supplied extract. Each reporting query's ordered CSV output
-matched its corresponding baseline output byte for byte.
+extract and the 4× and 12× bundles. Each reporting query's ordered CSV
+output matched its corresponding baseline output byte for byte.
 
 ## Report answers from the supplied extract
 
-A clean setup reproduced all four report outputs, as did rerunning setup.
-A deliberately failed refresh preserved those outputs and the published
-batch. The files below contain report aggregates and their verification
-record. [Batch and output checksums](evidence/report-answers/manifest.json)
+A deliberately failed refresh preserved all four report outputs and the
+published batch. A replay of the published batch kept its ledger entry
+and outputs intact. The files below contain report aggregates and their
+verification record. [Batch and output checksums](evidence/report-answers/manifest.json)
 
 | Report | Export |
 |---|---|
@@ -18,6 +17,41 @@ record. [Batch and output checksums](evidence/report-answers/manifest.json)
 | Diagnosis–procedure combinations | [300 rows](evidence/report-answers/02_diagnosis_procedure_combinations.csv) |
 | Thirty-day readmissions | [13 rows, including the network total](evidence/report-answers/03_thirty_day_readmissions.csv) |
 | Monthly specialty revenue | [312 rows](evidence/report-answers/04_monthly_specialty_revenue.csv) |
+
+## Quality counts and readmission reconciliation
+
+| Check | Supplied batch `lab-extract-v1` | Scaled batch `scale-4-initial` |
+|---|---:|---:|
+| Encounters with unresolved patient | 95 | 380 |
+| Bills with no matching encounter | 311 | 1,244 |
+| Encounters with an unknown provider assignment | 138,688 of 138,688 | 554,752 of 554,752 |
+| Eligible encounters with 30 days of observed follow-up | 132,249 | 528,996 |
+| Returns on days 1–30 | 32,471 (24.55%) | 129,884 (24.55%) |
+| Returns on days 0–30 | 33,738 (25.51%) | 134,952 (25.51%) |
+| Additional cases when allowing same-day returns | 1,267 | 5,068 |
+
+The scaler copies whole patient histories, so counts multiply by four
+and the two rates stay the same. The additional cases amount to
+0.96 percentage points on the shared denominator. Unresolved patients
+stay in encounter totals and are excluded from distinct patient counts.
+Their activity totals reconcile to the refresh ledger.
+[Supplied batch](evidence/report-answers/manifest.json) · [4× initial batch](evidence/reporting/scale-4/initial_refresh.json)
+
+The supplied extract is undated. It contains recorded care locations
+for 81,254 visits and no trusted effective dates for provider assignments.
+The refresh therefore leaves every historical assignment unknown in the
+supplied and scaled batches. A staged synthetic fixture uses real date
+boundaries and exercises the assignment join.
+[Provider history decision](adr/ADR-004-provider-department-history.md#recoverability-and-confidence)
+
+The independent clinical exclusions check and the refresh ledger both
+counted zero blank diagnosis or procedure codes and zero unresolved
+encounter links in those two source tables in the supplied extract.
+Scaling preserves those links and codes. The exclusion audit counts
+these two reasons. Duplicates and spelling variants are handled during
+normalization and pairing. The synthetic fixture confirmed that a code
+row with both exclusion reasons contributes once to the total.
+[Clinical exclusions check](../scripts/baseline/checks/diagnosis_procedure_exclusions.sql) · [Synthetic dated evidence](evidence/report-answers/dated-fixture.json)
 
 ## Scaled initial loads
 
@@ -36,19 +70,12 @@ documented separately. [Baseline performance](03-baseline-performance.md)
 
 ## Report output checksums
 
-Each checksum below matched for the baseline and reporting outputs. The
-checksums include the CSV header and every output row.
-
-| Scale | Report | SHA-256 |
-|---|---|---|
-| 4× | `01_monthly_specialty_activity` | `37b93ed373b75d3b01d3e0287f2c6c9ad968ae17f1aba37b37bc4eb8eba0a2ff` |
-| 4× | `02_diagnosis_procedure_combinations` | `a0439789df3b41b9197822db00dd143bc833093b8bc4ff3e2139276b108f3225` |
-| 4× | `03_thirty_day_readmissions` | `c5acec6201363d48311b50144099e66a66a4529ab64126e268ca5405d8ba6ffc` |
-| 4× | `04_monthly_specialty_revenue` | `a9138c7a6ffbcf00a29f698d00a36132f1e4f529adc860af7554fc9e2f7f6134` |
-| 12× | `01_monthly_specialty_activity` | `9eabadd9c415cb4aa91d2c73f0f69092a53fd55a64752b3a50a370cdd43456fc` |
-| 12× | `02_diagnosis_procedure_combinations` | `3a3041435aaaa9cbfc33fc54dc2b4378a431bda94c3c3972d6710b737d0c390f` |
-| 12× | `03_thirty_day_readmissions` | `0dff8f27c0b2292a45727bdb17227a5b2a860984db936eb327a3e2ce90dfdfd7` |
-| 12× | `04_monthly_specialty_revenue` | `06a5cd80eaa536260747b4322dc0f9e09b23a374cf3b295184a7fe71290675c2` |
+Each checksum covers the aggregate CSV header and every output row.
+Compare the clinical query and the reporting query at the same scale.
+The files are expected to differ across scales. For example, 12× has
+1,664,256 encounters compared with 554,752 at 4×, so report counts and
+billing totals change even when ratios and the report grain stay the same.
+[4× output checksums](evidence/reporting/scale-4/output_checksums.json) · [12× output checksums](evidence/reporting/scale-12/output_checksums.json)
 
 ## Failure and history checks
 

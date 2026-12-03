@@ -86,14 +86,14 @@ apply.
   of the input to partial hash aggregation, eliminating temporary block
   writes in the median run. The warm median fell by about 65%, from 891 ms
   to 315 ms.
-  [Before plan](evidence/reporting-dimension-stats/before/04_monthly_specialty_revenue.json) · [After plan](evidence/reporting-dimension-stats/after/04_monthly_specialty_revenue.json)
+  [Before plan](evidence/reporting/scale-4/dimension-stats/before/04_monthly_specialty_revenue.json) · [After plan](evidence/reporting/scale-4/dimension-stats/after/04_monthly_specialty_revenue.json)
 - **Activity still has a disk sort.** Its estimate improved from 554,752
   groups to 900, close to the actual 864. Both median plans still sorted
   encounter rows serially and wrote 3,275 temporary blocks. The warm median
   fell from 2.212 s to 1.703 s in this run. The after median remains above
   the original clinical baseline of 1.199 s, and the test does not
   establish that statistics fixed the activity slowdown.
-  [Before plan](evidence/reporting-dimension-stats/before/01_monthly_specialty_activity.json) · [After plan](evidence/reporting-dimension-stats/after/01_monthly_specialty_activity.json)
+  [Before plan](evidence/reporting/scale-4/dimension-stats/before/01_monthly_specialty_activity.json) · [After plan](evidence/reporting/scale-4/dimension-stats/after/01_monthly_specialty_activity.json)
 
 Reproduce from the repository root:
 
@@ -101,7 +101,7 @@ Reproduce from the repository root:
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_reporting_slowdowns.py --output /tmp/healthtech-dimension-stats-repeat
 ```
 
-[Dimension statistics and execution plans](evidence/reporting-dimension-stats/)
+[Dimension statistics and execution plans](evidence/reporting/scale-4/dimension-stats/)
 
 ## Measurement method
 

@@ -22,7 +22,7 @@ if [ "$needs_clinical" = t ]; then
     PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
 import csv
 from pathlib import Path
-from scale_up import validate_source_headers
+from scripts.scale_up import validate_source_headers
 
 try:
     validate_source_headers(Path("provided_resources"))
@@ -37,10 +37,9 @@ if [ "$needs_reporting" = t ]; then
     lab_psql --single-transaction -f - < scripts/reporting/01_create_schema.sql
 fi
 
-needs_ledger=$(lab_psql -Atc "SELECT to_regclass('reporting.refresh_batch') IS NULL")
-if [ "$needs_ledger" = t ]; then
-    lab_psql --single-transaction -f - < scripts/reporting/02_refresh_metadata.sql
-fi
+# These two migrations can also run against a previously initialized lab.
+lab_psql --single-transaction -f - < scripts/reporting/02_refresh_metadata.sql
+lab_psql --single-transaction -f - < scripts/reporting/create_indexes.sql
 
 needs_first_batch=$(lab_psql -Atc 'SELECT NOT EXISTS (SELECT 1 FROM reporting.refresh_batch)')
 if [ "$needs_first_batch" = t ]; then

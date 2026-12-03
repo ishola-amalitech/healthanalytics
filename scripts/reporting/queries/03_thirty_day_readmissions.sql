@@ -17,14 +17,15 @@ SELECT
     network_total,
     specialty_id,
     CASE WHEN network_total THEN 'Network total'
-         ELSE coalesce(specialty_name, 'Specialty ' || specialty_id, 'Unknown specialty')
+         WHEN specialty_id IS NULL THEN 'Unknown specialty'
+         ELSE coalesce(specialty_name, 'Specialty ' || specialty_id)
     END AS specialty,
     eligible_encounters,
     readmitted_encounters,
-    round(100.0 * readmitted_encounters / nullif(eligible_encounters, 0), 2) AS readmission_pct,
+    round(100.0 * readmitted_encounters / nullif(eligible_encounters, 0), 2) AS readmission_pct_1_to_30,
     readmitted_including_same_day,
     round(100.0 * readmitted_including_same_day / nullif(eligible_encounters, 0), 2)
-        AS readmission_pct_including_same_day
+        AS readmission_pct_0_to_30
 FROM counts
 ORDER BY
     network_total,

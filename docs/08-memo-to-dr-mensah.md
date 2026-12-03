@@ -30,12 +30,14 @@ procedure report went from 8.64 to 0.51 seconds, and readmissions from
 original queries, with both still under two seconds in repeat runs.
 [Performance results](05-reporting-performance.md)
 
-- **Billing.** 311 bills had no matching visit. Together they recorded
+- **Billing.** In the supplied extract, 311 bills had no matching visit. Together they recorded
   636,177.56 in charges and zero payments. Finance can see the amounts
   separately and investigate which specialty should receive credit.
-- **Readmissions.** The observed rate was 24.55% for returns on days 1–30
-  and 25.51% when same-day visits were included. The extract records dates
-  without times, so the order of same-day events is uncertain.
+- **Readmissions.** Of 132,249 visits with a full follow-up window in the
+  supplied extract, 32,471 had a return on days 1–30 (24.55%). Including
+  same-day visits added 1,267 cases, bringing the rate to 25.51%.
+  The extract records dates without times, so the order of same-day
+  events is uncertain.
 - **Capacity planning.** Cardiology outpatient averaged 7.39 visits per
   day in August 2026, yet exceeded a scenario limit of eight visits on
   11 days. The planner shows those dates for scheduling review.

@@ -23,6 +23,7 @@ class AnswerEvidence(TypedDict):
 
 class AnswerManifest(TypedDict):
     results: dict[str, AnswerEvidence]
+    quality_counts: dict[str, object]
 
 
 def require(condition: bool, message: str) -> None:
@@ -38,6 +39,7 @@ def private_path(path: str) -> bool:
     filename = PurePosixPath(path).name
     return (
         path.startswith(("provided_resources/data/", "generated/", ".venv-review/"))
+        or filename == "AGENTS.md"
         or (filename.startswith(".env") and filename != ".env.example")
         or (filename.endswith(".csv") and not path.startswith("docs/evidence/"))
         or filename.endswith((".dump", ".backup"))
@@ -91,10 +93,42 @@ def check_answers(report_names: set[str]) -> None:
             f"Changed report: {filename}",
         )
         with path.open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
             require(
-                sum(1 for _ in csv.DictReader(stream)) == result["rows"],
+                len(rows) == result["rows"],
                 f"Wrong row count: {filename}",
             )
+        if filename.startswith("01_"):
+            unresolved = sum(int(row["unresolved_patient_encounters"]) for row in rows)
+            require(
+                unresolved == manifest["quality_counts"]["unresolved_patient_encounters"],
+                "Unresolved-patient count differs between activity and the refresh ledger",
+            )
+
+
+def check_benchmark_inputs() -> None:
+    for layer in ("baseline", "reporting"):
+        path = EVIDENCE / layer / "environment.json"
+        checksums = cast(dict[str, str], json.loads(path.read_text())["input_sha256"])
+        require("scripts/scale_up.py" in checksums, f"Missing scaler checksum: {path}")
+        require(not any(private_path(name) for name in checksums), f"Private inputs in {path}")
+
+
+def check_scaled_output_checksums(report_names: set[str]) -> None:
+    reporting = EVIDENCE / "reporting"
+    hashes = {}
+    for scale in (4, 12):
+        path = reporting / f"scale-{scale}" / "output_checksums.json"
+        values = cast(dict[str, str], json.loads(path.read_text()))
+        require(values.keys() == report_names, f"Expected all four report checksums: {path}")
+        hashes[scale] = values
+    require(
+        all(hashes[4][name] != hashes[12][name] for name in report_names),
+        "Expected the scaled counts and amounts to change each report output",
+    )
+    stats = reporting / "scale-4" / "dimension-stats" / "environment.json"
+    stats_hashes = cast(dict[str, str], json.loads(stats.read_text())["expected_output_sha256"])
+    require(stats_hashes == hashes[4], "Statistics follow-up must reconcile all four 4× reports")
 
 
 def check_benchmarks(report_names: set[str]) -> None:
@@ -133,7 +167,9 @@ def main() -> None:
     check_repository_paths()
     check_links()
     check_answers(reports)
+    check_benchmark_inputs()
     check_benchmarks(reports)
+    check_scaled_output_checksums(reports)
     print(
         "Submission checks passed: links, Git paths, four aggregate exports, and 96 benchmark runs."
     )

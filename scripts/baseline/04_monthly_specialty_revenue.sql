@@ -6,7 +6,9 @@ WITH attributed_bills AS (
     SELECT
         date_trunc('month', b.billed_at)::date AS billing_month,
         s.specialty_id,
-        coalesce(s.specialty_name, 'Specialty ' || s.specialty_id, 'Unattributed specialty') AS specialty,
+        CASE WHEN s.specialty_id IS NULL THEN 'Unattributed specialty'
+             ELSE coalesce(s.specialty_name, 'Specialty ' || s.specialty_id)
+        END AS specialty,
         b.charge_amount,
         b.paid_amount,
         e.encounter_id IS NULL AS unmatched_encounter

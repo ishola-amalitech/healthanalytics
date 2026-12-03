@@ -23,6 +23,7 @@ from benchmark_baseline import (
     explain_query,
     psql,
     refresh_reporting,
+    verify_reports,
     wait_for_postgres,
     write_json,
 )
@@ -62,9 +63,15 @@ def capture(container: str, destination: Path, outputs: dict[str, str]) -> None:
             for run in range(WARM_RUNS + 1)
         ]
         write_json(destination / f"{Path(name).stem}.json", runs)
-        if psql(container, query, "--csv") != outputs[name]:
-            raise RuntimeError(f"Output differs from the clinical baseline: {name}")
         print(f"{destination.name}: measured {name}", flush=True)
+    # Only the two slowdowns are timed. All four reports must still agree
+    # with the baseline under each statistics condition.
+    queries = sorted((REPORTING / "queries").glob("0[1-4]_*.sql"))
+    hashes = verify_reports(container, queries)
+    if hashes != outputs:
+        raise RuntimeError(
+            f"{destination.name}: output checksums differ from the clinical baseline"
+        )
 
 
 def main() -> None:
@@ -77,7 +84,7 @@ def main() -> None:
         subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "scale_up.py"),
+                str(ROOT / "scripts" / "scale_up.py"),
                 "--source",
                 str(SOURCE),
                 "--factor",
@@ -161,32 +168,37 @@ def main() -> None:
                 ),
             )
             refresh = refresh_reporting(container, "stats-check-4x", manifest)
-            write_json(args.output / "refresh.json", refresh)
             outputs = {
-                name: psql(
-                    container,
-                    (ROOT / "scripts" / "baseline" / name).read_text(encoding="utf-8"),
-                    "--csv",
-                )
-                for name in QUERIES
+                path.stem: hashlib.sha256(
+                    psql(container, path.read_text(encoding="utf-8"), "--csv").encode(
+                        "utf-8"
+                    )
+                ).hexdigest()
+                for path in sorted((ROOT / "scripts" / "baseline").glob("0[1-4]_*.sql"))
             }
             write_json(
                 args.output / "environment.json",
                 {
                     "scale": 4,
-                    "postgres_version": psql(container, "SHOW server_version;", "-A", "-t").strip(),
-                    "image_id": docker("image", "inspect", IMAGE, "--format", "{{.Id}}").strip(),
+                    "postgres_version": psql(
+                        container, "SHOW server_version;", "-A", "-t"
+                    ).strip(),
+                    "image_id": docker(
+                        "image", "inspect", IMAGE, "--format", "{{.Id}}"
+                    ).strip(),
                     "explain": EXPLAIN,
                     "warm_runs": WARM_RUNS,
-                    "expected_output_sha256": {
-                        name: hashlib.sha256(output.encode("utf-8")).hexdigest()
-                        for name, output in outputs.items()
-                    },
+                    "refresh_batch_id": refresh["batch"]["batch_id"],
+                    "expected_output_sha256": outputs,
                 },
             )
             print("4x reporting facts ready; running statistics control.", flush=True)
             capture(container, args.output / "before", outputs)
-            psql(container, "ANALYZE reporting.dim_date, reporting.dim_specialty;", read_only=False)
+            psql(
+                container,
+                "ANALYZE reporting.dim_date, reporting.dim_specialty;",
+                read_only=False,
+            )
             capture(container, args.output / "after", outputs)
         finally:
             docker("stop", container)

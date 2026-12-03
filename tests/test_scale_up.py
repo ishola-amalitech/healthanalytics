@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from scale_up import read_csv, scale_bundle, validate_source_headers
+from scripts.scale_up import read_csv, scale_bundle, validate_source_headers
 
 
 class ScaleUpTests(TestCase):

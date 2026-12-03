@@ -23,6 +23,13 @@ If the extract contents change, the corrected extract must receive a new ID.
 The manifest verifies row counts. Batch custody supplies the guarantee that
 an ID identifies immutable contents.
 
+The latest successful ledger entry identifies the current batch. When a
+replacement commits, the earlier facts are superseded in the same
+transaction. PostgreSQL reclaims old row versions through vacuum after
+readers release them. Keep older ledger entries for provenance, including
+the entries referenced by provider assignment history.
+[Replacement verification](../04-reporting-refresh.md#failure-and-history-checks)
+
 ## What we precompute and how it is updated
 
 The stored reporting values, their update rules, and the calculations

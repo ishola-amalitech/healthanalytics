@@ -42,10 +42,11 @@ published batch, you can go straight to [opening the app](#open-the-streamlit-re
 
 ### Prepare the local environment
 
-You need Docker with Docker Compose v2, Python 3.13 or later for
-the extract checks and scaler, and `uv` for the Streamlit environment.
-The app and submission checks were tested with Python **3.14.10**.
-The database benchmarks ran on PostgreSQL **16.16**.
+You need Docker with Docker Compose v2 and Python **3.13.x or 3.14.x**
+for the extract tooling. Use `uv` and Python **3.14.10** for the
+Streamlit app. Its installation command pins that interpreter and uses
+`requirements-review.lock` as the sole dependency list. The database
+benchmarks used PostgreSQL **16.16**.
 [Benchmark environment](docs/evidence/baseline/environment.json)
 
 1. Place the eight supplied CSV files in `provided_resources/data/`. The
@@ -70,7 +71,8 @@ Run the ordered setup once from the repository root:
 ```
 
 It starts PostgreSQL, checks the eight CSV headers against the loader,
-applies the two reporting migrations, and publishes the supplied batch.
+applies the reporting schema, refresh metadata, and indexes, and publishes
+the supplied batch.
 Re-running setup resumes from completed steps and keeps an existing
 published batch. The named volume persists across service restarts.
 
@@ -100,13 +102,18 @@ The `clinical` schema holds the supplied extract for baseline queries. The
 
 ### Refresh reporting from a snapshot
 
-For manual setup, apply the refresh metadata migration once.
-`./setup-lab` already applies this migration and publishes the first batch:
+For manual setup, apply the refresh metadata and index migrations before
+publishing the first batch. Both migrations are safe to reapply.
 
 ```sh
-docker compose exec -T postgres sh -c \
-  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
-  < scripts/reporting/02_refresh_metadata.sql
+(
+  set -e
+  for migration in scripts/reporting/02_refresh_metadata.sql scripts/reporting/create_indexes.sql; do
+    docker compose exec -T postgres sh -c \
+      'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" --single-transaction -v ON_ERROR_STOP=1 -f -' \
+      < "$migration"
+  done
+)
 ```
 
 Run the refresh in a fresh psql process. This example uses the supplied
@@ -119,9 +126,13 @@ counts from that batch's delivery manifest.
 
 ```sh
 counts='{"specialties":12,"departments":33,"providers":318,"patients":40520,"encounters":138688,"diagnoses":255612,"procedures":126377,"billing":136612}'
+batch_id=lab-extract-v1
+source_schema=clinical
+snapshot_date='' # The supplied extract has no trusted provider observation date.
 docker compose exec -T postgres sh -c \
   'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh \
-  -v batch_id=lab-extract-v1 -v "expected_counts=$counts" -f - \
+  -v "batch_id=$batch_id" -v "source_schema=$source_schema" \
+  -v "snapshot_date=$snapshot_date" -v "expected_counts=$counts" -f - \
   < scripts/reporting/03_refresh_from_snapshot.sql
 ```
 
@@ -187,19 +198,40 @@ Before the leadership meeting, compare the expected batch ID with the latest
 published record:
 
 ```sql
-SELECT batch_id, snapshot_date, published_at, reporting_counts
-FROM reporting.refresh_batch
-ORDER BY refresh_number DESC
-LIMIT 1;
+WITH current_batch AS (
+    SELECT batch_id, snapshot_date, published_at, reporting_counts, quality_counts
+    FROM reporting.refresh_batch
+    ORDER BY refresh_number DESC
+    LIMIT 1
+)
+SELECT batch_id, snapshot_date, published_at, quality_counts,
+       (reporting_counts ->> 'encounters')::bigint = (SELECT count(*) FROM reporting.fact_encounter)
+       AND (reporting_counts ->> 'billing')::bigint = (SELECT count(*) FROM reporting.fact_billing)
+       AND (reporting_counts ->> 'pairs')::bigint = (
+           SELECT count(*) FROM reporting.fact_encounter_diagnosis_procedure
+       ) AS fact_counts_match
+FROM current_batch;
 ```
 
-If the expected batch is missing, use the refresh command above against the
-staged schema and its expected row counts. When a check fails, the transaction
-keeps the previous successful batch. Correct the input, retry the failed load,
-and tell reviewers which batch is available if the delivery is late. Streamlit
-shows the published batch ID and time. The replacement refresh took 112.5 seconds
-at 4× in the lab, including validation and commit. The live delivery schedule
-and concurrent response time still need pilot verification.
+The facts and success row commit together. If the previous batch is still
+current and `fact_counts_match` is true, that batch is intact. A false
+result indicates a discrepancy to investigate before serving reports.
+Check the refresh error, fix the staging or manifest problem, and retry
+with the variables from [the refresh example](#refresh-reporting-from-a-snapshot)
+set to the intended delivery:
+
+```sh
+docker compose exec -T postgres sh -c \
+  'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh \
+  -v "batch_id=$batch_id" -v "source_schema=$source_schema" \
+  -v "snapshot_date=$snapshot_date" -v "expected_counts=$counts" -f - \
+  < scripts/reporting/03_refresh_from_snapshot.sql
+```
+
+Run the verification query again and confirm that the intended batch is
+current. If the delivery is late, tell reviewers which batch is available.
+Streamlit displays the published batch ID and time. The live delivery
+schedule and concurrent response time still need pilot verification.
 [Refresh policy](docs/adr/ADR-003-refresh-reporting-from-complete-snapshots.md) · [Refresh measurements](docs/05-reporting-performance.md#cost-of-refresh)
 
 ## Verify the submission
@@ -215,7 +247,9 @@ The submission check validates local links, aggregate report fingerprints,
 benchmark run counts and timings, and the Git paths that may contain local
 data or credentials. The eight supplied CSVs and generated copies stay local.
 Commit code, diagrams, documents, and the reviewed aggregate evidence.
-Use `.env.example` as the settings template.
+Keep patient-level identifiers, row-level clinical data, and checksums of
+raw extract files out of documentation and committed evidence. Use
+`.env.example` as the settings template.
 [Four verified report outputs](docs/evidence/report-answers/)
 
 ## Key files and directories
@@ -227,11 +261,11 @@ Use `.env.example` as the settings template.
 | [`provided_resources/`](provided_resources) | The supplied clinical schema and loader. Put the CSV files in the ignored `data/` subdirectory. |
 | [`scripts/schema_audit.sql`](scripts/schema_audit.sql) and [`scripts/baseline/`](scripts/baseline) | The source data checks and the original four reporting queries. |
 | [`scripts/reporting/`](scripts/reporting) | Reporting tables, refresh SQL, and the queries used by the reporting layer. |
-| [`scale_up.py`](scale_up.py), [`scripts/benchmark_baseline.py`](scripts/benchmark_baseline.py), and [`scripts/check_reporting_slowdowns.py`](scripts/check_reporting_slowdowns.py) | Scale the input extract, benchmark the clinical baseline or reporting queries, and reproduce the follow-up on date and specialty statistics. |
+| [`scripts/scale_up.py`](scripts/scale_up.py), [`scripts/benchmark_baseline.py`](scripts/benchmark_baseline.py), and [`scripts/check_reporting_slowdowns.py`](scripts/check_reporting_slowdowns.py) | Scale the input extract, benchmark the clinical baseline or reporting queries, and reproduce the follow-up on date and specialty statistics. |
 | [`docs/`](docs), [`docs/adr/`](docs/adr), and [`docs/evidence/`](docs/evidence) | Numbered presentation documents, architecture decisions, and saved measurements and plans. |
 | [`diagrams/`](diagrams) | Source and reporting ERD images and their editable DBML files. |
 | [`review`](review), [`review_app.py`](review_app.py), and [`review_styles.css`](review_styles.css) | The Streamlit launcher, application, and dashboard styles. |
-| [`requirements-review.lock`](requirements-review.lock) and [`scripts/check_submission.py`](scripts/check_submission.py) | The tested dependency versions and the submission verification command. |
+| [`requirements-review.lock`](requirements-review.lock), [`scripts/check_submission.py`](scripts/check_submission.py), and [`scripts/check_refresh_contract.py`](scripts/check_refresh_contract.py) | The pinned app environment, offline submission checks, and disposable database verification. |
 | [`demand_planner.py`](demand_planner.py) and [`tests/`](tests) | Historical capacity calculations and the tests that check them. |
 
 ## Technical review order
@@ -250,13 +284,13 @@ primary keys and has no foreign keys. [Editable source DBML](diagrams/source_erd
 
 ## Generate the benchmark extracts
 
-Run these commands from the repository root with Python 3.13 or later. The
+Run these commands from the repository root with Python 3.13.x or 3.14.x. The
 scaler uses the standard library. It expects the eight supplied CSVs in
 `provided_resources/data/`, alongside the supplied `schema.sql` and `load.sql`.
 
 ```sh
-python3 scale_up.py --output generated/scale-4
-python3 scale_up.py --factor 12 --output generated/scale-12
+python3 scripts/scale_up.py --output generated/scale-4
+python3 scripts/scale_up.py --factor 12 --output generated/scale-12
 ```
 
 The default factor is **4 total copies**, chosen to bring the 138,688-encounter

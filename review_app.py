@@ -293,7 +293,10 @@ def overview(batch: PublishedBatch) -> None:
 
 def specialty_activity(frame: pd.DataFrame) -> None:
     selected = filter_by_specialty_and_year(frame, "admission_month")
-    visits = sorted(selected["visit_type"].dropna().unique())
+    visits = sorted(
+        selected["visit_type"].dropna().unique(),
+        key=lambda visit: (visit == "Unknown visit type", visit),
+    )
     types = st.multiselect("Visit type", visits, default=visits)
     selected = selected[selected["visit_type"].isin(types)]
     if selected.empty:
@@ -370,7 +373,7 @@ def thirty_day_readmissions(frame: pd.DataFrame) -> None:
         key="readmission_window",
     )
     rate_column = (
-        "readmission_pct" if measure == "Days 1–30" else "readmission_pct_including_same_day"
+        "readmission_pct_1_to_30" if measure == "Days 1–30" else "readmission_pct_0_to_30"
     )
     count_column = (
         "readmitted_encounters" if measure == "Days 1–30" else "readmitted_including_same_day"
@@ -415,9 +418,9 @@ def thirty_day_readmissions(frame: pd.DataFrame) -> None:
                 "specialty": "Specialty",
                 "eligible_encounters": "Eligible visits",
                 "readmitted_encounters": "Returns, days 1–30",
-                "readmission_pct": "Rate, days 1–30 (%)",
+                "readmission_pct_1_to_30": "Rate, days 1–30 (%)",
                 "readmitted_including_same_day": "Returns, days 0–30",
-                "readmission_pct_including_same_day": "Rate, days 0–30 (%)",
+                "readmission_pct_0_to_30": "Rate, days 0–30 (%)",
             }
         ),
         "thirty-day-readmissions.csv",
@@ -795,7 +798,7 @@ def benchmarks() -> None:
         )
         st.write(f"**4× replacement refresh:** {replacement['wall_seconds']:.1f} seconds")
         st.caption("Refresh wall time includes validation and commit.")
-        stats = DOCS / "evidence" / "reporting-dimension-stats"
+        stats = DOCS / "evidence" / "reporting" / "scale-4" / "dimension-stats"
         if stats.is_dir():
             detail: list[dict[str, str | float]] = []
             for report in (ACTIVITY, REVENUE):

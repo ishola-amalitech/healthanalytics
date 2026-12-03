@@ -3,7 +3,9 @@
 SELECT
     d.month_start AS billing_month,
     s.specialty_id,
-    coalesce(s.specialty_name, 'Specialty ' || s.specialty_id, 'Unattributed specialty') AS specialty,
+    CASE WHEN s.specialty_id IS NULL THEN 'Unattributed specialty'
+         ELSE coalesce(s.specialty_name, 'Specialty ' || s.specialty_id)
+    END AS specialty,
     count(*) AS billing_row_count,
     sum(b.paid_amount) AS recorded_paid_amount,
     sum(b.charge_amount) AS recorded_charge_amount,

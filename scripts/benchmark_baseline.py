@@ -23,6 +23,7 @@ REPORTING = ROOT / "scripts" / "reporting"
 REPORTING_MIGRATIONS = (
     REPORTING / "01_create_schema.sql",
     REPORTING / "02_refresh_metadata.sql",
+    REPORTING / "create_indexes.sql",
 )
 REFRESH_SQL = REPORTING / "03_refresh_from_snapshot.sql"
 EXPLAIN = "EXPLAIN (ANALYZE, BUFFERS, SETTINGS, TIMING OFF, SUMMARY ON, FORMAT JSON)"
@@ -40,6 +41,7 @@ ORDER BY name;
 
 class BatchEvidence(TypedDict):
     batch_id: str
+    refresh_number: int
     source_counts: dict[str, int]
     reporting_counts: dict[str, int]
 
@@ -190,7 +192,7 @@ def benchmark_scale(
         subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "scale_up.py"),
+                str(ROOT / "scripts" / "scale_up.py"),
                 "--source",
                 str(SOURCE),
                 "--factor",
@@ -297,7 +299,8 @@ def benchmark_scale(
                 write_json(results / f"{query.stem}.json", plans)
                 print(f"Measured {factor}x {query.stem}", flush=True)
             if initial is not None:
-                write_json(results / "output_checksums.json", verify_reports(container, queries))
+                output_hashes = verify_reports(container, queries)
+                write_json(results / "output_checksums.json", output_hashes)
                 if factor == SCALES[0]:
                     # Publish a distinct ID with the same input so we time
                     # replacing populated facts and avoid the replay shortcut.
@@ -307,7 +310,25 @@ def benchmark_scale(
                         != initial["batch"]["reporting_counts"]
                     ):
                         raise RuntimeError("Replacement refresh changed the reporting counts")
+                    ledger = psql(
+                        container,
+                        "SELECT batch_id FROM reporting.refresh_batch ORDER BY refresh_number;",
+                        "-A",
+                        "-t",
+                    ).splitlines()
+                    if ledger != [initial["batch"]["batch_id"], repeated["batch"]["batch_id"]]:
+                        raise RuntimeError("Expected both the previous and current ledger entries")
+                    if verify_reports(container, queries) != output_hashes:
+                        raise RuntimeError("Replacement changed report output for the same input")
                     write_json(results / "replacement_refresh.json", repeated)
+                    write_json(
+                        results / "replacement_verification.json",
+                        {
+                            "ledger_batch_ids_in_publish_order": ledger,
+                            "current_batch_id": ledger[-1],
+                            "report_outputs_match_initial": True,
+                        },
+                    )
                     print(
                         f"Replaced {factor}x reporting facts in {repeated['wall_seconds']:.3f}s",
                         flush=True,
@@ -334,10 +355,9 @@ def main() -> None:
     docker_host = json.loads(docker("info", "--format", "{{json .}}"))
     inputs = [
         *queries,
-        ROOT / "scale_up.py",
+        ROOT / "scripts" / "scale_up.py",
         SOURCE / "schema.sql",
         SOURCE / "load.sql",
-        *sorted((SOURCE / "data").glob("*.csv")),
     ]
     if args.layer == "reporting":
         inputs.extend((*REPORTING_MIGRATIONS, REFRESH_SQL))
